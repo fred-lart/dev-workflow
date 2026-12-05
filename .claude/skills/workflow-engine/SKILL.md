@@ -39,7 +39,8 @@ Shared by `/feature`, `/bug` and `/task`. The entry-point skill sets the **type 
 - Performance regression gate: [performance-gate](references/performance-gate.md)
 - Proof generation: [proofs](references/proofs.md)
 - Merge request composition: [mr-composer](references/mr-composer.md)
-- Review feedback and continuous learning: *(to be written)*
+- Review feedback: [review-feedback](references/review-feedback.md)
+- Continuous learning: [continuous-learning](references/continuous-learning.md)
 
 ## 4. Starting point by type
 
