@@ -1,0 +1,20 @@
+# Patches applied to vendored ECC components
+
+Each deployed file differs from `upstream/` only as listed here.
+
+| Deployed file | Change | Reason (audit finding) |
+|---------------|--------|------------------------|
+| `.claude/skills/search-first/SKILL.md` | **Rewritten.** Approved internal sources only, no installation, no public search, no external MCP servers | H2 |
+| `.claude/agents/code-reviewer.md` | Removed `Bash` from `tools`; context now comes from the diff supplied by the orchestrator | M2 |
+| `.claude/agents/security-reviewer.md` | Removed `Bash` from `tools`; removed `npm audit` and `npx eslint` instructions; analysis output is supplied by the orchestrator | M2 |
+| `.claude/agents/tdd-guide.md` | Coverage target 80% (description and body) replaced by the project quality gate (100% of new testable lines and conditions) | Handoff quality gate |
+| `.claude/skills/tdd-workflow/SKILL.md` | Same coverage change in the description and three prose places. The sample coverage configuration (80% thresholds) is left as an illustration; the real gate is the Sonar new-code gate | Handoff quality gate |
+| `.claude/skills/iterative-retrieval/SKILL.md` | None | |
+| `.claude/agents/planner.md` | Worked-example success criterion "80%+ coverage" replaced by the project coverage gate. Adaptation to our plan format is still to do | Handoff quality gate |
+
+Unified diffs are in `patches/`. `search-first` has no diff: it is a full rewrite.
+
+## Open points
+
+- `planner` pins `model: opus` in its frontmatter; confirm it is available in the enterprise environment.
+- Because the reviewers no longer have a shell, the orchestrator must run the approved analysis commands and pass their output in the prompt. The development and QA phase reference should say so.

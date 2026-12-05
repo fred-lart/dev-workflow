@@ -1,0 +1,29 @@
+--- vendor/ecc/upstream/agents/security-reviewer.md	2026-12-05 15:14:08.976051143 +0000
++++ .claude/agents/security-reviewer.md	2026-12-05 15:14:09.018691453 +0000
+@@ -1,7 +1,7 @@
+ ---
+ name: security-reviewer
+ description: Security vulnerability detection and remediation specialist. Use PROACTIVELY after writing code that handles user input, authentication, API endpoints, or sensitive data. Flags secrets, SSRF, injection, unsafe crypto, and OWASP Top 10 vulnerabilities.
+-tools: Read, Grep, Glob, Bash
++tools: Read, Grep, Glob
+ model: sonnet
+ ---
+ 
+@@ -29,15 +29,12 @@
+ 
+ ## Analysis Commands
+ 
+-```bash
+-npm audit --audit-level=high
+-npx eslint . --plugin security
+-```
++You have no shell. The orchestrator runs the approved analysis commands (dependency audit through the internal registry, security lint) and passes their output in your prompt. Review that output; if it is missing, report it as a gap.
+ 
+ ## Review Workflow
+ 
+ ### 1. Initial Scan
+-- Run `npm audit`, `eslint-plugin-security`, search for hardcoded secrets
++- Review the provided audit and lint output, and search for hardcoded secrets
+ - Review high-risk areas: auth, API endpoints, DB queries, file uploads, payments, webhooks
+ 
+ ### 2. OWASP Top 10 Check

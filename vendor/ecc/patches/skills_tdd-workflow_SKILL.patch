@@ -1,0 +1,37 @@
+--- vendor/ecc/upstream/skills/tdd-workflow/SKILL.md	2026-12-05 15:14:08.968368570 +0000
++++ .claude/skills/tdd-workflow/SKILL.md	2026-12-05 15:14:51.938999719 +0000
+@@ -1,6 +1,6 @@
+ ---
+ name: tdd-workflow
+-description: "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and E2E tests. Use when writing a new feature, fixing a bug, refactoring, or when told to write failing tests first."
++description: "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor while meeting the project coverage gate across unit, integration, and E2E tests. Use when writing a new feature, fixing a bug, refactoring, or when told to write failing tests first."
+ argument-hint: <path/to/*.plan.md>
+ metadata:
+   origin: ECC
+@@ -44,7 +44,7 @@
+ ALWAYS write tests first, then implement code to make tests pass.
+ 
+ ### 2. Coverage Requirements
+-- Minimum 80% coverage (unit + integration + E2E)
++- Coverage meets the project quality gate: 100% of new testable lines and conditions (unit + integration + E2E)
+ - All edge cases covered
+ - Error scenarios tested
+ - Boundary conditions verified
+@@ -231,7 +231,7 @@
+ ### Step 7: Verify Coverage
+ ```bash
+ <coverage>
+-# Verify 80%+ coverage achieved
++# Verify the project coverage gate is met
+ ```
+ 
+ ### Step 8: Write a TDD Evidence Report
+@@ -582,7 +582,7 @@
+ 
+ ## Success Metrics
+ 
+-- 80%+ code coverage achieved
++- Project coverage gate met
+ - All tests passing (green)
+ - No skipped or disabled tests
+ - Fast test execution (< 30s for unit tests)

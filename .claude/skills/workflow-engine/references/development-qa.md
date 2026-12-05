@@ -33,7 +33,7 @@ Run through the project's existing tooling and avoid duplicate checks.
 ## Reviews
 
 - Run the code review and security review *(if active)* with agents independent from the implementation.
-- Reviewers are read-only, use approved analysis commands only, and never fix their own findings.
+- Reviewers are read-only and have no shell. The orchestrator runs the approved analysis commands (diff, dependency audit through the internal registry, security lint) and passes the output in the reviewer's prompt. Reviewers never fix their own findings.
 - Block on unresolved critical and high findings unless the developer approves an explicit exception.
 - After fixes, rerun only the affected checks.
 

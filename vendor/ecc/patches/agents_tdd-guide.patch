@@ -1,0 +1,37 @@
+--- vendor/ecc/upstream/agents/tdd-guide.md	2026-12-05 15:14:08.972280892 +0000
++++ .claude/agents/tdd-guide.md	2026-12-05 15:14:51.939299302 +0000
+@@ -1,6 +1,6 @@
+ ---
+ name: tdd-guide
+-description: Test-Driven Development specialist enforcing write-tests-first methodology. Use PROACTIVELY when writing new features, fixing bugs, or refactoring code. Ensures 80%+ test coverage.
++description: Test-Driven Development specialist enforcing write-tests-first methodology. Use PROACTIVELY when writing new features, fixing bugs, or refactoring code. Ensures the project coverage gate is met.
+ tools: Read, Write, Edit, Bash, Grep
+ model: sonnet
+ ---
+@@ -20,7 +20,7 @@
+ 
+ - Enforce tests-before-code methodology
+ - Guide through Red-Green-Refactor cycle
+-- Ensure 80%+ test coverage
++- Meet the project quality gate (100% of new testable lines and conditions)
+ - Write comprehensive test suites (unit, integration, E2E)
+ - Catch edge cases before implementation
+ 
+@@ -45,7 +45,7 @@
+ ### 6. Verify Coverage
+ ```bash
+ npm run test:coverage
+-# Required: 80%+ branches, functions, lines, statements
++# Required: the project quality gate (100% of new testable lines and conditions)
+ ```
+ 
+ ## Test Types Required
+@@ -84,7 +84,7 @@
+ - [ ] Mocks used for external dependencies
+ - [ ] Tests are independent (no shared state)
+ - [ ] Assertions are specific and meaningful
+-- [ ] Coverage is 80%+
++- [ ] Coverage meets the project quality gate
+ 
+ For detailed mocking patterns and framework-specific examples, see `skill: tdd-workflow`.
+ 
