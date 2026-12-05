@@ -2,21 +2,60 @@
 
 ## 🎚️ Adaptive Workflow Selection
 
-| Level | Entry point | Typical scope |
-|-------|-------------|---------------|
-| 🟢 **Lightweight** | `/feature --light` | Localized bug fixes, small UI changes, low-risk modifications |
-| 🟡 **Standard** | `/feature --standard` | Medium-sized features and business logic changes |
-| 🔴 **Comprehensive** | `/feature --full` | Complex features, architectural changes, high-risk modifications |
+The workflow depends on two independent dimensions: the **type of work** and its **risk**.
 
-`/feature` alone selects the level automatically.
+### Type of work (entry point)
 
-- Automatically assess complexity, scope, dependencies and risks
-- Allow manual workflow selection
-- Automatically escalate when unexpected complexity is discovered
+| Entry point | Type | Starting point |
+|-------------|------|----------------|
+| `/feature` | New feature or business logic change | Specify (tickets, acceptance criteria, OpenSpec) |
+| `/bug` | Defect | Reproduce, then diagnose the root cause |
+| `/task` | Technical task: refactoring, upgrade, configuration, tech debt | Frame scope and non-regression risks |
+
+All three share the same orchestration engine.
+
+### Risk score
+
+| Axis | Question | Example signals |
+|------|----------|-----------------|
+| **Business impact** | What happens if it is wrong? | Money, customer data, critical journey |
+| **Scope** | How much code and how many components are touched? | Files changed, shared APIs, dependencies |
+| **Uncertainty** | Is the problem well understood? | Vague criteria, unknown root cause, untested code |
+| **Reversibility** | Is it easy to undo? | Database migration, API contract vs. simple UI |
+
+### Controls activated by risk
+
+| Control | Activated when |
+|---------|----------------|
+| Grill with Docs, OpenSpec specification | Uncertainty is high |
+| Impact Map | Scope is high |
+| Business decision matrix, mutation testing | Business impact is high |
+| Performance Regression Gate | The change touches an API, SQL query or rendering |
+| Human approval of the plan | Reversibility is low or business impact is high |
+| Security Review | Authentication, personal data, user input |
+| Full Merge Request dossier | Several controls are active |
+
+### Presets
+
+| Preset | Flag | Typical scope |
+|--------|------|---------------|
+| 🟢 **Lightweight** | `--light` | Localized, low-risk, easily reversible changes |
+| 🟡 **Standard** | `--standard` | Medium-sized changes and business logic |
+| 🔴 **Comprehensive** | `--full` | Complex, architectural or high-risk changes |
+
+- Without a flag, the orchestrator proposes a preset and explains why (e.g. "Standard: high business impact, low scope")
+- Allow manual selection of a preset and adjustment of any single control
+- Automatically escalate by activating missing controls when the risk grows during the work
 - Reduce process overhead without compromising relevant quality or security requirements
 - Keep documentation, testing scope and proofs proportional to the change
 
 ## 1️⃣ Research & Requirements Discovery
+
+Adapted to the type of work:
+
+- **Feature** — specify from the ticket and acceptance criteria (steps below)
+- **Bug** — reproduce the defect, diagnose the root cause, then write a failing test (RED) before any fix; proofs focus on before-and-after behavior
+- **Task** — frame scope and non-regression risks; no business acceptance criteria required
 
 - Retrieve the original ticket and acceptance criteria
 - **Search First** *(ECC)* — restricted to approved internal resources
