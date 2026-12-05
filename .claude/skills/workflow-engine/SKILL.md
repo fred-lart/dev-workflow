@@ -31,7 +31,13 @@ Shared by `/feature`, `/bug` and `/task`. The entry-point skill sets the **type 
    7. Merge request composition
 5. **Re-assess** at the end of every phase. If the risk grew, activate the missing controls and tell the developer (escalation). Never silently lower the level.
 
-## 3. Starting point by type
+## 3. Phase references
+
+- Planning: [planning](references/planning.md)
+- Development and quality assurance: [development-qa](references/development-qa.md)
+- Other phases: *(to be written)*
+
+## 4. Starting point by type
 
 | Type | Research phase becomes |
 |------|------------------------|
@@ -39,7 +45,7 @@ Shared by `/feature`, `/bug` and `/task`. The entry-point skill sets the **type 
 | `bug` | Reproduce, diagnose the root cause, write a failing test (RED) |
 | `task` | Frame scope and non-regression risks; no business acceptance criteria |
 
-## 4. Invariants (apply at every level)
+## 5. Invariants (apply at every level)
 
 - Human approval is never recorded on behalf of a reviewer.
 - Reviewer agents are independent from implementation agents, read-only, and never fix their own findings.
@@ -50,6 +56,6 @@ Shared by `/feature`, `/bug` and `/task`. The entry-point skill sets the **type 
 - Do not modify upstream repositories.
 - Distinguish verified behavior from assumptions in everything reported.
 
-## 5. Output
+## 6. Output
 
 At the end of each phase, report in a few lines: phase, active controls, result, and any escalation. Keep the report proportional to the active preset.
