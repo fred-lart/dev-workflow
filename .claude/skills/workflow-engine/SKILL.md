@@ -35,7 +35,9 @@ Shared by `/feature`, `/bug` and `/task`. The entry-point skill sets the **type 
 
 - Planning: [planning](references/planning.md)
 - Development and quality assurance: [development-qa](references/development-qa.md)
-- Other phases: *(to be written)*
+- Acceptance criteria validation: [acceptance-validation](references/acceptance-validation.md)
+- Performance regression gate: [performance-gate](references/performance-gate.md)
+- Proof generation and merge request composition: *(to be written)*
 
 ## 4. Starting point by type
 
