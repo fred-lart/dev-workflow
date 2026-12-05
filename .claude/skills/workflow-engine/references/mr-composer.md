@@ -1,0 +1,44 @@
+# Phase: Merge request composition (`/mr-compose`)
+
+*Skeleton. Reuses the composition engine of the Living Specification page. Merge requests are created through GLab; its availability and permissions are to be verified in the target environment.*
+
+## Goal
+
+Turn the specification and development results into a clear, verifiable delivery dossier for a human reviewer. Do not copy OpenSpec documents. Size the description to the active preset.
+
+## Sections
+
+| Section | Content |
+|---------|---------|
+| Business summary | A few sentences on what changes and why |
+| Before and after | Behavior before and after, with screenshots when relevant |
+| Diagrams | Mermaid diagrams of the flow or decisions that changed |
+| Impact Map | Affected pages, components, APIs and dependencies, marking confirmed vs potential |
+| Technical summary | Architectural and technical decisions, with the reason for each |
+| Proofs | Functional and technical proofs, each linked and tied to the revision |
+| Quality and performance | Coverage, mutation score, review results, performance comparison |
+| Traceability | Acceptance criteria matrix: criterion, implementation, tests, proof, status |
+| Developer checklist | Definition of Done, filled in by the developer |
+| Reviewer checklist | Separate list for the human reviewer, left unchecked |
+| Links | Original specification and supporting evidence |
+
+## Rules
+
+- **Lightweight**: short summary, before and after, test results and a short checklist.
+- **Standard**: adds the impact map, traceability matrix and quality indicators.
+- **Comprehensive**: all sections, including architectural decisions and the performance comparison.
+- The reviewer checklist is never pre-checked. Human validations are never recorded on a reviewer's behalf.
+- Every claim in the description links to a proof or states that it is an assumption.
+- Mark manual criteria as *requires manual verification*.
+
+## Procedure
+
+1. Gather the specification, plan, traceability matrix, proofs and quality results.
+2. Compose the description from the sections above.
+3. Show the draft to the developer before creating anything.
+4. After approval, create the merge request with GLab, on the intended branch and target.
+5. Return the merge request link.
+
+## After review feedback
+
+Update the description for the new revision, regenerate affected sections, keep human validations, and flag any validation invalidated by the new changes.

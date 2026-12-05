@@ -37,7 +37,9 @@ Shared by `/feature`, `/bug` and `/task`. The entry-point skill sets the **type 
 - Development and quality assurance: [development-qa](references/development-qa.md)
 - Acceptance criteria validation: [acceptance-validation](references/acceptance-validation.md)
 - Performance regression gate: [performance-gate](references/performance-gate.md)
-- Proof generation and merge request composition: *(to be written)*
+- Proof generation: [proofs](references/proofs.md)
+- Merge request composition: [mr-composer](references/mr-composer.md)
+- Review feedback and continuous learning: *(to be written)*
 
 ## 4. Starting point by type
 
