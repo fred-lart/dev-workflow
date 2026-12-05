@@ -1,6 +1,6 @@
 # Phase: Review feedback (`/review-feedback`)
 
-*Skeleton. Handles feedback from human reviewers on a GitLab merge request, through GLab. GLab availability and permissions are to be verified in the target environment.*
+*Handles feedback from human reviewers on a GitLab merge request, through GLab. GLab availability and permissions are to be verified in the target environment.*
 
 ## Procedure
 

@@ -1,25 +1,27 @@
 ---
 name: task
-description: Carry out a technical task such as refactoring, dependency upgrade, configuration change or tech debt, with non-regression focus. Use when there is no new business behavior.
+description: Carry out a technical task such as refactoring, dependency upgrade, configuration change or tech debt, with a non-regression focus. Use when there is no new business behavior.
 argument-hint: "[--light|--standard|--full] <ticket or description>"
 disable-model-invocation: true
 ---
 
 # /task
 
-Type of work: **task**. Follow the [workflow engine](../workflow-engine/SKILL.md).
+Type of work: **task**. Run the [workflow engine](../workflow-engine/SKILL.md) with this starting point.
 
 Arguments: `$ARGUMENTS`
 
-## Starting point
+## Research
 
-1. Retrieve the ticket and state the goal and what must **not** change.
-2. Frame the scope and list non-regression risks.
-3. Check existing test coverage on the affected code. Add characterization tests first if coverage is insufficient.
-4. Plan the change in small, verifiable steps.
+1. **Ticket**: the goal, and what must **not** change.
+2. **Scope**: affected code, and non-regression risks.
+3. **Coverage check** on the affected code. If it is insufficient, plan characterization tests that pin the current behavior before any change.
+4. **Score the risk** and resolve the controls.
 
-## Notes
+Then continue with planning.
 
-- No business acceptance criteria are required. Behavior must stay identical unless the ticket says otherwise.
-- Dependency upgrades need human approval and must use the approved internal registry.
-- Performance gate applies when the change can affect runtime behavior.
+## Rules
+
+- No business acceptance criteria are needed. Behavior stays identical unless the ticket says otherwise.
+- A dependency upgrade or a new dependency needs human approval and comes from the approved internal registry. The security review is triggered.
+- The performance gate runs if the change can affect runtime behavior.

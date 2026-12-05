@@ -7,20 +7,20 @@ disable-model-invocation: true
 
 # /bug
 
-Type of work: **bug**. Follow the [workflow engine](../workflow-engine/SKILL.md).
+Type of work: **bug**. Run the [workflow engine](../workflow-engine/SKILL.md) with this starting point.
 
 Arguments: `$ARGUMENTS`
 
-## Starting point
+## Research
 
-1. Retrieve the ticket: observed behavior, expected behavior, environment.
-2. **Reproduce** the defect. If it cannot be reproduced, stop and ask the developer.
-3. **Diagnose the root cause.** State it explicitly and distinguish it from the symptom.
-4. Write a failing test that captures the bug (RED). Verify it fails for the expected reason.
-5. Implement the minimal fix (GREEN), then refactor if needed.
-6. Add a non-regression test for neighboring cases.
+1. **Ticket**: observed behavior, expected behavior, environment, frequency.
+2. **Reproduce** the defect. If it cannot be reproduced, stop and ask the developer for more information. Do not fix what you cannot reproduce.
+3. **Diagnose the root cause** with `iterative-retrieval`. State the cause and how it differs from the symptom.
+4. **Capture it in a failing test** (RED) that fails for the reported reason. This test is the first RED of the development phase.
+5. **Re-score the risk** now that the cause is known: a cause in shared code or across components escalates.
 
-## Notes
+Then continue with planning. The fix itself happens in the development phase.
 
-- Re-assess risk after diagnosis: a bug touching a shared API or several components escalates to a higher preset.
-- Proofs focus on before-and-after behavior of the defect.
+## Acceptance
+
+The defect no longer occurs, and neighboring cases still work (non-regression tests). Proofs show the behavior before and after.

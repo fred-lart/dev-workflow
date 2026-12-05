@@ -49,6 +49,8 @@ All three share the same orchestration engine.
 - Reduce process overhead without compromising relevant quality or security requirements
 - Keep documentation, testing scope and proofs proportional to the change
 
+Every run keeps its record, plan, traceability matrix and proofs in a local `.workflow/<ticket-id>/` folder.
+
 ## 1️⃣ Research & Requirements Discovery
 
 Adapted to the type of work:
@@ -58,7 +60,7 @@ Adapted to the type of work:
 - **Task** — frame scope and non-regression risks; no business acceptance criteria required
 
 - Retrieve the original ticket and acceptance criteria
-- **Search First** *(ECC)* — restricted to approved internal resources
+- **Search First** *(ECC, rewritten)* — search approved internal resources only; never install anything
 - **Iterative Retrieval** *(ECC)* — progressively deepen technical understanding
 - **Impact Map** — identify:
   - Affected pages
@@ -73,7 +75,7 @@ Adapted to the type of work:
 
 ### Living Specification Composer
 
-A local web page, continuously updated during requirements discovery and planning. Initially read-only.
+A local web page, continuously updated during requirements discovery and planning. Initially read-only. *Not implemented yet.*
 
 - Human-readable representation of OpenSpec
 - Business requirements and objectives
@@ -91,7 +93,7 @@ A local web page, continuously updated during requirements discovery and plannin
 
 ## 2️⃣ Planning
 
-- **Planner** *(ECC)* — create the technical implementation plan
+- **Planner** *(ECC agent, read-only)* — create the technical implementation plan in the workflow's plan format
 - Use **Sequential Thinking** for complex decisions
 - Define implementation scope
 - Define the testing strategy
@@ -106,12 +108,12 @@ A local web page, continuously updated during requirements discovery and plannin
 
 ## 3️⃣ Development & Quality Assurance
 
-- **Orchestrate** *(ECC)* — coordinate implementation
-- Use subagents or Claude Code Agent Teams depending on complexity
+- The **workflow engine** coordinates implementation *(ECC Orchestrate is not used: it only emits commands to paste)*
+- Use the main conversation, the `tdd-guide` agent or subagents depending on complexity; Agent Teams once compatibility is verified
 - Avoid concurrent modifications to the same files
 - Reuse existing project tooling
 
-### ECC TDD
+### TDD *(ECC `tdd-workflow`)*
 
 | Phase | Goal |
 |-------|------|
@@ -145,9 +147,9 @@ Preserve evidence of test execution.
 
 ### Reviews
 
-- Independent Code Review and Security Review
+- Independent Code Review *(always)* and Security Review *(when triggered)*
 - Reviewer agents never implement their own corrections
-- Reviewers restricted to read-only capabilities and approved analysis commands
+- Reviewers are read-only with no shell; the orchestrator runs the approved analysis commands and passes them the output
 - Block unresolved critical and high-severity findings unless an explicit exception is approved
 - Fix identified issues and rerun affected quality checks
 
@@ -155,7 +157,7 @@ Preserve evidence of test execution.
 
 - Extract acceptance criteria from the original ticket and assign stable identifiers
 - Maintain traceability between ticket, specifications, implementation, tests and proofs
-- Independently verify every acceptance criterion
+- Independently verify every acceptance criterion, with an agent that did not implement the change
 - Detect missing functionality and unintended scope changes
 - Require evidence for each automated validation
 - Explicitly identify criteria requiring manual verification
@@ -247,3 +249,19 @@ Transform OpenSpec and development results into a clear, interactive and verifia
 - Support local multiproject knowledge sharing
 - Prevent unauthorized cross-project disclosure
 - Do not install ECC Continuous Learning in the initial version
+
+---
+
+## 🗺️ Repository map
+
+| Path | Content |
+|------|---------|
+| `.claude/skills/feature`, `bug`, `task` | Entry points: `/feature`, `/bug`, `/task` |
+| `.claude/skills/proofs`, `mr-compose`, `review-feedback` | Entry points: `/proofs`, `/mr-compose`, `/review-feedback` |
+| `.claude/skills/workflow-engine` | Shared engine: roles, risk scoring, controls, phases, invariants |
+| `.claude/skills/search-first`, `iterative-retrieval`, `tdd-workflow` | Supporting skills (from ECC, audited) |
+| `.claude/agents` | `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` (from ECC, audited and patched) |
+| `vendor/ecc` | Pinned upstream copies, checksums, patches |
+| `docs/audit` | ECC static security audit |
+| `docs/status.md` | Security policy, component decisions, backlog, current status |
+| `templates` | Files to copy into a target project |

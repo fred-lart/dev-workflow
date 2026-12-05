@@ -1,29 +1,36 @@
 # Phase: Planning
 
-*Skeleton. ECC Planner is used only once audited and pinned. Until then, plan directly in the main conversation.*
-
 ## Inputs
 
-Ticket, acceptance criteria (feature), diagnosis (bug) or scope (task), Impact Map, risk score and active controls.
+Research results (criteria and Impact Map for a feature, diagnosis for a bug, scope for a task), risk scores and active controls from the run record.
 
-## Steps
+## Who plans
 
-1. **Implementation plan**: ordered, small, verifiable steps. Name the files and components touched, and the order of changes.
-2. **Scope**: list what is in scope and what is explicitly out of scope.
-3. **Complex decisions**: use Sequential Thinking when several options have real trade-offs (local STDIO only, logs kept local). Record the chosen option and why.
-4. **Testing strategy**: which behavior is covered at which level (unit, integration, E2E), without duplicating across levels.
-5. **Business decision matrix** *(if active)*: list every input condition and expected outcome. It becomes the parameterized test table.
-6. **Performance scenarios and budgets** *(if the performance gate is active)*: scenarios, metrics, thresholds, and how the baseline is measured.
-7. **Baseline measurements** *(if the performance gate is active)*: capture before any code change, on the current revision.
-8. **Required proofs**: list the evidence that must exist at delivery.
+Delegate to the `planner` agent (read-only). Give it the inputs above and ask for the plan **in the format below**, not its default template. For a short bug or task plan, the orchestrator may plan directly.
+
+Use Sequential Thinking for decisions with real trade-offs, only once it is installed pinned and local (see controls). Without it, list the options, their trade-offs and the choice in the plan.
+
+## Plan format
+
+1. **Summary**: two or three sentences.
+2. **Scope**: in scope, and explicitly out of scope.
+3. **Steps**: ordered, small, verifiable. For each: files or components, what changes, dependencies, risk.
+4. **Decisions**: options considered, choice, reason.
+5. **Testing strategy**: which behavior is proven at which level (unit, integration, E2E), with no duplication across levels. Map each acceptance criterion (AC-xx) to its tests.
+6. **Business decision matrix** *(if active)*: every input condition and expected outcome; it becomes the parameterized test table.
+7. **Performance** *(if active)*: scenarios, metrics, budgets, and how the baseline is measured.
+8. **Required proofs**: the evidence that must exist at delivery.
+
+## Baseline
+
+If the performance gate is active, measure the baseline now, on the unmodified revision, and record the revision.
 
 ## Approval
 
-- If *human approval of the plan* is active: present the plan and stop. Do not start implementation until the developer explicitly approves.
-- If it is inactive (low risk): state the plan in a few lines and proceed, unless the developer objects.
-- Significant scope or architectural change during development: stop and request renewed approval.
-- Never record approval on the developer's behalf.
+- **Plan approval active**: present the plan and stop. Implementation starts only after the developer explicitly approves. Record the approval in the run record.
+- **Inactive**: state the plan in a few lines and continue unless the developer objects.
+- **During development**, a significant scope or architectural change stops the run for renewed approval.
 
 ## Output
 
-A plan with the sections above, sized to the active preset. Update the Living Specification page when it is active.
+`plan.md` in the run folder, sized to the active controls.

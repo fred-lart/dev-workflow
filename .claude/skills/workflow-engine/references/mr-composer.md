@@ -1,6 +1,6 @@
 # Phase: Merge request composition (`/mr-compose`)
 
-*Skeleton. Reuses the composition engine of the Living Specification page. Merge requests are created through GLab; its availability and permissions are to be verified in the target environment.*
+*Will reuse the composition engine of the Living Specification page (pending implementation). Merge requests are created through GLab; its availability and permissions are to be verified in the target environment.*
 
 ## Goal
 

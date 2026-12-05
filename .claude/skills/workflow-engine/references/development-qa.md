@@ -1,42 +1,41 @@
 # Phase: Development and quality assurance
 
-*Skeleton. ECC Orchestrate, TDD Workflow and reviewer agents are used only once audited and pinned.*
-
 ## Orchestration
 
-- Use the main conversation for small changes. Use subagents, or Agent Teams for large ones *(compatibility pending verification)*.
-- Never let two agents modify the same file at the same time. Split work by file or component.
-- Reuse the project's existing build, test and lint tooling.
+- Small change: implement in the main conversation, following the `tdd-workflow` skill.
+- Larger change: delegate steps to the `tdd-guide` agent or to subagents, one owner per file or component. Two agents never edit the same file at the same time.
+- Claude Code Agent Teams: not used until compatibility is verified *(pending)*.
+- Use the project's existing build, test and lint commands.
 
-## TDD cycle
+## TDD cycle (per plan step)
 
-For each step of the plan:
+1. **RED**: write the tests and run them. Confirm they fail **for the expected reason**, not a typo or a missing import. Save the output.
+2. **GREEN**: write the minimum code to pass. Run the tests. Save the output.
+3. **REFACTOR**: improve structure with all tests passing. Run them again.
 
-1. **RED**: write the tests. Run them and confirm they fail **for the expected reason** (not a typo or missing import). Keep the output as evidence.
-2. **GREEN**: write the minimum code to pass. Run the tests and keep the output.
-3. **REFACTOR**: improve structure with all tests passing. Rerun after the refactor.
+For a bug, the failing test written during research is the first RED.
 
 ## Test levels
 
-- Unit: exhaustive on decision logic; use parameterized tests driven by the decision matrix.
-- Integration: component interactions.
-- E2E: only the relevant user journeys from the Impact Map.
-- Do not repeat at a higher level what a lower level already proves.
+- Unit: exhaustive on decision logic, with parameterized tests from the decision matrix.
+- Integration: interactions between components.
+- E2E: the relevant journeys from the Impact Map only.
+- Do not re-prove at a higher level what a lower level already proves.
 
 ## Quality gates
 
-Run through the project's existing tooling and avoid duplicate checks.
+Run through the project's tooling; skip a check the project's hooks or CI already run.
 
-- **Sonar**: 100% coverage of new testable lines and conditions. Exhaustive combinations for critical business decisions. Document and justify exceptions. Coverage is not proof of correctness.
-- **Mutation testing** *(if active)*: target 95% on the changed code, no unjustified survivors in critical logic. Confirm that a deliberately introduced regression is caught, then restore the original code and rerun the tests.
+- **Sonar** *(always)*: 100% of new testable lines and conditions; exhaustive feasible combinations for critical business decisions. Each exception is documented and justified. Coverage is not proof of correctness.
+- **Mutation testing** *(if active)*: at least 95% on the changed code, no unjustified survivor in critical logic. Check that a deliberately introduced regression is caught, then restore the original code and rerun the tests.
 
 ## Reviews
 
-- Run the code review and security review *(if active)* with agents independent from the implementation.
-- Reviewers are read-only and have no shell. The orchestrator runs the approved analysis commands (diff, dependency audit through the internal registry, security lint) and passes the output in the reviewer's prompt. Reviewers never fix their own findings.
-- Block on unresolved critical and high findings unless the developer approves an explicit exception.
-- After fixes, rerun only the affected checks.
+1. The orchestrator collects the inputs: the diff, the list of changed files, and for the security review the output of the approved analysis commands (dependency audit through the internal registry, security lint).
+2. It passes them to `code-reviewer` *(always)* and `security-reviewer` *(if active)*. Both are read-only and have no shell.
+3. Critical and high findings block until fixed, or until the developer approves a recorded exception.
+4. Fixes are made by the implementer, never by a reviewer. Then only the affected checks run again.
 
 ## Output
 
-Per step: RED and GREEN evidence, gate results, review findings and their resolution.
+Per step: RED and GREEN evidence, gate results, findings and how each was resolved.

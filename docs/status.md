@@ -1,0 +1,80 @@
+# Project status
+
+Living summary of the orchestrator project: policy, component decisions, backlog and status. The workflow itself is described in the [README](../README.md).
+
+## Objective
+
+An adaptive, semi-autonomous development orchestrator on top of Claude Code, combining selected ECC components, Matt Pocock's skills, OpenSpec and GitLab, covering the lifecycle from ticket to human review feedback with enterprise-grade confidentiality, quality, test coverage and performance. Upstream repositories are never modified; a custom orchestration layer wraps selected, audited components.
+
+## Security and confidentiality policy
+
+- Perform static audits of upstream code without executing it.
+- Install ECC components selectively; vendor them pinned with checksums; never install the full plugin.
+- No automatic public searches; search approved internal resources only.
+- Human approval before introducing any external dependency; install only from the internal registry.
+- `npm audit` only through approved internal infrastructure.
+- Approved local executables only; no unauthorized automatic package downloads (no `npx -y`, no `@latest`).
+- Least-privilege permissions for agents; reviewers read-only and independent from implementers.
+- Enforce network restrictions independently of agent instructions.
+- Prevent unauthorized external data transfers; keep relevant logs local.
+- Support centralized local multiproject storage without cross-project disclosure.
+- Preserve existing project Git hooks; avoid redundant quality checks.
+- No systematic Bash command logging in the initial version.
+- No ECC Tools GitHub App; no unapproved external MCP servers.
+
+## Component decisions
+
+From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
+
+| Component | Decision | State |
+|-----------|----------|-------|
+| `iterative-retrieval` | Retain as is | Vendored |
+| `search-first` | Rewrite for internal sources | Vendored, rewritten |
+| `planner` agent | Retain; the engine supplies the plan format | Vendored |
+| `tdd-workflow`, `tdd-guide` | Retain with our coverage gate | Vendored, patched |
+| `code-reviewer`, `security-reviewer` | Retain without shell access | Vendored, patched |
+| ECC Orchestrate | Not used; our workflow engine orchestrates | — |
+| GateGuard | Retain with hardening, after a full read | Not extracted |
+| Commit quality hook | Retain where it does not duplicate project checks | Not extracted |
+| Sequential Thinking | Pinned from the internal registry, local STDIO, logs local | Not installed |
+| Bash command logging | Keep unregistered | — |
+| ECC Continuous Learning, observation hook | Excluded; native Claude Code memory instead | — |
+| ECC Tools GitHub App, other MCP servers | Excluded | — |
+| OpenSpec | Accepted by the project owner | Not integrated |
+| Matt Pocock's skills (Grill with Docs) | Accepted by the project owner; not independently audited | Not integrated |
+
+## Backlog
+
+**Done**
+
+- [x] Workflow described (README)
+- [x] Adaptive selection: work types, risk scoring, control resolution, presets
+- [x] Engine and phase references for the whole lifecycle
+- [x] Entry skills: `/feature`, `/bug`, `/task`, `/proofs`, `/mr-compose`, `/review-feedback`
+- [x] Static audit of the selected ECC skills, agents, hook wiring, MCP configuration and installer
+- [x] Retained ECC components vendored, pinned and patched
+
+**Remaining**
+
+- [ ] Read GateGuard (`gateguard-fact-force.js`) and `tdd-workflow` in full; decide on GateGuard hardening
+- [ ] Extract and register GateGuard and, where useful, the commit quality hook
+- [ ] Install Sequential Thinking pinned and local; verify its logging stays local
+- [ ] Verify the `planner` model pin is allowed in the enterprise environment
+- [ ] Verify compatibility with Claude Code Agent Teams
+- [ ] Integrate OpenSpec and Grill with Docs
+- [ ] Implement the Living Specification page and its composition engine
+- [ ] Select mutation testing, performance and screenshot tooling
+- [ ] Verify GLab availability and permissions
+- [ ] Investigate GitLab Web notifications; select an automated feedback trigger
+- [ ] Decide how the orchestrator is distributed to projects (user-level `~/.claude` or per-project copy)
+- [ ] Decide whether run folders (`.workflow/`) are committed, attached or kept local
+- [ ] Try the light, standard and full presets on real tasks; calibrate the risk thresholds
+- [ ] Validate confidentiality controls in the enterprise environment
+
+## Out of scope for now
+
+Orchestrator Control Center: real-time multiproject board, agent activity visualization, interactive task management, human approval interface, workflow monitoring, centralized merge request tracking. Do not add logging or infrastructure only to anticipate it.
+
+## Current status
+
+Architecture and workflow defined; engine, phases and entry skills written as instructions, **not yet tried on a real task**. Selected ECC components audited statically and vendored. Hooks, Sequential Thinking, OpenSpec, the Living Specification page and tooling are not integrated. No enterprise security certification.

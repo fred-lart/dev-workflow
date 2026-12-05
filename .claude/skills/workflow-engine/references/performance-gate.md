@@ -1,6 +1,6 @@
 # Phase: Performance regression gate
 
-*Skeleton. Tool selection is partly pending (see Tooling). Position: after reviews and acceptance validation, before proof generation.*
+*Tool selection is partly pending (see Tooling). Position: after reviews and acceptance validation, before proof generation.*
 
 ## Applicability
 

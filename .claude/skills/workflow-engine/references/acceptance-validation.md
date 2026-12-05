@@ -1,6 +1,6 @@
 # Phase: Acceptance criteria validation
 
-*Skeleton. Runs after code and security reviews, before the performance gate.*
+*Runs after the reviews, before the performance gate. Writes `traceability.md` in the run folder.*
 
 ## Applicability
 
@@ -12,7 +12,7 @@
 
 1. **Extract** the criteria from the original ticket. Assign stable identifiers (AC-01, AC-02, ...) that never change afterward, even if criteria are reordered or split.
 2. **Trace** each criterion through the chain: ticket, specification, implementation (files), tests, proofs. Record it in a traceability matrix.
-3. **Verify independently**: the verification must not be done by the agent that implemented the criterion. Check each one against the running behavior or the test results, not against the implementer's summary.
+3. **Verify independently**: use a fresh read-only agent that did not implement the change, and give it the test results. Check each one against the running behavior or the test results, not against the implementer's summary.
 4. **Require evidence** for every automated validation: test name and result, command output, or screenshot, tied to the code revision.
 5. **Detect gaps**: criteria with no implementation or no test, and changes in the diff that no criterion explains (unintended scope).
 6. **Flag manual criteria**: criteria that cannot be verified automatically are listed explicitly as *requires manual verification*, with how to verify them.

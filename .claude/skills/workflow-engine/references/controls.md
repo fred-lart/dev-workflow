@@ -1,31 +1,59 @@
 # Controls
 
-*Proposal, to be calibrated on real tasks.* A control is active when its condition is true. Presets are shortcuts that force a set of controls.
+*Proposal, to be calibrated on real tasks.*
 
-| Control | Activated when |
-|---------|----------------|
-| Grill with Docs, OpenSpec specification | Uncertainty >= 2 (feature) |
-| Root-cause diagnosis | Always for `bug` |
-| Impact Map | Scope >= 2 |
-| Living Specification page | OpenSpec specification is active |
-| Business decision matrix, parameterized tests | Business impact >= 2 |
-| Mutation testing | Business impact >= 2, scoped to the change |
-| Sonar quality gate (new lines and conditions) | Always |
-| Performance regression gate | The change touches an API, SQL query or rendering |
-| Security review | Authentication, personal data or user input |
-| Human approval of the plan | Reversibility >= 2 or business impact >= 2 |
-| Renewed approval | Significant scope or architectural change |
-| Full merge request dossier | Three or more controls above are active |
+## Resolution rule
+
+**Active controls = preset baseline + controls triggered by the risk score − controls the developer explicitly turns off.**
+
+- With no preset given, the orchestrator proposes one from the score.
+- Turning a control off needs the developer's explicit agreement and a reason, recorded in the run record and shown in the merge request.
+- Controls marked *always* cannot be turned off.
+
+## Control catalogue
+
+| Control | Triggered when | Preset baseline |
+|---------|----------------|-----------------|
+| Sonar gate on new code (lines, conditions) | *Always* | all |
+| Independent code review | *Always* | all |
+| Acceptance validation with evidence | *Always* (scaled to the type) | all |
+| Root-cause diagnosis | *Always* for `bug` | all |
+| Characterization tests before changing | `task` on code with insufficient coverage | all |
+| Grill with Docs | Uncertainty ≥ 2 (feature) | standard, full |
+| OpenSpec specification | Feature with uncertainty ≥ 2 or business impact ≥ 2 | standard, full |
+| Living Specification page *(pending implementation)* | OpenSpec specification is active | full |
+| Impact Map | Scope ≥ 2 | standard, full |
+| Business decision matrix and parameterized tests | Business impact ≥ 2 | standard, full |
+| Mutation testing, scoped to the change | Business impact ≥ 2 | full |
+| Security review | Authentication, authorization, personal data, user input, secrets, new dependency | full |
+| Performance regression gate | The change touches an API, an SQL query or rendering | full |
+| Plan approval | Reversibility ≥ 2 or business impact ≥ 2 | standard, full |
+| Full merge request dossier | Comprehensive preset, or four or more optional controls active | full |
 
 ## Presets
 
-| Preset | Forces |
-|--------|--------|
-| `--light` | Always-on controls only, plus root-cause diagnosis for bugs |
-| `--standard` | Plan approval, impact map, decision matrix where relevant |
-| `--full` | Every control, including security review and performance gate |
+| Preset | Meaning |
+|--------|---------|
+| `--light` | *Always* controls only; the plan is stated, not approved, unless the risk triggers approval |
+| `--standard` | Adds plan approval, Impact Map, decision matrix, OpenSpec for features |
+| `--full` | Every control |
+
+## Phase matrix
+
+What each phase does by type of work. *Scaled* means the phase runs with only its active controls.
+
+| Phase | `feature` | `bug` | `task` |
+|-------|-----------|-------|--------|
+| 1. Research | Specify: criteria, Impact Map, grilling, OpenSpec | Reproduce, diagnose, failing test | Frame scope, non-regression risks, coverage check |
+| 2. Planning | Full plan | Fix plan, often short | Small verifiable steps |
+| 3. Development and QA | TDD, gates, reviews | TDD from the failing test, gates, reviews | Characterization tests, refactor, gates, reviews |
+| 4. Acceptance validation | Every acceptance criterion | Defect gone, neighbors still work | Behavior unchanged |
+| 5. Performance gate | If triggered | If triggered | If triggered |
+| 6. Proofs | Scaled | Before-and-after of the defect, test evidence | Test evidence, performance if triggered |
+| 7. Merge request | Scaled | Scaled | Scaled |
 
 ## Dependencies on pending work
 
-- ECC components (Planner, TDD Workflow, reviewers, Orchestrate) are used only once audited and pinned.
-- Mutation testing and performance tooling selection is pending.
+- Mutation testing, performance and screenshot tooling are not selected yet.
+- Sequential Thinking is used only once installed pinned from the internal registry over local STDIO (audit finding H3).
+- The Living Specification page and OpenSpec integration are not implemented yet.

@@ -23,6 +23,8 @@ The commit is the tip of the default branch, not a tagged release. Pin this comm
 
 **Not a certification.** This is the input for the enterprise security review, not a replacement for it.
 
+> **Implementation status.** The recommended extraction has been applied for the skills and agents: see `vendor/ecc/` and [docs/status.md](../status.md). Hooks and Sequential Thinking are not extracted yet.
+
 ## Summary of decisions
 
 | Component | Handoff decision | Audit result | New decision |

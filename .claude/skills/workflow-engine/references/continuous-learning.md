@@ -1,6 +1,6 @@
 # Phase: Continuous learning
 
-*Skeleton. Uses Claude Code's native memory only. ECC Continuous Learning is not installed in the initial version; reassess it only if native memory proves insufficient.*
+*Uses Claude Code's native memory only. ECC Continuous Learning is not installed in the initial version; reassess it only if native memory proves insufficient.*
 
 ## When
 

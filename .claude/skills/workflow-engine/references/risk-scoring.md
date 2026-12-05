@@ -2,7 +2,7 @@
 
 *Proposal, to be calibrated on real tasks.*
 
-Score each axis from 0 to 3.
+Score each axis from 0 to 3, from the ticket and what research found. Give a one-line reason per score.
 
 | Axis | 0 | 1 | 2 | 3 |
 |------|---|---|---|---|
@@ -13,8 +13,17 @@ Score each axis from 0 to 3.
 
 ## Preset proposal
 
-- **Lightweight**: no axis above 1 and total of 3 or less
-- **Full**: any axis at 3, or total of 8 or more
+- **Lightweight**: no axis above 1, and a total of 3 or less
+- **Comprehensive**: any axis at 3, or a total of 8 or more
 - **Standard**: everything else
 
-Always show the four scores and the reason for the proposed preset. Ask the developer to confirm or override.
+## When to re-score
+
+Re-score at the end of each phase, and immediately when:
+
+- a bug's root cause lies in shared code or several components;
+- the Impact Map finds a dependency that was not expected;
+- the change needs a migration or touches a public contract;
+- tests reveal untested legacy code in the path of the change.
+
+A higher score adds controls (escalation). A lower score never removes controls on its own.

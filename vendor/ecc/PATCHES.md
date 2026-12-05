@@ -17,4 +17,5 @@ Unified diffs are in `patches/`. `search-first` has no diff: it is a full rewrit
 ## Open points
 
 - `planner` pins `model: opus` in its frontmatter; confirm it is available in the enterprise environment.
-- Because the reviewers no longer have a shell, the orchestrator must run the approved analysis commands and pass their output in the prompt. The development and QA phase reference should say so.
+- Because the reviewers no longer have a shell, the orchestrator runs the approved analysis commands and passes their output in the prompt (see the development and QA phase reference).
+- `planner` keeps its default plan template; the planning phase reference tells it to use the workflow's plan format instead.
