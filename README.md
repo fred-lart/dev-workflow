@@ -27,7 +27,7 @@ All three share the same orchestration engine.
 
 | Control | Activated when |
 |---------|----------------|
-| Grill with Docs, OpenSpec specification | Uncertainty is high |
+| Ticket refinement (Grill with Docs), OpenSpec specification | Uncertainty is high |
 | Impact Map | Scope is high |
 | Business decision matrix, mutation testing | Business impact is high |
 | Performance Regression Gate | The change touches an API, SQL query or rendering |
@@ -68,7 +68,11 @@ Adapted to the type of work:
   - APIs and services
   - Direct and indirect dependencies
   - Confirmed and potential impacts
-- **Grill with Docs** *(Matt Pocock)* — clarify requirements and challenge assumptions with the developer, within the main conversation
+- **Ticket refinement** — `/refine`, based on Grill with Docs *(Matt Pocock)*: rounds of numbered questions with recommended answers until every decision is settled, within the main conversation
+  - Facts are looked up by a read-only agent in approved sources; decisions are the developer's
+  - Every decision is logged word for word and linked to the acceptance criteria it affects
+  - Glossary and ADRs updated as terms and hard decisions resolve
+  - Runs standalone before `/feature`, or inside it
 - **Domain Modeling** — document business concepts, terminology and decisions
 - Formalize requirements using **OpenSpec** (authoritative source of requirements)
 - Maintain the **Living Specification Composer**
@@ -259,9 +263,10 @@ Transform OpenSpec and development results into a clear, interactive and verifia
 | `.claude/skills/feature`, `bug`, `task` | Entry points: `/feature`, `/bug`, `/task` |
 | `.claude/skills/proofs`, `mr-compose`, `review-feedback` | Entry points: `/proofs`, `/mr-compose`, `/review-feedback` |
 | `.claude/skills/workflow-engine` | Shared engine: roles, risk scoring, controls, phases, invariants |
+| `.claude/skills/refine`, `domain-modeling` | Ticket refinement and domain language (from Matt Pocock, audited) |
 | `.claude/skills/search-first`, `iterative-retrieval`, `tdd-workflow` | Supporting skills (from ECC, audited) |
 | `.claude/agents` | `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` (from ECC, audited and patched) |
-| `vendor/ecc` | Pinned upstream copies, checksums, patches |
-| `docs/audit` | ECC static security audit |
+| `vendor/ecc`, `vendor/mattpocock` | Pinned upstream copies, checksums, patches |
+| `docs/audit` | Static security audits (ECC, Matt Pocock skills) |
 | `docs/status.md` | Security policy, component decisions, backlog, current status |
 | `templates` | Files to copy into a target project |

@@ -41,7 +41,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 | ECC Continuous Learning, observation hook | Excluded; native Claude Code memory instead | — |
 | ECC Tools GitHub App, other MCP servers | Excluded | — |
 | OpenSpec | Accepted by the project owner | Not integrated |
-| Matt Pocock's skills (Grill with Docs) | Accepted by the project owner; not independently audited | Not integrated |
+| Matt Pocock's `grill-with-docs` | Statically audited ([audit](audit/mattpocock-skills-audit.md)); method retained | `domain-modeling` vendored as is; `refine` written from `grilling` + `domain-modeling` |
 
 ## Backlog
 
@@ -53,6 +53,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] Entry skills: `/feature`, `/bug`, `/task`, `/proofs`, `/mr-compose`, `/review-feedback`
 - [x] Static audit of the selected ECC skills, agents, hook wiring, MCP configuration and installer
 - [x] Retained ECC components vendored, pinned and patched
+- [x] Grill with Docs audited and adapted into `/refine` (ticket refinement with decision log)
 
 **Remaining**
 
@@ -61,13 +62,14 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [ ] Install Sequential Thinking pinned and local; verify its logging stays local
 - [ ] Verify the `planner` model pin is allowed in the enterprise environment
 - [ ] Verify compatibility with Claude Code Agent Teams
-- [ ] Integrate OpenSpec and Grill with Docs
+- [ ] Integrate OpenSpec, starting from `refinement.md`
 - [ ] Implement the Living Specification page and its composition engine
 - [ ] Select mutation testing, performance and screenshot tooling
 - [ ] Verify GLab availability and permissions
 - [ ] Investigate GitLab Web notifications; select an automated feedback trigger
 - [ ] Decide how the orchestrator is distributed to projects (user-level `~/.claude` or per-project copy)
 - [ ] Decide whether run folders (`.workflow/`) are committed, attached or kept local
+- [ ] Try `/refine` on a real ticket
 - [ ] Try the light, standard and full presets on real tasks; calibrate the risk thresholds
 - [ ] Validate confidentiality controls in the enterprise environment
 

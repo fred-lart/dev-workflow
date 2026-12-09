@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS`
 
 ## Research
 
-1. **Ticket**: observed behavior, expected behavior, environment, frequency.
+1. **Ticket**: observed behavior, expected behavior, environment, frequency. If the expected behavior is unclear, run the `refine` skill at light depth first.
 2. **Reproduce** the defect. If it cannot be reproduced, stop and ask the developer for more information. Do not fix what you cannot reproduce.
 3. **Diagnose the root cause** with `iterative-retrieval`. State the cause and how it differs from the symptom.
 4. **Capture it in a failing test** (RED) that fails for the reported reason. This test is the first RED of the development phase.

@@ -19,7 +19,7 @@
 | Acceptance validation with evidence | *Always* (scaled to the type) | all |
 | Root-cause diagnosis | *Always* for `bug` | all |
 | Characterization tests before changing | `task` on code with insufficient coverage | all |
-| Grill with Docs | Uncertainty ≥ 2 (feature) | standard, full |
+| Ticket refinement (`refine`, Grill with Docs method) | Feature with uncertainty ≥ 2; bug or task whose expected behavior or scope is unclear | standard, full (feature) |
 | OpenSpec specification | Feature with uncertainty ≥ 2 or business impact ≥ 2 | standard, full |
 | Living Specification page *(pending implementation)* | OpenSpec specification is active | full |
 | Impact Map | Scope ≥ 2 | standard, full |
@@ -44,7 +44,7 @@ What each phase does by type of work. *Scaled* means the phase runs with only it
 
 | Phase | `feature` | `bug` | `task` |
 |-------|-----------|-------|--------|
-| 1. Research | Specify: criteria, Impact Map, grilling, OpenSpec | Reproduce, diagnose, failing test | Frame scope, non-regression risks, coverage check |
+| 1. Research | Specify: criteria, refinement, Impact Map, OpenSpec | Reproduce, diagnose, failing test | Frame scope, non-regression risks, coverage check |
 | 2. Planning | Full plan | Fix plan, often short | Small verifiable steps |
 | 3. Development and QA | TDD, gates, reviews | TDD from the failing test, gates, reviews | Characterization tests, refactor, gates, reviews |
 | 4. Acceptance validation | Every acceptance criterion | Defect gone, neighbors still work | Behavior unchanged |
@@ -57,3 +57,4 @@ What each phase does by type of work. *Scaled* means the phase runs with only it
 - Mutation testing, performance and screenshot tooling are not selected yet.
 - Sequential Thinking is used only once installed pinned from the internal registry over local STDIO (audit finding H3).
 - The Living Specification page and OpenSpec integration are not implemented yet.
+- Ticket refinement depth follows the preset (see the `refine` skill).

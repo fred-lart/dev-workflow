@@ -19,10 +19,11 @@ Shared by `/feature`, `/bug` and `/task`. The entry-point skill sets the **type 
 | Implementer | Main conversation for small changes; `tdd-guide` agent or subagents for larger ones | Read, write, run tests |
 | Code reviewer | `code-reviewer` agent (ECC, patched: no shell) | Read-only |
 | Security reviewer | `security-reviewer` agent (ECC, patched: no shell) | Read-only |
+| Fact finder | A fresh read-only agent used during refinement and research, approved internal sources only | Read-only |
 | Acceptance verifier | A fresh agent that did not implement the change | Read-only, plus test results supplied by the orchestrator |
 | Human | The developer; human reviewers on the merge request | Approves plans, exceptions, dependencies, replies |
 
-Supporting skills: `search-first` (internal sources only), `iterative-retrieval`, `tdd-workflow`.
+Supporting skills: `refine` (ticket refinement, from Matt Pocock's Grill with Docs), `domain-modeling`, `search-first` (internal sources only), `iterative-retrieval`, `tdd-workflow`.
 
 ECC's Orchestrate is **not** used: the audit showed it only emits commands for the user to paste. This engine is the orchestrator.
 
@@ -54,7 +55,7 @@ ECC's Orchestrate is **not** used: the audit showed it only emits commands for t
 The run stops and waits for the developer at:
 
 - the control proposal (step 4);
-- the end of grilling, before the specification is formalized (feature, when active);
+- the end of ticket refinement, to confirm a shared understanding before the specification is formalized (when active);
 - plan approval (when active);
 - any new external dependency, scope change, architectural change or exception to a blocking finding;
 - the merge request draft, before it is created;
@@ -79,6 +80,7 @@ Keep the run's artifacts in one local folder: `.workflow/<ticket-id>/` at the pr
 | File | Content |
 |------|---------|
 | `record.md` | Type, scores, preset, active and disabled controls with reasons, approvals (who, when, what), escalations, exceptions |
+| `refinement.md` | Refined criteria, decision log, out of scope, facts, open questions |
 | `plan.md` | The approved plan |
 | `traceability.md` | Acceptance criteria matrix |
 | `proofs/` | Evidence, with an index tied to the code revision |

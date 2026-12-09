@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS`
 
 ## Research
 
-1. **Ticket**: the goal, and what must **not** change.
+1. **Ticket**: the goal, and what must **not** change. If either is unclear, run the `refine` skill at light depth first.
 2. **Scope**: affected code, and non-regression risks.
 3. **Coverage check** on the affected code. If it is insufficient, plan characterization tests that pin the current behavior before any change.
 4. **Score the risk** and resolve the controls.
