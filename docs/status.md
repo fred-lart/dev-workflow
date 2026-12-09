@@ -59,6 +59,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] `/refine` strengthened with the opening play-back, why-first question, play-back as you go and a read-only builder check
 - [x] Run artifacts moved to a local workspace outside the repository, with history; OpenSpec change made the self-sufficient review artifact; refinement made opt-in
 - [x] Only the OpenSpec change is committed: glossary, ADRs, approved sources and TDD evidence moved to the local workspace
+- [x] Evidence pack: reviewer-facing artifacts posted to the merge request (comment plus attachments), never to git
 
 **Remaining**
 
@@ -70,7 +71,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [ ] Approve and install the `openspec` CLI locally for validation (optional)
 - [ ] Implement the Living Specification page and its composition engine
 - [ ] Select mutation testing, performance and screenshot tooling
-- [ ] Verify GLab availability and permissions
+- [ ] Verify GLab availability and permissions, the upload command, who can open uploaded files, and size limits
 - [ ] Investigate GitLab Web notifications; select an automated feedback trigger
 - [ ] Decide how the orchestrator is distributed to projects (user-level `~/.claude` or per-project copy)
 - [ ] Set up the local workspace access (`--add-dir` or `additionalDirectories`) in the distribution

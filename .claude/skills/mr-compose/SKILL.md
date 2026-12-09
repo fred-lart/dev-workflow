@@ -16,3 +16,4 @@ Arguments: `$ARGUMENTS`
 - List disabled controls and approved exceptions, with their reasons.
 - Show the draft and wait for approval before creating anything.
 - Leave the reviewer checklist unchecked.
+- After the merge request exists, post the [evidence pack](../workflow-engine/references/evidence-pack.md): show the masked content first, post only after approval.

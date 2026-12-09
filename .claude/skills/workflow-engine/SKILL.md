@@ -61,6 +61,7 @@ The run stops and waits for the developer at:
 - approval of the OpenSpec change before implementation (when plan approval is active);
 - any new external dependency, scope change, architectural change or exception to a blocking finding;
 - the merge request draft, before it is created;
+- the evidence pack (list and masked content), before it is posted;
 - any reply to reviewers, before it is posted.
 
 ## 4. Invariants (every level)
@@ -110,4 +111,6 @@ Per ticket, `~/.dev-workflow/<project>/<ticket-id>/`:
 - The workspace keeps the history of every run on the developer's machine across sessions.
 - One folder per project; an agent working on one project never reads another project's workspace.
 - Claude Code must be allowed to read and write the workspace: add it as an additional working directory (`--add-dir` or `permissions.additionalDirectories` in the user settings).
-- Proofs needed by reviewers are attached to the merge request only after masking and with the developer's approval.
+**On the merge request (GitLab, outside git history):**
+
+What reviewers need from the workspace (traceability, TDD evidence, refinement decisions, glossary and ADR excerpts, screenshots and reports) is posted as an [evidence pack](references/evidence-pack.md): one dedicated comment plus uploaded attachments, masked, posted only after the developer approves, and tied to the code revision.

@@ -20,7 +20,7 @@ Turn the OpenSpec change and the development results into a clear, verifiable de
 | Traceability | Acceptance criteria matrix: criterion, implementation, tests, proof, status |
 | Developer checklist | Definition of Done, filled in by the developer |
 | Reviewer checklist | Separate list for the human reviewer, left unchecked |
-| Links | The OpenSpec change folder in the repository, the original ticket, and the proofs attached to the merge request (local workspace paths are never shown) |
+| Links | The OpenSpec change folder in the repository, the original ticket, and the evidence pack comment (local workspace paths are never shown) |
 
 ## Rules
 
@@ -37,8 +37,9 @@ Turn the OpenSpec change and the development results into a clear, verifiable de
 2. Compose the description from the sections above.
 3. Show the draft to the developer before creating anything.
 4. After approval, create the merge request with GLab, on the intended branch and target.
-5. Return the merge request link.
+5. Post the [evidence pack](evidence-pack.md) as a dedicated comment, after the developer approves its masked content, and link it from the description.
+6. Return the merge request link.
 
 ## After review feedback
 
-Update the description for the new revision, regenerate affected sections, keep human validations, and flag any validation invalidated by the new changes.
+Update the description for the new revision, regenerate affected sections, post a new evidence pack for the new revision (the earlier one is marked superseded), keep human validations, and flag any validation invalidated by the new changes.

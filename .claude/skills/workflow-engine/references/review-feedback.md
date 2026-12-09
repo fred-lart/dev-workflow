@@ -17,7 +17,7 @@
 6. **Request approval** for significant scope or architectural changes. Do not implement them before it is given.
 7. **Rerun** the affected tests, quality gates, acceptance validation and performance gate. Scope the rerun to the change.
 8. **Update the OpenSpec change** when a correction changes requirements, design or tasks, so it stays the self-sufficient reference.
-9. **Regenerate** the affected proofs, tied to the new revision.
+9. **Regenerate** the affected proofs, tied to the new revision, and prepare a new [evidence pack](evidence-pack.md) (posted after approval; the earlier one is marked superseded).
 10. **Update** the merge request description.
 11. **Prepare responses** to reviewers as drafts.
 

@@ -38,3 +38,7 @@
 ## After review feedback
 
 Regenerate only the proofs affected by the new changes, record the new revision, and keep the old ones marked as superseded.
+
+## Sharing with reviewers
+
+Proofs never go into git. Reviewers see them through the [evidence pack](evidence-pack.md) posted on the merge request, after masking and the developer's approval.

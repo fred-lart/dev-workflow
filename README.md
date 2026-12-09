@@ -49,7 +49,7 @@ All three share the same orchestration engine.
 - Reduce process overhead without compromising relevant quality or security requirements
 - Keep documentation, testing scope and proofs proportional to the change
 
-**Where things live.** Only the **OpenSpec change** (`openspec/changes/<change-id>/`) is committed, with the code and tests: it is the single, self-sufficient artifact for review. Everything else stays in the developer's local workspace outside the repository: per project in `~/.dev-workflow/<project>/` (approved sources, glossary, ADRs), per ticket in `~/.dev-workflow/<project>/<ticket-id>/` (record, refinement, traceability, proofs, history).
+**Where things live.** Only the **OpenSpec change** (`openspec/changes/<change-id>/`) is committed, with the code and tests: it is the single, self-sufficient artifact for review. Everything else stays in the developer's local workspace outside the repository: per project in `~/.dev-workflow/<project>/` (approved sources, glossary, ADRs), per ticket in `~/.dev-workflow/<project>/<ticket-id>/` (record, refinement, traceability, proofs, history). What reviewers need from it is posted to the merge request as an **evidence pack** (a dedicated comment plus attachments, masked, posted after approval), so it never enters git history.
 
 ## 1️⃣ Research & Requirements Discovery
 
