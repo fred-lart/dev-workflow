@@ -41,7 +41,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 | ECC Continuous Learning, observation hook | Excluded; native Claude Code memory instead | — |
 | ECC Tools GitHub App, other MCP servers | Excluded | — |
 | Superpowers `brainstorming` | Statically audited ([audit](audit/superpowers-brainstorming-audit.md)); approaches, opening play-back, play-back as you go and builder check retained; plugin not installed | Adapted into planning and `/refine` |
-| OpenSpec | Accepted by the project owner | Not integrated |
+| OpenSpec | Accepted by the project owner; format checked against v2.3.0 | The reviewable artifact: one self-sufficient change per ticket, written after the approach is chosen; CLI validation if approved locally |
 | Matt Pocock's `grill-with-docs` | Statically audited ([audit](audit/mattpocock-skills-audit.md)); method retained | `domain-modeling` vendored as is; `refine` written from `grilling` + `domain-modeling` |
 
 ## Backlog
@@ -57,6 +57,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] Grill with Docs audited and adapted into `/refine` (ticket refinement with decision log)
 - [x] Approaches step (from Superpowers' brainstorming) added to planning
 - [x] `/refine` strengthened with the opening play-back, why-first question, play-back as you go and a read-only builder check
+- [x] Run artifacts moved to a local workspace outside the repository, with history; OpenSpec change made the self-sufficient review artifact; refinement made opt-in
 
 **Remaining**
 
@@ -65,13 +66,13 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [ ] Install Sequential Thinking pinned and local; verify its logging stays local
 - [ ] Verify the `planner` model pin is allowed in the enterprise environment
 - [ ] Verify compatibility with Claude Code Agent Teams
-- [ ] Integrate OpenSpec, starting from `refinement.md`
+- [ ] Approve and install the `openspec` CLI locally for validation (optional)
 - [ ] Implement the Living Specification page and its composition engine
 - [ ] Select mutation testing, performance and screenshot tooling
 - [ ] Verify GLab availability and permissions
 - [ ] Investigate GitLab Web notifications; select an automated feedback trigger
 - [ ] Decide how the orchestrator is distributed to projects (user-level `~/.claude` or per-project copy)
-- [ ] Decide whether run folders (`.workflow/`) are committed, attached or kept local
+- [ ] Set up the local workspace access (`--add-dir` or `additionalDirectories`) in the distribution
 - [ ] Try `/refine` on a real ticket
 - [ ] Try the light, standard and full presets on real tasks; calibrate the risk thresholds
 - [ ] Validate confidentiality controls in the enterprise environment

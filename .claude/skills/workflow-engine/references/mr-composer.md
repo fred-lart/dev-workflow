@@ -4,7 +4,7 @@
 
 ## Goal
 
-Turn the specification and development results into a clear, verifiable delivery dossier for a human reviewer. Do not copy OpenSpec documents. Size the description to the active preset.
+Turn the OpenSpec change and the development results into a clear, verifiable delivery dossier for a human reviewer. The OpenSpec change in the repository is the reference: link to it, summarize it, and add what it cannot hold (results, proofs, indicators). Do not copy it. Size the description to the active preset.
 
 ## Sections
 
@@ -20,7 +20,7 @@ Turn the specification and development results into a clear, verifiable delivery
 | Traceability | Acceptance criteria matrix: criterion, implementation, tests, proof, status |
 | Developer checklist | Definition of Done, filled in by the developer |
 | Reviewer checklist | Separate list for the human reviewer, left unchecked |
-| Links | Original specification and supporting evidence |
+| Links | The OpenSpec change folder in the repository, the original ticket, and the proofs attached to the merge request (local workspace paths are never shown) |
 
 ## Rules
 

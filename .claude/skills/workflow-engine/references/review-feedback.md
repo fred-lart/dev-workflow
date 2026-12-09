@@ -16,9 +16,10 @@
 5. **Implement** the approved corrections, following the same TDD cycle and invariants as the main workflow.
 6. **Request approval** for significant scope or architectural changes. Do not implement them before it is given.
 7. **Rerun** the affected tests, quality gates, acceptance validation and performance gate. Scope the rerun to the change.
-8. **Regenerate** the affected proofs, tied to the new revision.
-9. **Update** the merge request description.
-10. **Prepare responses** to reviewers as drafts.
+8. **Update the OpenSpec change** when a correction changes requirements, design or tasks, so it stays the self-sufficient reference.
+9. **Regenerate** the affected proofs, tied to the new revision.
+10. **Update** the merge request description.
+11. **Prepare responses** to reviewers as drafts.
 
 ## Human validations
 

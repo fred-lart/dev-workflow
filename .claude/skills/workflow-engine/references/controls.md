@@ -19,8 +19,8 @@
 | Acceptance validation with evidence | *Always* (scaled to the type) | all |
 | Root-cause diagnosis | *Always* for `bug` | all |
 | Characterization tests before changing | `task` on code with insufficient coverage | all |
-| Ticket refinement (`refine`, Grill with Docs method) | Feature with uncertainty ≥ 2; bug or task whose expected behavior or scope is unclear | standard, full (feature) |
-| OpenSpec specification | Feature with uncertainty ≥ 2 or business impact ≥ 2 | standard, full |
+| Ticket refinement (`refine`, Grill with Docs method) | **Opt-in.** Offered when uncertainty ≥ 2, or when a bug's expected behavior or a task's scope is unclear; runs only if the developer wants it, or when asked with `--refine` or `/refine` | none: never forced by a preset |
+| OpenSpec change (the reviewable artifact) | *Always*, scaled: lite for light, full for standard and full | all |
 | Living Specification page *(pending implementation)* | OpenSpec specification is active | full |
 | Impact Map | Scope ≥ 2 | standard, full |
 | Business decision matrix and parameterized tests | Business impact ≥ 2 | standard, full |
@@ -36,7 +36,7 @@
 | Preset | Meaning |
 |--------|---------|
 | `--light` | *Always* controls only; the plan is stated, not approved, unless the risk triggers approval |
-| `--standard` | Adds plan approval, Impact Map, decision matrix, OpenSpec for features |
+| `--standard` | Adds plan approval, Impact Map, decision matrix, full OpenSpec change |
 | `--full` | Every control |
 
 ## Phase matrix
@@ -45,8 +45,8 @@ What each phase does by type of work. *Scaled* means the phase runs with only it
 
 | Phase | `feature` | `bug` | `task` |
 |-------|-----------|-------|--------|
-| 1. Research | Specify: criteria, refinement, Impact Map, OpenSpec | Reproduce, diagnose, failing test | Frame scope, non-regression risks, coverage check |
-| 2. Planning | Approaches, then full plan | Fix approaches (symptom vs root cause), short plan | Migration approaches, small verifiable steps |
+| 1. Research | Criteria, Impact Map; refinement if the developer wants it | Reproduce, diagnose, failing test | Frame scope, non-regression risks, coverage check |
+| 2. Planning | Approaches, then the OpenSpec change | Fix approaches (symptom vs root cause), OpenSpec change | Migration approaches, OpenSpec change (`skip_specs` if behavior is unchanged) |
 | 3. Development and QA | TDD, gates, reviews | TDD from the failing test, gates, reviews | Characterization tests, refactor, gates, reviews |
 | 4. Acceptance validation | Every acceptance criterion | Defect gone, neighbors still work | Behavior unchanged |
 | 5. Performance gate | If triggered | If triggered | If triggered |
@@ -57,5 +57,6 @@ What each phase does by type of work. *Scaled* means the phase runs with only it
 
 - Mutation testing, performance and screenshot tooling are not selected yet.
 - Sequential Thinking is used only once installed pinned from the internal registry over local STDIO (audit finding H3).
-- The Living Specification page and OpenSpec integration are not implemented yet.
-- Ticket refinement depth follows the preset (see the `refine` skill).
+- The Living Specification page is not implemented yet.
+- The `openspec` CLI is used for validation only if approved and installed locally.
+- When the developer chooses to refine, its depth follows the preset (see the `refine` skill).

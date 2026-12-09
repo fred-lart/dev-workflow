@@ -8,7 +8,7 @@ You have been handed a refined ticket and asked to plan how to build it.
 You cannot talk to the people who wrote it. You may read the repository to
 understand the code it refers to, but use no other source.
 
-Read [PATH to .workflow/<ticket-id>/refinement.md].
+Read [PATH to refinement.md in the local workspace].
 
 Report only the questions you would still need answered before you could
 plan this well: places where you would have to guess and a wrong guess

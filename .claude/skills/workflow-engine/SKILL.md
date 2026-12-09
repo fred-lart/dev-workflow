@@ -29,7 +29,7 @@ ECC's Orchestrate is **not** used: the audit showed it only emits commands for t
 
 ## 2. Procedure
 
-1. **Open a run record** (section 5).
+1. **Open the run record** in the local workspace (section 5).
 2. **Score the risk** on four axes ([risk-scoring](references/risk-scoring.md)).
 3. **Resolve the controls** ([controls](references/controls.md)): preset baseline, plus controls triggered by the risk score, minus controls the developer explicitly turns off.
 4. **Show the proposal** in a few lines: scores, preset, active controls, and why. Wait for the developer to confirm or adjust.
@@ -38,7 +38,7 @@ ECC's Orchestrate is **not** used: the audit showed it only emits commands for t
    | # | Phase | Reference |
    |---|-------|-----------|
    | 1 | Research and requirements (starting point set by the entry skill) | entry skill |
-   | 2 | Planning: approaches, then detailed plan | [approaches](references/approaches.md), [planning](references/planning.md) |
+   | 2 | Planning: approaches, detailed plan, OpenSpec change | [approaches](references/approaches.md), [planning](references/planning.md), [openspec](references/openspec.md) |
    | 3 | Development and quality assurance | [development-qa](references/development-qa.md) |
    | 4 | Acceptance criteria validation | [acceptance-validation](references/acceptance-validation.md) |
    | 5 | Performance regression gate | [performance-gate](references/performance-gate.md) |
@@ -55,9 +55,10 @@ ECC's Orchestrate is **not** used: the audit showed it only emits commands for t
 The run stops and waits for the developer at:
 
 - the control proposal (step 4);
-- the end of ticket refinement, to confirm a shared understanding before the specification is formalized (when active);
+- the offer to refine the ticket: refinement runs only if the developer wants it;
+- the end of ticket refinement, to confirm a shared understanding (when refinement was chosen);
 - the choice of approach, when there is more than one sensible way;
-- plan approval (when active);
+- approval of the OpenSpec change before implementation (when plan approval is active);
 - any new external dependency, scope change, architectural change or exception to a blocking finding;
 - the merge request draft, before it is created;
 - any reply to reviewers, before it is posted.
@@ -74,16 +75,29 @@ The run stops and waits for the developer at:
 - Mask sensitive data in every artifact.
 - Say what was verified and what is assumed.
 
-## 5. Run record
+## 5. Where things live
 
-Keep the run's artifacts in one local folder: `.workflow/<ticket-id>/` at the project root.
+Two places, on purpose.
+
+**In the repository (committed, reviewed):**
+
+- the **OpenSpec change** in `openspec/changes/<change-id>/`: the single artifact a reviewer needs, self-sufficient (see [openspec](references/openspec.md));
+- the code and tests;
+- the glossary and ADRs, when refinement or planning updates them.
+
+**In the developer's local workspace (never committed, never sent anywhere):**
+
+`~/.dev-workflow/<project>/<ticket-id>/`, or under `$DEV_WORKFLOW_HOME` if set. `<project>` is the repository's remote path with `/` replaced by `-` (for example `group-subgroup-repo`), or the folder name when there is no remote.
 
 | File | Content |
 |------|---------|
 | `record.md` | Type, scores, preset, active and disabled controls with reasons, approvals (who, when, what), escalations, exceptions |
-| `refinement.md` | Refined criteria, decision log, out of scope, facts, open questions |
-| `plan.md` | The approved plan |
-| `traceability.md` | Acceptance criteria matrix |
-| `proofs/` | Evidence, with an index tied to the code revision |
+| `refinement.md` | Refinement output, when the developer chose to refine: criteria, decision log, facts, open questions |
+| `traceability.md` | Acceptance criteria matrix with evidence |
+| `proofs/` | Evidence and its index, tied to the code revision |
+| `history/` | Earlier versions: before a file is rewritten, the previous version is copied here with a timestamp (`refinement.2026-12-09T14-30.md`). Nothing is deleted |
 
-The folder is not committed by default: proofs can contain sensitive data. Whether to commit it, attach it to the merge request or keep it local is a project decision *(pending)*.
+- The workspace keeps the history of every run on the developer's machine across sessions.
+- One folder per project; an agent working on one project never reads another project's workspace.
+- Claude Code must be allowed to read and write the workspace: add it as an additional working directory (`--add-dir` or `permissions.additionalDirectories` in the user settings).
+- Proofs needed by reviewers are attached to the merge request only after masking and with the developer's approval.

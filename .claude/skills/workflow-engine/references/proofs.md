@@ -32,7 +32,7 @@
 2. Capture the **before** state from the base revision, then the **after** state from the modified revision.
 3. Generate comparisons (visual diff, response diff, performance table).
 4. Mask sensitive data and re-check the result.
-5. Store proofs in `proofs/` in the run folder, with an index linking each proof to its criterion ID and its revision.
+5. Store proofs in `proofs/` in the local workspace, with an index linking each proof to its criterion ID and its revision.
 6. Report any required proof that could not be produced and why. Never fabricate or reuse a proof from another revision.
 
 ## After review feedback

@@ -7,10 +7,10 @@ disable-model-invocation: true
 
 # /proofs
 
-Run the [proof generation phase](../workflow-engine/references/proofs.md) for the run in `.workflow/<ticket-id>/`, using the active controls in its `record.md`. Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md).
+Run the [proof generation phase](../workflow-engine/references/proofs.md) for the run in the local workspace (`~/.dev-workflow/<project>/<ticket-id>/`), using the active controls in its `record.md`. Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md).
 
 Arguments: `$ARGUMENTS`
 
-- Without a run folder, ask which ticket the proofs are for.
+- Without a workspace for this ticket, ask which ticket the proofs are for.
 - After review changes, regenerate only the affected proofs and mark the old ones as superseded.
 - Report every required proof that could not be produced, and why. Never reuse a proof from another revision.

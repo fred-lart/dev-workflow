@@ -8,7 +8,7 @@ The workflow depends on two independent dimensions: the **type of work** and its
 
 | Entry point | Type | Starting point |
 |-------------|------|----------------|
-| `/feature` | New feature or business logic change | Specify (tickets, acceptance criteria, OpenSpec) |
+| `/feature` | New feature or business logic change | Specify (ticket, acceptance criteria) |
 | `/bug` | Defect | Reproduce, then diagnose the root cause |
 | `/task` | Technical task: refactoring, upgrade, configuration, tech debt | Frame scope and non-regression risks |
 
@@ -27,7 +27,7 @@ All three share the same orchestration engine.
 
 | Control | Activated when |
 |---------|----------------|
-| Ticket refinement (Grill with Docs), OpenSpec specification | Uncertainty is high |
+| Ticket refinement (Grill with Docs) | Offered when uncertainty is high; runs only if the developer wants it |
 | Impact Map | Scope is high |
 | Business decision matrix, mutation testing | Business impact is high |
 | Performance Regression Gate | The change touches an API, SQL query or rendering |
@@ -49,7 +49,7 @@ All three share the same orchestration engine.
 - Reduce process overhead without compromising relevant quality or security requirements
 - Keep documentation, testing scope and proofs proportional to the change
 
-Every run keeps its record, plan, traceability matrix and proofs in a local `.workflow/<ticket-id>/` folder.
+**Where things live.** The **OpenSpec change** (`openspec/changes/<change-id>/`) is committed with the code and is the single, self-sufficient artifact for review. Everything else from a run (record, refinement, traceability, proofs, history) stays in the developer's local workspace, `~/.dev-workflow/<project>/<ticket-id>/`, outside the repository.
 
 ## 1️⃣ Research & Requirements Discovery
 
@@ -68,7 +68,7 @@ Adapted to the type of work:
   - APIs and services
   - Direct and indirect dependencies
   - Confirmed and potential impacts
-- **Ticket refinement** — `/refine`, based on Grill with Docs *(Matt Pocock)*: rounds of numbered questions with recommended answers until every decision is settled, within the main conversation
+- **Ticket refinement** *(optional, when the developer wants it)* — `/refine` or `--refine`, based on Grill with Docs *(Matt Pocock)*: rounds of numbered questions with recommended answers until every decision is settled, within the main conversation; output kept in the local workspace with its history
   - Opens by playing the ticket back (what, for whom, why, what it touches) and asks the why first, with no suggested answers *(from Superpowers)*
   - Plays back each settled part; anything the agent filled in is marked as its proposal *(from Superpowers)*
   - Facts are looked up by a read-only agent in approved sources; decisions are the developer's
@@ -77,7 +77,7 @@ Adapted to the type of work:
   - Before confirmation, a fresh read-only agent reads the result as a builder would and lists what it still needs *(builder check, from Superpowers)*
   - Runs standalone before `/feature`, or inside it
 - **Domain Modeling** — document business concepts, terminology and decisions
-- Formalize requirements using **OpenSpec** (authoritative source of requirements)
+- Requirements settled here are formalized in the **OpenSpec** change during planning, once the approach is chosen
 - Maintain the **Living Specification Composer**
 
 ### Living Specification Composer
@@ -109,7 +109,8 @@ A local web page, continuously updated during requirements discovery and plannin
 - Define performance scenarios and budgets
 - Identify required functional proofs
 - Establish baseline measurements
-- ✋ **Human approval**
+- 📄 **Write the OpenSpec change** (`proposal.md`, delta `specs/`, `design.md`, `tasks.md`): it reflects the chosen approach and every decision that shapes the change, word for word, so a reviewer needs nothing else
+- ✋ **Human approval of the OpenSpec change**
   - Mandatory for standard and comprehensive workflows
   - Risk-based for lightweight changes
   - Renewed approval required for significant scope or architectural changes

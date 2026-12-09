@@ -1,6 +1,6 @@
 # Phase: Acceptance criteria validation
 
-*Runs after the reviews, before the performance gate. Writes `traceability.md` in the run folder.*
+*Runs after the reviews, before the performance gate. Writes `traceability.md` in the local workspace; the matrix goes into the merge request.*
 
 ## Applicability
 

@@ -11,14 +11,16 @@ Built from Matt Pocock's `grill-with-docs` (the `grilling` method and `domain-mo
 
 Arguments: `$ARGUMENTS`
 
-Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md). Refinement settles **what** to build; **how** is chosen later, in the approaches step of planning.
+**Optional.** Refinement runs only when the developer wants it: by calling `/refine`, by passing `--refine` to `/feature`, `/bug` or `/task`, or by accepting the offer. It is never forced by a preset.
+
+Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md). Refinement settles **what** to build; **how** is chosen later, in the approaches step of planning, and both end up in the OpenSpec change.
 
 ## 1. Look before you ask
 
 1. **Ticket**: retrieve it. Collect its acceptance criteria and give each a stable identifier (AC-01, AC-02, ...).
 2. **Context**: read what the ticket points to, the code involved, `GLOSSARY-MAP.md` or `GLOSSARY.md`, and `docs/adr/`. Keep reading until you can explain how the relevant parts work today and what the change would touch. Approved internal sources only.
 3. **Never ask** what the ticket, the code or earlier decisions already answer, and never reopen what is already decided.
-4. **Refinement file**: open `.workflow/<ticket-id>/refinement.md` (structure in section 7).
+4. **Refinement file**: open `refinement.md` in the developer's local workspace, `~/.dev-workflow/<project>/<ticket-id>/` (outside the repository; see the engine, section 5). If one exists from an earlier session, copy it to `history/` with a timestamp before changing it, then continue from it.
 
 ## 2. Open with a play-back
 
@@ -95,12 +97,12 @@ Nothing decided lives only in the conversation. After each round, append to the 
 
 - Keep precise answers word for word: numbers, orderings, limits, negative requirements ("must not ..."). Never soften them.
 - *Decided by* is the developer, someone named through the developer, or *agent* for a call you made; your calls are always marked as such.
-- *Lands in* is where the decision now lives: an acceptance criterion, out of scope, the glossary, an ADR, or "spec" for OpenSpec.
+- *Lands in* is where the decision will live in the repository: an acceptance criterion (then a requirement in the OpenSpec change), out of scope, the glossary, an ADR, or the OpenSpec design.
 - When a decision changes a criterion, update the criterion and note the change with its decision ID.
 
 ## 7. Refinement file
 
-`.workflow/<ticket-id>/refinement.md`:
+`~/.dev-workflow/<project>/<ticket-id>/refinement.md` (never committed):
 
 1. **Goal and why**: one or two sentences, in the developer's terms.
 2. **Acceptance criteria**: refined, with stable IDs; changes marked *(added / changed / removed by D-xx)*.
@@ -128,7 +130,7 @@ The interview is done when the frontier is empty: every branch visited, every fa
 ## 9. After refinement
 
 - **Ticket system**: prepare a draft update of the ticket (refined criteria, out of scope, parked questions) for the user to post. Never post or edit the ticket yourself.
-- **Workflow**: re-score the risk (uncertainty usually drops). OpenSpec formalization starts from `refinement.md`. Planning then lays out the approaches for the developer to pick, and maps each AC-xx to its tests.
+- **Workflow**: re-score the risk (uncertainty usually drops). Planning then lays out the approaches for the developer to pick and writes the OpenSpec change. Every decision from the log that shapes the change is restated there word for word, because the refinement file stays on the developer's machine and reviewers never see it.
 
 ## Depth
 

@@ -1,7 +1,7 @@
 ---
 name: task
 description: Carry out a technical task such as refactoring, dependency upgrade, configuration change or tech debt, with a non-regression focus. Use when there is no new business behavior.
-argument-hint: "[--light|--standard|--full] <ticket or description>"
+argument-hint: "[--light|--standard|--full] [--refine] <ticket or description>"
 disable-model-invocation: true
 ---
 
@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS`
 
 ## Research
 
-1. **Ticket**: the goal, and what must **not** change. If either is unclear, run the `refine` skill at light depth first.
+1. **Ticket**: the goal, and what must **not** change. If either is unclear, offer to run the `refine` skill at light depth first; run it only if the developer wants it (or passed `--refine`).
 2. **Scope**: affected code, and non-regression risks.
 3. **Coverage check** on the affected code. If it is insufficient, plan characterization tests that pin the current behavior before any change.
 4. **Score the risk** and resolve the controls.

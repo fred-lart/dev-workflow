@@ -7,11 +7,12 @@ disable-model-invocation: true
 
 # /mr-compose
 
-Run the [merge request composition phase](../workflow-engine/references/mr-composer.md) for the run in `.workflow/<ticket-id>/`. Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md).
+Run the [merge request composition phase](../workflow-engine/references/mr-composer.md) for the run in the local workspace (`~/.dev-workflow/<project>/<ticket-id>/`). Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md).
 
 Arguments: `$ARGUMENTS`
 
-- Size the description to the active controls; never copy the OpenSpec documents verbatim.
+- The OpenSpec change is the reference for reviewers: link to it and summarize it, never copy it.
+- Size the description to the active controls.
 - List disabled controls and approved exceptions, with their reasons.
 - Show the draft and wait for approval before creating anything.
 - Leave the reviewer checklist unchecked.

@@ -38,7 +38,7 @@ Then recommend one and say why, and ask which way to go. Nothing else goes in th
 
 ## 3. Record the choice
 
-In `plan.md`, section **Approaches**:
+In the OpenSpec change's `design.md`, section **Approaches** (one-line summary of the chosen approach in `proposal.md`):
 
 | Approach | Summary | Trade-offs | Outcome |
 |----------|---------|------------|---------|
