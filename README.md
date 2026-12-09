@@ -69,9 +69,12 @@ Adapted to the type of work:
   - Direct and indirect dependencies
   - Confirmed and potential impacts
 - **Ticket refinement** — `/refine`, based on Grill with Docs *(Matt Pocock)*: rounds of numbered questions with recommended answers until every decision is settled, within the main conversation
+  - Opens by playing the ticket back (what, for whom, why, what it touches) and asks the why first, with no suggested answers *(from Superpowers)*
+  - Plays back each settled part; anything the agent filled in is marked as its proposal *(from Superpowers)*
   - Facts are looked up by a read-only agent in approved sources; decisions are the developer's
   - Every decision is logged word for word and linked to the acceptance criteria it affects
   - Glossary and ADRs updated as terms and hard decisions resolve
+  - Before confirmation, a fresh read-only agent reads the result as a builder would and lists what it still needs *(builder check, from Superpowers)*
   - Runs standalone before `/feature`, or inside it
 - **Domain Modeling** — document business concepts, terminology and decisions
 - Formalize requirements using **OpenSpec** (authoritative source of requirements)

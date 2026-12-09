@@ -26,3 +26,4 @@
 | Confirmation recorded in the run record; ticket update drafted, never posted | Human checkpoints of the workflow engine |
 | No secrets or personal data in glossary or ADRs | Confidentiality policy |
 | Depth scaled to the preset | Adaptive workflow |
+| Opening play-back, why-first open question, play-back as you go, builder check | Taken from Superpowers' `brainstorming`; see `vendor/superpowers/PATCHES.md` |

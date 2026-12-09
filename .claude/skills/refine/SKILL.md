@@ -1,32 +1,47 @@
 ---
 name: refine
-description: Refine a ticket before implementation with a structured interview (design tree, rounds of numbered questions with recommended answers) that settles requirements, sharpens acceptance criteria, records every decision and keeps the glossary and ADRs up to date. Use before /feature, or on its own to prepare a ticket.
+description: Refine a ticket before implementation with a structured interview that settles requirements, sharpens acceptance criteria, records every decision and keeps the glossary and ADRs up to date, then checks completeness with an independent read. Use before /feature, or on its own to prepare a ticket.
 argument-hint: "[--light|--standard|--full] <ticket id, link or description>"
 disable-model-invocation: true
 ---
 
 # /refine — Ticket refinement
 
-Core of Matt Pocock's `grill-with-docs` (the `grilling` method plus `domain-modeling`), made self-contained and adapted to this workflow. Origin and changes: `vendor/mattpocock/PATCHES.md`.
+Built from Matt Pocock's `grill-with-docs` (the `grilling` method and `domain-modeling`), made self-contained, with three practices from Superpowers' `brainstorming`: the opening play-back, play-back as you go, and the builder check. Origin and changes: `vendor/mattpocock/PATCHES.md` and `vendor/superpowers/PATCHES.md`.
 
 Arguments: `$ARGUMENTS`
 
-Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md). Without a preset, run at the depth the ticket needs (see Depth).
+Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md). Refinement settles **what** to build; **how** is chosen later, in the approaches step of planning.
 
-## 1. Set up
+## 1. Look before you ask
 
-1. **Ticket**: retrieve it. Collect its acceptance criteria and give each a stable identifier (AC-01, AC-02, ...). If there are none, draft them as the first questions.
-2. **Domain docs**: read `GLOSSARY-MAP.md` or `GLOSSARY.md` and `docs/adr/` if they exist.
-3. **Design tree**: the ticket's goal is the root. Each acceptance criterion is a node. The decisions hanging off them are branches: behavior, edge cases, boundaries between concepts, data, errors, permissions, non-functional needs, what is out of scope.
-4. **Refinement file**: open `.workflow/<ticket-id>/refinement.md` (structure in section 6).
+1. **Ticket**: retrieve it. Collect its acceptance criteria and give each a stable identifier (AC-01, AC-02, ...).
+2. **Context**: read what the ticket points to, the code involved, `GLOSSARY-MAP.md` or `GLOSSARY.md`, and `docs/adr/`. Keep reading until you can explain how the relevant parts work today and what the change would touch. Approved internal sources only.
+3. **Never ask** what the ticket, the code or earlier decisions already answer, and never reopen what is already decided.
+4. **Refinement file**: open `.workflow/<ticket-id>/refinement.md` (structure in section 7).
 
-## 2. Interview in rounds
+## 2. Open with a play-back
+
+The first message, about 200 words:
+
+- **The ticket in your own words**: what is wanted, for whom, and why, as far as the ticket says.
+- **What you found**: how the relevant parts work today and what the change would touch.
+- **What could change the request**: a constraint, a conflict, an existing feature, a cheaper path. Say it plainly.
+- One line inviting corrections.
+- **If the ticket does not say why**: end with one open question about the why, in the developer's terms, with no options and no recommended answer. Suggested answers steer; their own words carry the intent.
+
+Until the why is known, keep questions open (no options, no recommendation). Once it is known, switch to the rounds below.
+
+## 3. Interview in rounds
+
+Build the **design tree**: the ticket's goal is the root, each acceptance criterion is a node, and the decisions hanging off them are branches (behavior, edge cases, boundaries between concepts, data, errors, permissions, non-functional needs, out of scope).
 
 The **frontier** is every decision whose prerequisites are settled: the questions you can ask now without guessing answers you have not heard yet.
 
 - Ask the whole frontier in one round. Number each question, name the criterion or node it affects, and give your recommended answer.
 - Word each question so that "yes" accepts your recommendation.
-- Wait for the answers. Then recompute the frontier and ask the next round.
+- Build questions on the developer's last answers or on what you found: probe a consequence or a case they may have missed. Say what the answer would change when that is not obvious.
+- Wait for the answers, then recompute the frontier and ask the next round.
 - A question that depends on another question still open in this round belongs to a later round.
 
 ```
@@ -41,68 +56,84 @@ The **frontier** is every decision whose prerequisites are settled: the question
 ➡️ <recommended answer>
 ```
 
-## 3. Facts are yours, decisions are the user's
+### Play back as you go
 
-- **Facts** (what the code does, existing behavior, data, configuration): never ask the user for something you can look up. Look it up yourself, or hand it to a read-only agent (tools: `Read`, `Grep`, `Glob`) with a fresh context. Search approved internal sources only, as the `search-first` skill defines them; never public sources. State each fact with its source (`path:line`).
+When a part is settled well enough to describe (one criterion, or one area such as permissions), describe it back in a short paragraph before moving on:
+
+- what the developer said goes in as theirs;
+- anything you filled in goes in as **your proposal, with your reason**: a default they never heard is one they could not reject;
+- end by asking what is wrong or missing.
+
+Play-backs and rounds alternate until the tree is covered.
+
+## 4. Facts are yours, decisions are the user's
+
+- **Facts** (what the code does, existing behavior, data, configuration): never ask the user for something you can look up. Look it up yourself, or hand it to a read-only agent (tools: `Read`, `Grep`, `Glob`) with a fresh context. Approved internal sources only, as the `search-first` skill defines them; never public sources. State each fact with its source (`path:line`).
 - If a fact cannot be found in approved sources, say so and ask; do not guess.
 - **Decisions** (what the product should do): put each to the user and wait.
 
-## 4. Sharpen the language
+## 5. Sharpen the language
 
 Apply the [domain-modeling](../domain-modeling/SKILL.md) discipline during the interview:
 
-- **Conflicts with the glossary**: call them out at once. "The glossary defines *cancellation* as X, you seem to mean Y. Which is it?"
+- **Conflicts with the glossary**: call them out at once.
 - **Fuzzy terms**: propose a precise canonical term.
 - **Concrete scenarios**: invent cases that probe the edges and force a precise boundary between concepts.
 - **Code contradictions**: when the user's statement disagrees with the code, show where.
-- **Glossary**: update it the moment a term is resolved, in the [glossary format](../domain-modeling/GLOSSARY-FORMAT.md). It holds terms only: no implementation details, no spec.
-- **ADRs**: offer one only when the decision is hard to reverse, surprising without context and the result of a real trade-off. Use the [ADR format](../domain-modeling/ADR-FORMAT.md).
+- **Glossary**: update it the moment a term is resolved, in the [glossary format](../domain-modeling/GLOSSARY-FORMAT.md). Terms only: no implementation details, no spec.
+- **ADRs**: offer one only when the decision is hard to reverse, surprising without context and the result of a real trade-off ([ADR format](../domain-modeling/ADR-FORMAT.md)).
 - **Confidentiality**: no secrets, personal data or customer-identifying details in the glossary or ADRs.
 
-## 5. Record every decision
+## 6. Record every decision
 
 Nothing decided lives only in the conversation. After each round, append to the decision log in `refinement.md`:
 
 | ID | Question | Decision | Decided by | Affects | Lands in |
 |----|----------|----------|------------|---------|----------|
 | D-01 | Q1 | *exact answer* | developer | AC-02 | AC-02 text |
-| D-02 | Q4 | *exact answer* | product owner (via developer) | AC-03, AC-05 | ADR-0007 |
+| D-02 | Builder check | *my call: ...* | agent (minor) | AC-04 | AC-04 text |
 
-- Keep precise answers word for word: numbers, orderings, limits, negative requirements ("must not ..."). Never soften them into vaguer prose.
-- *Lands in* is where the decision now lives: an acceptance criterion, the out-of-scope list, the glossary, an ADR, or "spec" for the OpenSpec step.
+- Keep precise answers word for word: numbers, orderings, limits, negative requirements ("must not ..."). Never soften them.
+- *Decided by* is the developer, someone named through the developer, or *agent* for a call you made; your calls are always marked as such.
+- *Lands in* is where the decision now lives: an acceptance criterion, out of scope, the glossary, an ADR, or "spec" for OpenSpec.
 - When a decision changes a criterion, update the criterion and note the change with its decision ID.
 
-## 6. Refinement file
+## 7. Refinement file
 
 `.workflow/<ticket-id>/refinement.md`:
 
-1. **Goal**: one or two sentences.
-2. **Acceptance criteria**: the refined list with stable IDs; changes marked *(added / changed / removed by D-xx)*.
+1. **Goal and why**: one or two sentences, in the developer's terms.
+2. **Acceptance criteria**: refined, with stable IDs; changes marked *(added / changed / removed by D-xx)*.
 3. **Out of scope**: explicit exclusions, each with its decision ID.
 4. **Decision log**: the table above.
 5. **Facts**: each fact found, with its source.
 6. **Open questions**: parked questions, each with an owner and what it blocks.
-7. **Domain docs changed**: glossary terms added or changed; ADRs written.
+7. **Agent calls to check**: the decisions marked *agent*, listed for the developer to review.
+8. **Domain docs changed**: glossary terms added or changed; ADRs written.
 
-## 7. Done
+## 8. Done
 
-Refinement is done when the frontier is empty: every branch visited, every fact looked up, nothing silently assumed. A question that only someone else can answer may be **parked** with an owner, if it does not block the criteria in scope.
+The interview is done when the frontier is empty: every branch visited, every fact looked up, nothing silently assumed. A question only someone else can answer may be **parked** with an owner, if it does not block the criteria in scope.
 
-Then:
+1. **Builder check** *(standard and full)*: give `refinement.md` to a fresh read-only agent with the [builder check prompt](builder-check.md). Tell the developer a reviewer reads it first and you may come back once with a few questions. Sort what it asks into:
+   - **answered already** by the conversation or the code: put the answer in the file;
+   - **minor**: a sensible builder could settle it without changing what gets built; decide it, log it as *agent*, and list it under "Agent calls to check";
+   - **theirs**: only the developer can answer it and the answer changes what gets built.
 
-1. **Check the paper trail**: confirm that `refinement.md` exists and holds every decision ID, that each new glossary term is in the glossary file, and that each ADR file exists. Report what was written. If anything is missing, write it now.
-2. **Summarize**: refined criteria, out of scope, parked questions.
-3. **Ask the user to confirm** a shared understanding. Do not continue until they do; record the confirmation in the run record.
+   Ask the "theirs" pile in one message, most important first, and log the answers. This is the only extra round the check produces.
+2. **Check the paper trail**: `refinement.md` exists and holds every decision ID; each new glossary term is in the glossary file; each ADR file exists. Report what was written; write what is missing.
+3. **Summarize**: refined criteria, out of scope, parked questions, and the agent calls to check.
+4. **Ask the user to confirm** a shared understanding. Do not continue until they do; record the confirmation in the run record.
 
-## 8. After refinement
+## 9. After refinement
 
 - **Ticket system**: prepare a draft update of the ticket (refined criteria, out of scope, parked questions) for the user to post. Never post or edit the ticket yourself.
-- **Workflow**: re-score the risk (uncertainty usually drops). OpenSpec formalization starts from `refinement.md`. Planning then lays out the approaches (how to build it) for the developer to pick, and maps each AC-xx to its tests. Refinement settles *what*; it does not choose *how*.
+- **Workflow**: re-score the risk (uncertainty usually drops). OpenSpec formalization starts from `refinement.md`. Planning then lays out the approaches for the developer to pick, and maps each AC-xx to its tests.
 
 ## Depth
 
 | Preset | Depth |
 |--------|-------|
-| `--light` | One or two rounds on the unclear points only |
-| `--standard` | Full tree over the acceptance criteria |
-| `--full` | Full tree including non-functional needs (performance, security, data, migration, compatibility) and edge-case scenarios |
+| `--light` | Opening play-back, then one or two rounds on the unclear points only; no builder check |
+| `--standard` | Opening play-back, full tree over the acceptance criteria, play-backs, builder check |
+| `--full` | As standard, plus non-functional needs (performance, security, data, migration, compatibility) and edge-case scenarios |
