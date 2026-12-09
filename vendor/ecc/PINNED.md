@@ -1,6 +1,6 @@
 # Vendored ECC components
 
-Source: `github.com/affaan-m/everything-claude-code`
+Source: [github.com/affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) by Affaan Mustafa. Thank you for sharing it.
 Pinned commit: `4adeee6732a12d1540f49a4d50a38ce8c97f9a53` (2026-11-19), version `2.2.3`, license MIT (see `LICENSE`).
 Audit: [docs/audit/ecc-static-audit.md](../../docs/audit/ecc-static-audit.md)
 

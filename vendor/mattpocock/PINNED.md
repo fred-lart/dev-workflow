@@ -1,6 +1,6 @@
 # Vendored Matt Pocock skills
 
-Source: `github.com/mattpocock/skills`
+Source: [github.com/mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock. Thank you for sharing it.
 Pinned commit: `1fffdf0c54d934d4cde43044cdf7477ec5284dfd` (2026-12-09, "grilling: done means every fact looked up"), package version `1.3.2`, license MIT (see `LICENSE`).
 Audit: [docs/audit/mattpocock-skills-audit.md](../../docs/audit/mattpocock-skills-audit.md)
 

@@ -274,3 +274,17 @@ Transform OpenSpec and development results into a clear, interactive and verifia
 | `docs/audit` | Static security audits (ECC, Matt Pocock skills, Superpowers brainstorming) |
 | `docs/status.md` | Security policy, component decisions, backlog, current status |
 | `templates` | Files to copy into a target project |
+
+---
+
+## 🙏 Acknowledgements
+
+This workflow stands on the work of others. Many thanks to the authors of the skills we audited, adapted and vendored:
+
+| Project | Author | What we use | License |
+|---------|--------|-------------|---------|
+| [Everything Claude Code (ECC)](https://github.com/affaan-m/everything-claude-code) | Affaan Mustafa | `search-first`, `iterative-retrieval`, `tdd-workflow` skills; `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` agents | MIT |
+| [skills](https://github.com/mattpocock/skills) | Matt Pocock | `grill-with-docs`: the `grilling` method behind `/refine`, and `domain-modeling` | MIT |
+| [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | `brainstorming`: the approaches step, the opening play-back, play-back as you go and the builder check | MIT |
+
+Thank you for sharing your work openly. Pinned revisions, original files, license texts and the list of our changes are in `vendor/`; any errors in the adaptations are ours.

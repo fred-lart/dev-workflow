@@ -1,6 +1,6 @@
 # Vendored Superpowers material
 
-Source: `github.com/obra/superpowers`
+Source: [github.com/obra/superpowers](https://github.com/obra/superpowers) by Jesse Vincent. Thank you for sharing it.
 Pinned commit: `22f0b463e7a5e579904dd6211a520321035526f7` (2026-11-03, release v7.0.2), license MIT (see `LICENSE`).
 Audit: [docs/audit/superpowers-brainstorming-audit.md](../../docs/audit/superpowers-brainstorming-audit.md)
 
