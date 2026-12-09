@@ -8,7 +8,7 @@ Each deployed file differs from `upstream/` only as listed here.
 | `.claude/agents/code-reviewer.md` | Removed `Bash` from `tools`; context now comes from the diff supplied by the orchestrator | M2 |
 | `.claude/agents/security-reviewer.md` | Removed `Bash` from `tools`; removed `npm audit` and `npx eslint` instructions; analysis output is supplied by the orchestrator | M2 |
 | `.claude/agents/tdd-guide.md` | Coverage target 80% (description and body) replaced by the project quality gate (100% of new testable lines and conditions) | Handoff quality gate |
-| `.claude/skills/tdd-workflow/SKILL.md` | Evidence report stored in the local workspace (`proofs/tdd/`) instead of the repository. Same coverage change in the description and three prose places. The sample coverage configuration (80% thresholds) is left as an illustration; the real gate is the Sonar new-code gate | Handoff quality gate |
+| `.claude/skills/tdd-workflow/SKILL.md` | The plan is the OpenSpec change's `tasks.md`; Git checkpoint commits replaced by ticking tasks once their evidence is saved, evidence keyed by task number and shared through the merge request evidence pack. Evidence report stored in the local workspace (`proofs/tdd/`) instead of the repository. Same coverage change in the description and three prose places. The sample coverage configuration (80% thresholds) is left as an illustration; the real gate is the Sonar new-code gate | Handoff quality gate |
 | `.claude/skills/iterative-retrieval/SKILL.md` | None | |
 | `.claude/agents/planner.md` | Worked-example success criterion "80%+ coverage" replaced by the project coverage gate. Adaptation to our plan format is still to do | Handoff quality gate |
 

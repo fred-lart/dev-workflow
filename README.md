@@ -130,7 +130,9 @@ A local web page, continuously updated during requirements discovery and plannin
 | 🟢 **GREEN** | Implement the functionality and verify that tests pass |
 | 🔵 **REFACTOR** | Improve code structure and maintainability |
 
-Preserve evidence of test execution.
+- The plan is the OpenSpec change's `tasks.md`: one group per behavior, written as RED, GREEN and REFACTOR tasks, each naming its test and how it is verified
+- A box is ticked only once its test output is saved locally; that output reaches reviewers through the evidence pack
+- No checkpoint commits: progress is the ticked boxes
 
 ### Testing pyramid
 

@@ -9,7 +9,7 @@ The workspace files stay out of git. What reviewers need from them is **posted t
 | Artifact (local workspace) | Posted as | When |
 |----------------------------|-----------|------|
 | Traceability matrix (`traceability.md`) | Inline section | Always |
-| TDD evidence (`proofs/tdd/*.tdd.md`): RED and GREEN output | Inline section | Always |
+| TDD evidence (`proofs/tdd/*.tdd.md`): RED and GREEN output, filed by task number so each ticked box in `tasks.md` has its output | Inline section | Always |
 | Refinement (`refinement.md`): decision log, refined criteria, parked questions | Inline section | If a refinement was run |
 | Glossary terms and ADRs touched by this change | Inline section, excerpts only | If any |
 | Screenshots, visual diffs, HTTP response comparisons, recordings | Uploaded attachments, linked from the evidence comment | If produced |

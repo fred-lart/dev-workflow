@@ -60,6 +60,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] Run artifacts moved to a local workspace outside the repository, with history; OpenSpec change made the self-sufficient review artifact; refinement made opt-in
 - [x] Only the OpenSpec change is committed: glossary, ADRs, approved sources and TDD evidence moved to the local workspace
 - [x] Evidence pack: reviewer-facing artifacts posted to the merge request (comment plus attachments), never to git
+- [x] `tasks.md` is the TDD plan (RED/GREEN/REFACTOR per behavior); checkpoint commits removed from `tdd-workflow`
 
 **Remaining**
 

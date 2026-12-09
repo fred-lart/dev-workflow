@@ -17,7 +17,7 @@ Written **after the approach is chosen** (planning), so it reflects what will ac
 | `proposal.md` | **Intent** (the why, in the requester's terms), **Scope** (in scope, out of scope), **Approach** (the chosen one, in a few lines), **Terms** (the domain terms the change relies on, defined in a line each), **Risk and controls** (scores, preset, disabled controls with reasons), **Open questions** (parked, with owner) | Ticket, refinement if any, local glossary, risk scoring |
 | `specs/<capability>/spec.md` | Delta specs: `## ADDED`, `## MODIFIED` or `## REMOVED Requirements`; each requirement is one observable behavior with `SHALL`/`MUST`, with `#### Scenario:` blocks in GIVEN / WHEN / THEN, including edge and error cases | Acceptance criteria and decisions |
 | `design.md` | **Approaches** (alternatives, trade-offs, which was picked, by whom, why), **Architecture decisions** (each with its reason, including any decision recorded as a local ADR), **Data flow** if useful, **Testing strategy** (which behavior is proven at which level), **Performance budgets** (if the gate is active), **Required proofs**, **File changes** | Approaches step, planning |
-| `tasks.md` | Numbered implementation checklist in small verifiable steps, in order | Planning |
+| `tasks.md` | The TDD plan: one group per behavior, each written as RED, GREEN and REFACTOR tasks with how each is verified (see below) | Planning |
 | `.openspec.yaml` | `schema:` as the project uses it; `skip_specs: true` when no behavior changes (most tasks); optional `x-` keys such as `x-ticket` | — |
 
 ## Self-sufficiency rules
@@ -28,6 +28,36 @@ Written **after the approach is chosen** (planning), so it reflects what will ac
 - **Behavior in specs, the how in design.** No library, table or file names in requirements.
 - **No sensitive data**: no secrets, personal data, customer-identifying details or internal hostnames.
 - **No links to local files** outside the repository. The glossary and ADRs live in the local workspace, so the terms and decisions a reviewer needs are restated in the change itself.
+
+## `tasks.md`: the TDD plan
+
+The tasks are the test-driven order of work. Reviewers see which test comes first for each behavior and why it should fail; the developer approves that order with the rest of the change, before any code is written.
+
+```markdown
+## 2. Discount applied at checkout (Traces: AC-02 · Scenario: Valid code reduces total)
+
+- [ ] 2.1 RED: add `cart.test.ts › applies a 10% code`; verify: fails because the total is unchanged
+- [ ] 2.2 GREEN: apply the discount in `CartTotals`, smallest change; verify: the same test passes
+- [ ] 2.3 REFACTOR: extract `applyDiscount`; verify: suite green, Sonar gate met on new code
+```
+
+Rules:
+
+- **One group per behavior**, in dependency order. The heading traces the acceptance criterion and, when there are specs, the scenario it proves.
+- **RED names the test and the expected failure reason**, so a failure for another reason (a typo, a missing import) is visibly not the planned RED.
+- **Every task states its verification** in its own line, as OpenSpec requires. A group lands its own tests; there is no final "write tests" group. A last group may hold integration checks only (E2E journeys, performance gate, mutation testing).
+- **REFACTOR is optional**: leave it out when nothing needs restructuring.
+- **Setup tasks** (scaffolding, configuration, a dependency approved by the developer) carry no RED/GREEN and go in their own group before the behaviors that need them.
+- **Tick a box only once its evidence is saved** in the local workspace (`proofs/tdd/`), filed under the task number (`2.1 RED`). A ticked box is a claim; the saved output is the proof, and it reaches reviewers through the [evidence pack](evidence-pack.md).
+- **No checkpoint commits.** Progress lives in the ticked boxes, not in intermediate RED/GREEN/REFACTOR commits. Commits follow the project's usual practice.
+- **Plan changes are visible.** A task added, split or dropped during implementation is edited in `tasks.md`, with a one-line reason under it when the change is not obvious.
+
+| Situation | Tasks |
+|-----------|-------|
+| `feature` | RED → GREEN → REFACTOR per behavior; business decision matrix as one parameterized RED |
+| `bug` | Group 1 is the reproducer written during research: `RED: reproduce <defect>; verify: fails with <observed symptom>`, then the fix as GREEN |
+| `task` with no behavior change | **Characterization first**: `PIN: add tests that capture current behavior of <area>; verify: pass on the unmodified code`, then the change, verified by the same tests still passing |
+| `--light` | RED and GREEN may share one line (`2.1 RED → GREEN: ...`), as long as the failing run is still saved |
 
 ## By type of work
 

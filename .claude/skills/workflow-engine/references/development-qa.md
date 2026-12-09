@@ -7,13 +7,15 @@
 - Claude Code Agent Teams: not used until compatibility is verified *(pending)*.
 - Use the project's existing build, test and lint commands.
 
-## TDD cycle (per plan step)
+## TDD cycle (per task group in `tasks.md`)
 
-1. **RED**: write the tests and run them. Confirm they fail **for the expected reason**, not a typo or a missing import. Save the output.
-2. **GREEN**: write the minimum code to pass. Run the tests. Save the output.
-3. **REFACTOR**: improve structure with all tests passing. Run them again.
+Work through the groups of the OpenSpec change's `tasks.md` in order. Delegated work is handed out by group.
 
-For a bug, the failing test written during research is the first RED.
+1. **RED**: write the test named in the task and run it. Confirm it fails **for the reason the task states**, not a typo or a missing import. Save the output under the task number, then tick the box.
+2. **GREEN**: write the minimum code to pass. Run the same test target. Save the output, then tick the box.
+3. **REFACTOR** *(if listed)*: improve structure with all tests passing. Run them again, save, tick.
+
+For a bug, the failing test written during research is the first RED. No checkpoint commits: progress is the ticked boxes, proof is the saved output. If the work departs from a task, edit `tasks.md` first; a change of scope or approach stops for renewed approval.
 
 ## Test levels
 
