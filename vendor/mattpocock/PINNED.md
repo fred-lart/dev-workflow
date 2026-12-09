@@ -6,7 +6,7 @@ Audit: [docs/audit/mattpocock-skills-audit.md](../../docs/audit/mattpocock-skill
 
 `upstream/` holds unmodified copies of `grill-with-docs` and the two skills it delegates to, `grilling` and `domain-modeling`. Verify with: `cd vendor/mattpocock/upstream && sha256sum -c ../checksums.txt`
 
-The deployed versions are `.claude/skills/refine/` and `.claude/skills/domain-modeling/`. Differences are listed in [PATCHES.md](PATCHES.md).
+The deployed versions are `.claude/skills/refine/` and `.claude/skills/domain-modeling/`. Differences are listed in [PATCHES.md](PATCHES.md), with diffs in `patches/`.
 
 ## Upgrading
 

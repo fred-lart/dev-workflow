@@ -72,6 +72,7 @@ The run stops and waits for the developer at:
 - No new external dependency without human approval; install only from the approved internal registry.
 - Reuse the project's tooling and Git hooks. Do not run a check the project already runs.
 - Never modify upstream repositories or vendored files in `vendor/`.
+- Commit nothing but the OpenSpec change, the code and the tests. Every other workflow artifact goes to the local workspace.
 - Mask sensitive data in every artifact.
 - Say what was verified and what is assumed.
 
@@ -79,15 +80,24 @@ The run stops and waits for the developer at:
 
 Two places, on purpose.
 
-**In the repository (committed, reviewed):**
+**In the repository (committed, reviewed): only the OpenSpec change, with the code and tests it describes.**
 
-- the **OpenSpec change** in `openspec/changes/<change-id>/`: the single artifact a reviewer needs, self-sufficient (see [openspec](references/openspec.md));
-- the code and tests;
-- the glossary and ADRs, when refinement or planning updates them.
+- The **OpenSpec change** in `openspec/changes/<change-id>/` is the single workflow artifact kept in git. It is self-sufficient for review (see [openspec](references/openspec.md)).
+- The workflow writes no other file into the repository: no glossary, ADR, plan, evidence report, proof or configuration. Existing project documents (a glossary, ADRs, docs) are read as input and never edited.
 
 **In the developer's local workspace (never committed, never sent anywhere):**
 
-`~/.dev-workflow/<project>/<ticket-id>/`, or under `$DEV_WORKFLOW_HOME` if set. `<project>` is the repository's remote path with `/` replaced by `-` (for example `group-subgroup-repo`), or the folder name when there is no remote.
+The workspace root is `~/.dev-workflow/`, or `$DEV_WORKFLOW_HOME` if set. `<project>` is the repository's remote path with `/` replaced by `-` (for example `group-subgroup-repo`), or the folder name when there is no remote.
+
+Per project, `~/.dev-workflow/<project>/`:
+
+| Path | Content |
+|------|---------|
+| `approved-sources.md` | The sources `search-first` may use (template in this repository's `templates/`) |
+| `domain/GLOSSARY.md` | The project's domain language (or `domain/GLOSSARY-MAP.md` with one glossary per context) |
+| `domain/adr/` | Architecture decision records, `0001-slug.md`, ... |
+
+Per ticket, `~/.dev-workflow/<project>/<ticket-id>/`:
 
 | File | Content |
 |------|---------|

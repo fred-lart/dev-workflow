@@ -240,15 +240,13 @@ After GREEN and coverage are validated, write a short human-readable evidence re
 
 Recommended path:
 
-Store the evidence report in the project's standard documentation directory, for example:
+Store the evidence report in the developer's local workspace, never in the repository:
 
 ```text
-docs/releases/<version>/<plan-or-task-name>.tdd.md
-.github/tdd/<plan-or-task-name>.tdd.md
-.claude/tdd/<plan-or-task-name>.tdd.md
+~/.dev-workflow/<project>/<ticket-id>/proofs/tdd/<plan-or-task-name>.tdd.md
 ```
 
-If the repository already uses Claude-specific local artifacts, the `.claude/tdd/` location is also acceptable. Include:
+Include:
 
 1. **Source plan** - link the `*.plan.md` file if one was used, or state that journeys were derived during this TDD run.
 2. **User journeys** - list the journeys from the plan or the ones written in Step 1.

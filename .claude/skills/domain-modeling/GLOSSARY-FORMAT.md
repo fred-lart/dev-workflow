@@ -1,5 +1,7 @@
 # GLOSSARY.md Format
 
+> **In this workflow, nothing here is written to the repository.** The glossary and ADRs live in the developer's local workspace, `~/.dev-workflow/<project>/domain/` (`$DEV_WORKFLOW_HOME/<project>/domain/` if set). Read every path below relative to that folder: "repo root" means `domain/`, `docs/adr/` means `domain/adr/`. Glossaries or ADRs already in the repository are read as input and never edited. Superseded ADRs are moved to `domain/adr/history/` instead of being deleted, since there is no git history there.
+
 ## Structure
 
 ```md

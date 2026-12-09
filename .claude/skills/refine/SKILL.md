@@ -18,7 +18,7 @@ Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md). Ref
 ## 1. Look before you ask
 
 1. **Ticket**: retrieve it. Collect its acceptance criteria and give each a stable identifier (AC-01, AC-02, ...).
-2. **Context**: read what the ticket points to, the code involved, `GLOSSARY-MAP.md` or `GLOSSARY.md`, and `docs/adr/`. Keep reading until you can explain how the relevant parts work today and what the change would touch. Approved internal sources only.
+2. **Context**: read what the ticket points to, the code involved, the project's glossary and ADRs in the local workspace (`~/.dev-workflow/<project>/domain/`), and any glossary or ADRs already in the repository (read only). Keep reading until you can explain how the relevant parts work today and what the change would touch. Approved internal sources only.
 3. **Never ask** what the ticket, the code or earlier decisions already answer, and never reopen what is already decided.
 4. **Refinement file**: open `refinement.md` in the developer's local workspace, `~/.dev-workflow/<project>/<ticket-id>/` (outside the repository; see the engine, section 5). If one exists from an earlier session, copy it to `history/` with a timestamp before changing it, then continue from it.
 
@@ -82,8 +82,8 @@ Apply the [domain-modeling](../domain-modeling/SKILL.md) discipline during the i
 - **Fuzzy terms**: propose a precise canonical term.
 - **Concrete scenarios**: invent cases that probe the edges and force a precise boundary between concepts.
 - **Code contradictions**: when the user's statement disagrees with the code, show where.
-- **Glossary**: update it the moment a term is resolved, in the [glossary format](../domain-modeling/GLOSSARY-FORMAT.md). Terms only: no implementation details, no spec.
-- **ADRs**: offer one only when the decision is hard to reverse, surprising without context and the result of a real trade-off ([ADR format](../domain-modeling/ADR-FORMAT.md)).
+- **Glossary**: update the local glossary (`~/.dev-workflow/<project>/domain/GLOSSARY.md`) the moment a term is resolved, in the [glossary format](../domain-modeling/GLOSSARY-FORMAT.md). Terms only: no implementation details, no spec. Never edit a glossary in the repository.
+- **ADRs**: offer one only when the decision is hard to reverse, surprising without context and the result of a real trade-off ([ADR format](../domain-modeling/ADR-FORMAT.md)); write it in `~/.dev-workflow/<project>/domain/adr/`.
 - **Confidentiality**: no secrets, personal data or customer-identifying details in the glossary or ADRs.
 
 ## 6. Record every decision
@@ -97,7 +97,7 @@ Nothing decided lives only in the conversation. After each round, append to the 
 
 - Keep precise answers word for word: numbers, orderings, limits, negative requirements ("must not ..."). Never soften them.
 - *Decided by* is the developer, someone named through the developer, or *agent* for a call you made; your calls are always marked as such.
-- *Lands in* is where the decision will live in the repository: an acceptance criterion (then a requirement in the OpenSpec change), out of scope, the glossary, an ADR, or the OpenSpec design.
+- *Lands in* is where the decision ends up: an acceptance criterion (then a requirement in the OpenSpec change), out of scope, the OpenSpec design, or the local glossary or an ADR (then restated in the OpenSpec change if it shapes it).
 - When a decision changes a criterion, update the criterion and note the change with its decision ID.
 
 ## 7. Refinement file
@@ -111,7 +111,7 @@ Nothing decided lives only in the conversation. After each round, append to the 
 5. **Facts**: each fact found, with its source.
 6. **Open questions**: parked questions, each with an owner and what it blocks.
 7. **Agent calls to check**: the decisions marked *agent*, listed for the developer to review.
-8. **Domain docs changed**: glossary terms added or changed; ADRs written.
+8. **Domain docs changed**: local glossary terms added or changed; local ADRs written.
 
 ## 8. Done
 
@@ -123,7 +123,7 @@ The interview is done when the frontier is empty: every branch visited, every fa
    - **theirs**: only the developer can answer it and the answer changes what gets built.
 
    Ask the "theirs" pile in one message, most important first, and log the answers. This is the only extra round the check produces.
-2. **Check the paper trail**: `refinement.md` exists and holds every decision ID; each new glossary term is in the glossary file; each ADR file exists. Report what was written; write what is missing.
+2. **Check the paper trail**: `refinement.md` exists and holds every decision ID; each new term is in the local glossary; each ADR file exists in the local `domain/adr/`; nothing was written into the repository. Report what was written; write what is missing.
 3. **Summarize**: refined criteria, out of scope, parked questions, and the agent calls to check.
 4. **Ask the user to confirm** a shared understanding. Do not continue until they do; record the confirmation in the run record.
 

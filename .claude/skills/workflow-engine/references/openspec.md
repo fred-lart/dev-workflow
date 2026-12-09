@@ -14,9 +14,9 @@ Written **after the approach is chosen** (planning), so it reflects what will ac
 
 | File | Content | Sources |
 |------|---------|---------|
-| `proposal.md` | **Intent** (the why, in the requester's terms), **Scope** (in scope, out of scope), **Approach** (the chosen one, in a few lines), **Risk and controls** (scores, preset, disabled controls with reasons), **Open questions** (parked, with owner) | Ticket, refinement if any, risk scoring |
+| `proposal.md` | **Intent** (the why, in the requester's terms), **Scope** (in scope, out of scope), **Approach** (the chosen one, in a few lines), **Terms** (the domain terms the change relies on, defined in a line each), **Risk and controls** (scores, preset, disabled controls with reasons), **Open questions** (parked, with owner) | Ticket, refinement if any, local glossary, risk scoring |
 | `specs/<capability>/spec.md` | Delta specs: `## ADDED`, `## MODIFIED` or `## REMOVED Requirements`; each requirement is one observable behavior with `SHALL`/`MUST`, with `#### Scenario:` blocks in GIVEN / WHEN / THEN, including edge and error cases | Acceptance criteria and decisions |
-| `design.md` | **Approaches** (alternatives, trade-offs, which was picked, by whom, why), **Architecture decisions** (each with its reason), **Data flow** if useful, **Testing strategy** (which behavior is proven at which level), **Performance budgets** (if the gate is active), **Required proofs**, **File changes** | Approaches step, planning |
+| `design.md` | **Approaches** (alternatives, trade-offs, which was picked, by whom, why), **Architecture decisions** (each with its reason, including any decision recorded as a local ADR), **Data flow** if useful, **Testing strategy** (which behavior is proven at which level), **Performance budgets** (if the gate is active), **Required proofs**, **File changes** | Approaches step, planning |
 | `tasks.md` | Numbered implementation checklist in small verifiable steps, in order | Planning |
 | `.openspec.yaml` | `schema:` as the project uses it; `skip_specs: true` when no behavior changes (most tasks); optional `x-` keys such as `x-ticket` | — |
 
@@ -27,7 +27,7 @@ Written **after the approach is chosen** (planning), so it reflects what will ac
 - **Say who decided.** In `design.md`, a choice the developer handed over is marked *agent's call*.
 - **Behavior in specs, the how in design.** No library, table or file names in requirements.
 - **No sensitive data**: no secrets, personal data, customer-identifying details or internal hostnames.
-- **No links to local files** outside the repository.
+- **No links to local files** outside the repository. The glossary and ADRs live in the local workspace, so the terms and decisions a reviewer needs are restated in the change itself.
 
 ## By type of work
 

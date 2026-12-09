@@ -5,6 +5,8 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
+> **In this workflow, nothing here is written to the repository.** The glossary and ADRs live in the developer's local workspace, `~/.dev-workflow/<project>/domain/` (`$DEV_WORKFLOW_HOME/<project>/domain/` if set). Read every path below relative to that folder: "repo root" means `domain/`, `docs/adr/` means `domain/adr/`. Glossaries or ADRs already in the repository are read as input and never edited. Superseded ADRs are moved to `domain/adr/history/` instead of being deleted, since there is no git history there.
+
 Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
 ## File structure

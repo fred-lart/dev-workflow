@@ -45,7 +45,7 @@ In the OpenSpec change's `design.md`, section **Approaches** (one-line summary o
 | A | ... | ... | **Picked** by the developer / *my call* — reason |
 | B | ... | ... | Rejected — reason |
 
-- If the choice is hard to reverse, surprising without context and a real trade-off, offer an ADR (`domain-modeling` format).
+- The choice and its reason always go into `design.md`. If it is also hard to reverse, surprising without context and a real trade-off, offer an ADR in the local workspace (`domain/adr/`, `domain-modeling` format).
 - Re-score the risk with the chosen approach, then continue with the detailed plan.
 
 ## Depth

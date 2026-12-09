@@ -1,6 +1,6 @@
 # Approved sources
 
-Copy this file to `docs/approved-sources.md` in the target project and fill it in. The `search-first` skill searches only what is listed here. Anything not listed is not approved.
+Copy this file to `~/.dev-workflow/<project>/approved-sources.md` on the developer's machine (not into the project repository) and fill it in. The `search-first` skill searches only what is listed here. Anything not listed is not approved.
 
 | Source | Location or tool | Notes |
 |--------|------------------|-------|

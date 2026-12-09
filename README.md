@@ -49,7 +49,7 @@ All three share the same orchestration engine.
 - Reduce process overhead without compromising relevant quality or security requirements
 - Keep documentation, testing scope and proofs proportional to the change
 
-**Where things live.** The **OpenSpec change** (`openspec/changes/<change-id>/`) is committed with the code and is the single, self-sufficient artifact for review. Everything else from a run (record, refinement, traceability, proofs, history) stays in the developer's local workspace, `~/.dev-workflow/<project>/<ticket-id>/`, outside the repository.
+**Where things live.** Only the **OpenSpec change** (`openspec/changes/<change-id>/`) is committed, with the code and tests: it is the single, self-sufficient artifact for review. Everything else stays in the developer's local workspace outside the repository: per project in `~/.dev-workflow/<project>/` (approved sources, glossary, ADRs), per ticket in `~/.dev-workflow/<project>/<ticket-id>/` (record, refinement, traceability, proofs, history).
 
 ## 1️⃣ Research & Requirements Discovery
 
@@ -73,7 +73,7 @@ Adapted to the type of work:
   - Plays back each settled part; anything the agent filled in is marked as its proposal *(from Superpowers)*
   - Facts are looked up by a read-only agent in approved sources; decisions are the developer's
   - Every decision is logged word for word and linked to the acceptance criteria it affects
-  - Glossary and ADRs updated as terms and hard decisions resolve
+  - Glossary and ADRs updated in the local workspace as terms and hard decisions resolve; what shapes the change is restated in the OpenSpec change
   - Before confirmation, a fresh read-only agent reads the result as a builder would and lists what it still needs *(builder check, from Superpowers)*
   - Runs standalone before `/feature`, or inside it
 - **Domain Modeling** — document business concepts, terminology and decisions

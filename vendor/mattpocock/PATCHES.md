@@ -2,7 +2,7 @@
 
 | Deployed | From | Change | Why |
 |----------|------|--------|-----|
-| `.claude/skills/domain-modeling/` (`SKILL.md`, `GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`) | `domain-modeling` | None | |
+| `.claude/skills/domain-modeling/` (`SKILL.md`, `GLOSSARY-FORMAT.md`, `ADR-FORMAT.md`) | `domain-modeling` | A note at the top of each file moves the glossary and ADRs to the local workspace (`~/.dev-workflow/<project>/domain/`); existing repository glossaries and ADRs are read only; superseded ADRs go to `history/` instead of being deleted. Diffs in `patches/` | Only the OpenSpec change is committed |
 | `.claude/skills/refine/SKILL.md` | `grill-with-docs` = `grilling` + `domain-modeling` | New skill, written for this workflow (see below) | |
 | — | `grill-with-docs/SKILL.md` | Not deployed: replaced by `refine` | Its one-line delegation is the most reported failure upstream |
 | — | `grilling/SKILL.md` | Not deployed on its own: its method is embedded in `refine` | Same reason; and its fact-finding sub-agent had no tool or source restriction |

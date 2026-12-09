@@ -1,0 +1,10 @@
+--- vendor/mattpocock/upstream/skills/engineering/domain-modeling/ADR-FORMAT.md	2026-12-09 20:57:45.403408338 +0000
++++ .claude/skills/domain-modeling/ADR-FORMAT.md	2026-12-09 21:38:02.948165015 +0000
+@@ -1,5 +1,7 @@
+ # ADR Format
+ 
++> **In this workflow, nothing here is written to the repository.** The glossary and ADRs live in the developer's local workspace, `~/.dev-workflow/<project>/domain/` (`$DEV_WORKFLOW_HOME/<project>/domain/` if set). Read every path below relative to that folder: "repo root" means `domain/`, `docs/adr/` means `domain/adr/`. Glossaries or ADRs already in the repository are read as input and never edited. Superseded ADRs are moved to `domain/adr/history/` instead of being deleted, since there is no git history there.
++
+ ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ 
+ Create the `docs/adr/` directory lazily: only when the first ADR is needed.
