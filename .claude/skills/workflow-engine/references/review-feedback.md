@@ -13,7 +13,7 @@
    - *Question*: needs an answer, not a code change
    - *Disagreement*: the comment conflicts with a recorded decision
 4. **Present the analysis** to the developer with a proposed action per comment, before changing anything.
-5. **Implement** the approved corrections, following the same TDD cycle and invariants as the main workflow.
+5. **Implement** the approved corrections, following the same TDD cycle and rules (N-11, N-12) as the main workflow.
 6. **Request approval** for significant scope or architectural changes. Do not implement them before it is given.
 7. **Rerun** the affected tests, quality gates, acceptance validation and performance gate. Scope the rerun to the change.
 8. **Update the OpenSpec change** when a correction changes requirements, design or tasks, so it stays the self-sufficient reference.

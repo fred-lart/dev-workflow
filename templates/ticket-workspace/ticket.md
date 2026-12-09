@@ -1,3 +1,4 @@
+<!-- dev-workflow:ticket -->
 # Ticket <ticket-id>: <title>
 
 - **Read from**: <ticket tool listed in approved-sources.md / pasted by the developer>

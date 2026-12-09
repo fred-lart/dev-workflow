@@ -11,7 +11,7 @@
 
 Work through the groups of the OpenSpec change's `tasks.md` in order. Delegated work is handed out by group.
 
-1. **RED**: write the test named in the task and run it. Confirm it fails **for the reason the task states**, not a typo or a missing import. Save the output under the task number, then tick the box.
+1. **RED**: write the test named in the task and run it. Confirm it fails **for the reason the task states**, not a typo or a missing import; no production code before that (N-11). Save the output under the task number, then tick the box.
 2. **GREEN**: write the minimum code to pass. Run the same test target. Save the output, then tick the box.
 3. **REFACTOR** *(if listed)*: improve structure with all tests passing. Run them again, save, tick.
 
@@ -36,7 +36,7 @@ Run through the project's tooling; skip a check the project's hooks or CI alread
 1. The orchestrator collects the inputs: the diff, the list of changed files, and for the security review the output of the approved analysis commands (dependency audit through the internal registry, security lint).
 2. It passes them to `code-reviewer` *(always)* and `security-reviewer` *(if active)*. Both are read-only and have no shell.
 3. Critical and high findings block until fixed, or until the developer approves a recorded exception.
-4. Fixes are made by the implementer, never by a reviewer. Then only the affected checks run again.
+4. Fixes are made by the implementer, never by a reviewer (N-13). Then only the affected checks run again.
 
 ## Output
 

@@ -1,6 +1,11 @@
 --- vendor/mattpocock/upstream/skills/engineering/domain-modeling/SKILL.md	2026-12-09 20:57:45.403374644 +0000
-+++ .claude/skills/domain-modeling/SKILL.md	2026-12-09 21:38:02.947427541 +0000
-@@ -5,6 +5,8 @@
++++ .claude/skills/domain-modeling/SKILL.md	2026-12-09 22:25:14.116221986 +0000
+@@ -1,10 +1,12 @@
+ ---
+ name: domain-modeling
+-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
++description: Build and sharpen a project's domain model. Use when discussing codebase terminology, or recording terms and ADRs in the local workspace (~/.dev-workflow/<project>/domain/). Never writes a glossary or ADR into a repository (rule N-01).
+ ---
  
  # Domain Modeling
  

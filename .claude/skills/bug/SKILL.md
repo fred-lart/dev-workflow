@@ -1,6 +1,6 @@
 ---
 name: bug
-description: Fix a defect with a reproduce, diagnose, test-first workflow adapted to the risk. Use for bugs and regressions.
+description: Fix a defect with a reproduce, diagnose, test-first workflow adapted to the risk. Use for bugs and regressions. Not for new behavior presented as a bug (/feature).
 argument-hint: "[--light|--standard|--full] [--refine] <ticket or description>"
 disable-model-invocation: true
 ---

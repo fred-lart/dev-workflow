@@ -1,6 +1,6 @@
 ---
 name: task
-description: Carry out a technical task such as refactoring, dependency upgrade, configuration change or tech debt, with a non-regression focus. Use when there is no new business behavior.
+description: Carry out a technical task such as refactoring, dependency upgrade, configuration change or tech debt, with a non-regression focus. Use when there is no new business behavior. Not for anything that changes behavior (/feature).
 argument-hint: "[--light|--standard|--full] [--refine] <ticket or description>"
 disable-model-invocation: true
 ---

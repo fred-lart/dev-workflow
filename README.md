@@ -263,20 +263,34 @@ Transform OpenSpec and development results into a clear, interactive and verifia
 
 ---
 
+## 🛡️ Rules and installation
+
+Installed once per developer in `~/.claude/` ([install steps](user-level/INSTALL.md)); nothing is added to project repositories.
+
+- **One rules file**, [`RULES.md`](user-level/dev-workflow/RULES.md), loaded in every session through `~/.claude/CLAUDE.md`: **Never** rules N-01 to N-16, **Always** rules A-01 to A-07, and a **routing table** (situation → command, skill or agent → not for)
+- Each rule says how it is **enforced**: a permission rule, an agent's `tools` list, or the guard hook; otherwise it is marked *instruction*
+- Skills and references cite rule IDs instead of restating them; each agent carries the rules that apply to it, written out
+- The **guard hook** blocks workflow artifacts (files marked `<!-- dev-workflow:` and `*.tdd.md`) from being written into a repository or swept into a commit
+- The **settings** deny web search, `.env` reads, `--no-verify` and force pushes, and ask before installs, downloads, pushes and anything posted through GLab
+
+---
+
 ## 🗺️ Repository map
 
 | Path | Content |
 |------|---------|
 | `.claude/skills/feature`, `bug`, `task` | Entry points: `/feature`, `/bug`, `/task` |
 | `.claude/skills/proofs`, `mr-compose`, `review-feedback` | Entry points: `/proofs`, `/mr-compose`, `/review-feedback` |
-| `.claude/skills/workflow-engine` | Shared engine: roles, risk scoring, controls, phases, invariants |
+| `.claude/skills/workflow-engine` | Shared engine: roles, risk scoring, controls, phases, where each rule applies |
 | `.claude/skills/refine`, `domain-modeling` | Ticket refinement and domain language (from Matt Pocock, audited) |
 | `.claude/skills/search-first`, `iterative-retrieval`, `tdd-workflow` | Supporting skills (from ECC, audited) |
 | `.claude/agents` | `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` (from ECC, audited and patched); `fact-finder`, `acceptance-verifier`, `builder-check` (read-only, this workflow's own; `builder-check` adapted from Superpowers) |
 | `vendor/ecc`, `vendor/mattpocock`, `vendor/superpowers` | Pinned upstream copies, checksums, patches |
 | `docs/audit` | Static security audits (ECC, Matt Pocock skills, Superpowers brainstorming) |
 | `docs/status.md` | Security policy, component decisions, backlog, current status |
-| `templates` | Approved sources, local workspace files, an example OpenSpec change, and permission rules for a target project (see `templates/README.md`) |
+| `user-level` | What is installed in `~/.claude/`: `dev-workflow/RULES.md`, the guard hook, the settings to merge, and `INSTALL.md` |
+| `.dev-workflow-source` | Marks this repository as the orchestrator's source, so the guard hook allows its templates |
+| `templates` | Approved sources, local workspace files and an example OpenSpec change (see `templates/README.md`) |
 
 ---
 

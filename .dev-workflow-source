@@ -1,0 +1,4 @@
+This file marks the orchestrator's own source repository. The dev-workflow guard hook
+(user-level/dev-workflow/hooks/workflow-guard.sh) skips repositories that contain it,
+because the templates here carry the workflow artifact marker on purpose.
+Never add this file to a project repository.

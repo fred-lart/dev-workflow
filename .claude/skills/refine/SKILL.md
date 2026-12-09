@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS`
 
 **Optional.** Refinement runs only when the developer wants it: by calling `/refine`, by passing `--refine` to `/feature`, `/bug` or `/task`, or by accepting the offer. It is never forced by a preset.
 
-Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md). Refinement settles **what** to build; **how** is chosen later, in the approaches step of planning, and both end up in the OpenSpec change.
+Follow the rules of the [workflow engine](../workflow-engine/SKILL.md). Refinement settles **what** to build; **how** is chosen later, in the approaches step of planning, and both end up in the OpenSpec change.
 
 ## 1. Look before you ask
 

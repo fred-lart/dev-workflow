@@ -1,3 +1,4 @@
+<!-- dev-workflow:refinement -->
 # Refinement: <ticket-id>
 
 ## 1. Goal and why

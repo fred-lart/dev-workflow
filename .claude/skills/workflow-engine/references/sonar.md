@@ -11,7 +11,7 @@
    - uncovered lines and conditions per file, to point at what is missing.
 3. **Local estimate before pushing**: the project's own coverage report (LCOV, Cobertura, JaCoCo, ...) restricted to the lines changed in the diff. Label it **local estimate, not the Sonar gate**: Sonar's exclusions and condition counting can differ.
 
-Never send code to an external analysis service that the project does not already use, and never run a Sonar scanner against a server that is not approved.
+Never send code to an external analysis service (N-04) that the project does not already use, and never run a Sonar scanner against a server that is not approved.
 
 ## Reporting
 

@@ -25,7 +25,7 @@
 
 ## Rules
 
-- Never mark a criterion verified without evidence.
-- Never mark human approval or a manual check as completed on behalf of a reviewer.
+- Never mark a criterion verified without evidence (N-12).
+- Never mark human approval or a manual check as completed on behalf of a reviewer (N-09).
 - Report unintended scope to the developer. Do not remove or accept it silently.
 - A failed or missing criterion returns to development, then affected checks rerun.

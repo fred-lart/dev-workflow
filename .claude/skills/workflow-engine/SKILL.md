@@ -1,6 +1,6 @@
 ---
 name: workflow-engine
-description: Shared orchestration engine for /feature, /bug and /task. Defines roles, risk scoring, control resolution, phases, escalation, the run record and invariants. Loaded by the entry-point skills, not invoked directly.
+description: Shared orchestration engine for /feature, /bug and /task. Defines roles, risk scoring, control resolution, phases, escalation, the run record, and where the rules (RULES.md, N-xx and A-xx) apply. Loaded by the entry-point skills, not invoked directly.
 user-invocable: false
 ---
 
@@ -67,18 +67,23 @@ The run stops and waits for the developer at:
 - the evidence pack (list and masked content), before it is posted;
 - any reply to reviewers, before it is posted.
 
-## 4. Invariants (every level)
+## 4. Rules
 
-- Never record a human approval or a manual check on someone's behalf.
-- Reviewers and the acceptance verifier are independent from the implementation, read-only, and never fix what they report.
-- Unresolved critical or high findings block delivery unless the developer approves an explicit, recorded exception.
-- Search only approved internal resources. No public search, no external MCP servers that are not approved.
-- No new external dependency without human approval; install only from the approved internal registry.
-- Reuse the project's tooling and Git hooks. Do not run a check the project already runs.
-- Never modify upstream repositories or vendored files in `vendor/`.
-- Commit nothing but the OpenSpec change, the code and the tests. Every other workflow artifact goes to the local workspace.
-- Mask sensitive data in every artifact.
-- Say what was verified and what is assumed.
+The rules in `~/.claude/dev-workflow/RULES.md` apply throughout: the **Never** rules N-01 to N-16, the **Always** rules A-01 to A-07, and the routing table. They are loaded in every session through `~/.claude/CLAUDE.md` (see `user-level/INSTALL.md` in the orchestrator repository).
+
+**If rule N-01 is not in your context, read `~/.claude/dev-workflow/RULES.md` before going further, and tell the developer the install is incomplete.** If the file does not exist, stop the run.
+
+Where each rule matters most:
+
+| Phase | Rules |
+|-------|-------|
+| Everywhere | N-01 (only the OpenSpec change, code and tests in git), N-05 (mask), N-08 (no upstream code), N-10 (one project), A-05 (history), A-07 (marker line) |
+| Research and refinement | N-02 (approved sources only), N-15 (facts are yours, decisions are theirs), A-03 (sources) |
+| Controls and planning | N-14 (never lower controls silently), A-02 (checkpoints) |
+| Development | N-11 (RED first), N-12 (evidence before ticking), N-03 (no install), N-06 (hooks and CI untouched), A-06 (project tooling) |
+| Reviews and acceptance | N-13 (independent, read-only), N-16 (blocking findings), N-09 (no approval on someone's behalf) |
+| Proofs | A-04 (revision), N-12 (no reused or invented evidence) |
+| Merge request, evidence pack, replies | N-04 (nothing sent without approval of the exact content), N-05, N-09 |
 
 ## 5. Where things live
 
@@ -115,7 +120,8 @@ Per ticket, `~/.dev-workflow/<project>/<ticket-id>/`:
 
 - The workspace keeps the history of every run on the developer's machine across sessions.
 - One folder per project; an agent working on one project never reads another project's workspace.
-- Claude Code must be allowed to read and write the workspace: add it as an additional working directory (`--add-dir` or `permissions.additionalDirectories`). The template [`templates/claude-settings.local.json`](../../../templates/claude-settings.local.json) does this and adds permission rules that back up the invariants above (see [`templates/README.md`](../../../templates/README.md)).
+- Every workspace file starts with its marker line, `<!-- dev-workflow:<kind> -->` (A-07); TDD evidence reports end in `.tdd.md`. The guard hook uses both to keep them out of repositories (N-01).
+- Claude Code must be allowed to read and write the workspace: the user-level settings add `~/.dev-workflow` to `permissions.additionalDirectories` (see `user-level/INSTALL.md`).
 
 **On the merge request (GitLab, outside git history):**
 

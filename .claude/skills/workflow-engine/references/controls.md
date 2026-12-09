@@ -7,7 +7,7 @@
 **Active controls = preset baseline + controls triggered by the risk score − controls the developer explicitly turns off.**
 
 - With no preset given, the orchestrator proposes one from the score.
-- Turning a control off needs the developer's explicit agreement and a reason, recorded in the run record and shown in the merge request.
+- Turning a control off needs the developer's explicit agreement and a reason, recorded in the run record and shown in the merge request (N-14).
 - Controls marked *always* cannot be turned off.
 
 ## Control catalogue

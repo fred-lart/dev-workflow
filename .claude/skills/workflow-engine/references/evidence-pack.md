@@ -50,7 +50,7 @@ Every section names the code revision it belongs to. The merge request descripti
 
 1. **Select** the artifacts from the table above for the active controls.
 2. **Mask** sensitive data in every file and image (personal data, tokens, internal hostnames, customer identifiers); check the result.
-3. **Show the developer** the list of what will be posted and the masked content. Post nothing until they approve.
+3. **Show the developer** the list of what will be posted and the masked content. Post nothing until they approve (N-04).
 4. **Upload** the binary files, then **post** the evidence comment with GLab.
 5. **Record** in `record.md` what was posted, when, and for which revision.
 

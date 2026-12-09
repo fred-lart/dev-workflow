@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /review-feedback
 
-Follow the [review feedback phase](../workflow-engine/references/review-feedback.md) and the invariants of the [workflow engine](../workflow-engine/SKILL.md).
+Follow the [review feedback phase](../workflow-engine/references/review-feedback.md) and the rules of the [workflow engine](../workflow-engine/SKILL.md).
 
 Arguments: `$ARGUMENTS`
 
@@ -15,6 +15,6 @@ Arguments: `$ARGUMENTS`
 
 - Analyze comments from real human reviewers only.
 - Show the analysis and wait for the developer's go-ahead before changing code.
-- Never post replies, resolve discussions or record approvals without explicit authorization.
+- Never post replies, resolve discussions or record approvals without explicit authorization (N-04, N-09).
 - Preserve human validations and flag the ones invalidated by new changes.
 - When feedback has been validated, consolidate lessons as described in [continuous learning](../workflow-engine/references/continuous-learning.md).

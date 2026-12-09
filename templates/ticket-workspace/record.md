@@ -1,3 +1,4 @@
+<!-- dev-workflow:record -->
 # Run record: <ticket-id>
 
 - **Type**: feature / bug / task

@@ -1,6 +1,6 @@
 ---
 name: feature
-description: Develop a new feature or business logic change from ticket to merge request with a risk-adaptive workflow. Use for new functionality.
+description: Develop a new feature or business logic change from ticket to merge request with a risk-adaptive workflow. Use for new functionality. Not for a defect in specified behavior (/bug) or work with no behavior change (/task).
 argument-hint: "[--light|--standard|--full] [--refine] <ticket or description>"
 disable-model-invocation: true
 ---

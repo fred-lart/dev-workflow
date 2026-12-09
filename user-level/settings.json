@@ -1,23 +1,18 @@
 {
   "permissions": {
     "additionalDirectories": [
-      "/ABSOLUTE/PATH/TO/HOME/.dev-workflow/PROJECT"
+      "/ABSOLUTE/PATH/TO/HOME/.dev-workflow"
     ],
     "deny": [
       "WebSearch",
-      "Edit(/**/ticket.md)",
-      "Edit(/**/refinement.md)",
-      "Edit(/**/record.md)",
-      "Edit(/**/traceability.md)",
-      "Edit(/**/impact-map.md)",
-      "Edit(/**/*.tdd.md)",
-      "Edit(/**/*.plan.md)",
-      "Read(/**/.env)",
-      "Read(/**/.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
       "Bash(git push *--force*)",
       "Bash(git push -f *)",
       "Bash(git push * -f *)",
-      "Bash(git push * -f)"
+      "Bash(git push * -f)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(git push *--no-verify*)"
     ],
     "ask": [
       "Bash(npm install *)",
@@ -47,6 +42,19 @@
       "Bash(glab issue note *)",
       "Bash(glab issue close *)",
       "Bash(glab api *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/dev-workflow/hooks/workflow-guard.sh\""
+          }
+        ]
+      }
     ]
   }
 }

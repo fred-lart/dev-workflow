@@ -27,7 +27,7 @@ Turn the OpenSpec change and the development results into a clear, verifiable de
 - **Lightweight**: short summary, before and after, test results and a short checklist.
 - **Standard**: adds the impact map, traceability matrix and quality indicators.
 - **Comprehensive**: all sections, including architectural decisions and the performance comparison.
-- The reviewer checklist is never pre-checked. Human validations are never recorded on a reviewer's behalf.
+- The reviewer checklist is never pre-checked. Human validations are never recorded on a reviewer's behalf (N-09).
 - Every claim in the description links to a proof or states that it is an assumption.
 - Mark manual criteria as *requires manual verification*.
 

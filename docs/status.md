@@ -66,7 +66,10 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] `planner` returns the OpenSpec change content, with `tasks.md` as the TDD plan
 - [x] Proposal and design section names aligned with OpenSpec's validator (`## Why`, `## What Changes`, ...)
 - [x] Ticket intake, Impact Map method and Sonar result sources defined
-- [x] Templates: local workspace files, example OpenSpec change, permission rules (`claude-settings.local.json`)
+- [x] Templates: local workspace files, example OpenSpec change
+- [x] Distribution decided: user level (`~/.claude/`); install steps in `user-level/INSTALL.md`
+- [x] Rules file with IDs (N-01 to N-16, A-01 to A-07), enforcement marked per rule, and a routing table; skills cite IDs, agents carry their rules
+- [x] Guard hook for N-01 (workflow artifacts out of repositories), tested on sample inputs; user-level settings with deny and ask rules and workspace access
 
 **Remaining**
 
@@ -80,11 +83,10 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [ ] Select mutation testing, performance and screenshot tooling
 - [ ] Verify GLab availability and permissions, the upload command, who can open uploaded files, and size limits
 - [ ] Investigate GitLab Web notifications; select an automated feedback trigger
-- [ ] Decide how the orchestrator is distributed to projects (user-level `~/.claude` or per-project copy)
-- [ ] Set up the local workspace access (`--add-dir` or `additionalDirectories`) in the distribution
 - [ ] Try `/refine` on a real ticket
 - [ ] Try the light, standard and full presets on real tasks; calibrate the risk thresholds
-- [ ] Validate confidentiality controls in the enterprise environment, including the permission rules template
+- [ ] Install on a developer machine following `user-level/INSTALL.md`; check the rules load, the hook blocks, and the hook input format matches what the hook expects
+- [ ] Validate confidentiality controls in the enterprise environment, including the user-level permission rules
 - [ ] Verify the SonarQube API calls against the enterprise SonarQube version
 
 ## Out of scope for now
