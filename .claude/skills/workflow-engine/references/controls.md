@@ -23,6 +23,8 @@
 | OpenSpec change (the reviewable artifact) | *Always*, scaled: lite for light, full for standard and full | all |
 | Living Specification page *(pending implementation)* | OpenSpec specification is active | full |
 | Impact Map | Scope ≥ 2 | standard, full |
+| Test pyramid ([test-strategy](test-strategy.md)): each check at the lowest level; level matrix in `design.md` | *Always* | all |
+| BFF functional tests with WireMock (happy path, downstream calls, downstream failures, input validation) | *Always* when a BFF endpoint is added or modified | all |
 | Business decision matrix and parameterized tests | Business impact ≥ 2 | standard, full |
 | Mutation testing, scoped to the change | Business impact ≥ 2 | full |
 | Security review | Authentication, authorization, personal data, user input, secrets, new dependency | full |

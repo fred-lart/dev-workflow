@@ -19,10 +19,7 @@ For a bug, the failing test written during research is the first RED. No checkpo
 
 ## Test levels
 
-- Unit: exhaustive on decision logic, with parameterized tests from the decision matrix.
-- Integration: interactions between components.
-- E2E: the relevant journeys from the Impact Map only.
-- Do not re-prove at a higher level what a lower level already proves.
+Follow the pyramid in [test-strategy](test-strategy.md) (A-08): unit for logic (parameterized from the decision matrix), **BFF functional tests over HTTP with WireMock** for every endpoint added or modified, webapp integration against the BFF contract, E2E only for the Impact Map's journeys. Never call real downstream services (N-17). If the project has no WireMock setup, stop and ask the developer.
 
 ## Quality gates
 

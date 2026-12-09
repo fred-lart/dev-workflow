@@ -20,7 +20,7 @@ Follow the rules of the [workflow engine](../workflow-engine/SKILL.md). Refineme
 1. **Ticket**: retrieve it as [ticket intake](../workflow-engine/references/ticket-intake.md) describes. Collect its acceptance criteria and give each a stable identifier (AC-01, AC-02, ...).
 2. **Context**: read what the ticket points to, the code involved, the project's glossary and ADRs in the local workspace (`~/.dev-workflow/<project>/domain/`), and any glossary or ADRs already in the repository (read only). Keep reading until you can explain how the relevant parts work today and what the change would touch. Approved internal sources only.
 3. **Never ask** what the ticket, the code or earlier decisions already answer, and never reopen what is already decided.
-4. **Refinement file**: open `refinement.md` in the developer's local workspace, `~/.dev-workflow/<project>/<ticket-id>/` (outside the repository; see the engine, section 5). If one exists from an earlier session, copy it to `history/` with a timestamp before changing it, then continue from it.
+4. **Refinement file**: open `refinement.md` (created from `~/.claude/dev-workflow/templates/ticket/refinement.md`, marker line kept) in the developer's local workspace, `~/.dev-workflow/<project>/<ticket-id>/` (outside the repository; see the engine, section 5). If one exists from an earlier session, copy it to `history/` with a timestamp before changing it, then continue from it.
 
 ## 2. Open with a play-back
 

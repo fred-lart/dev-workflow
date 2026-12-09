@@ -134,13 +134,21 @@ A local web page, continuously updated during requirements discovery and plannin
 - A box is ticked only once its test output is saved locally; that output reaches reviewers through the evidence pack
 - No checkpoint commits: progress is the ticked boxes
 
-### Testing pyramid
+### Testing pyramid *(rule A-08, checked by the acceptance verifier)*
 
-- Exhaustive unit testing of decision logic
-- Integration testing of component interactions
-- E2E testing of relevant user journeys
-- Avoid unnecessary duplication between test levels
-- Use parameterized tests for business decision matrices
+Stack: React webapp tested with Vitest, Node.js BFF tested with Mocha, downstream services stubbed with WireMock.
+
+| Level | Proves | Required |
+|-------|--------|----------|
+| 🧱 **Unit** | Decision logic, components, hooks | Every branch of new logic; parameterized tests for decision matrices |
+| 🔌 **Functional (BFF + WireMock)** | The BFF over HTTP with its downstream services stubbed | For every BFF endpoint added or modified: happy path, downstream calls verified, downstream failures, input validation, no unmatched WireMock requests |
+| 🖥️ **Integration (webapp)** | Screens against the BFF contract, mocked at HTTP level | Screen flows touched |
+| 🧭 **E2E** | User journeys | Only those the Impact Map selects |
+
+- Each check at the lowest level that can prove it; no duplication across levels
+- The plan carries a level matrix (`design.md`) and functional tasks (`tasks.md`)
+- Tests never call real downstream services (N-17); no WireMock setup means stop and ask
+- A missing required test makes the criterion *not proven* and blocks delivery unless the developer waives it
 
 ### Quality gates
 
@@ -254,7 +262,8 @@ Transform OpenSpec and development results into a clear, interactive and verifia
 ## 9️⃣ Continuous Learning
 
 - Learn from validated human feedback
-- Use Claude Code's native memory capabilities
+- Confirmed lessons in `~/.dev-workflow/<project>/lessons.md`, read back at the start of every run and at risk scoring
+- Record risk calibration when controls proved too heavy or too light
 - Explicitly consolidate useful knowledge at the end of relevant workflows
 - Retain technical decisions, conventions and reusable best practices
 - Support local multiproject knowledge sharing
@@ -267,10 +276,11 @@ Transform OpenSpec and development results into a clear, interactive and verifia
 
 Installed once per developer in `~/.claude/` ([install steps](user-level/INSTALL.md)); nothing is added to project repositories.
 
-- **One rules file**, [`RULES.md`](user-level/dev-workflow/RULES.md), loaded in every session through `~/.claude/CLAUDE.md`: **Never** rules N-01 to N-16, **Always** rules A-01 to A-07, and a **routing table** (situation → command, skill or agent → not for)
+- **One rules file**, [`RULES.md`](user-level/dev-workflow/RULES.md), loaded in every session through `~/.claude/CLAUDE.md`: **Never** rules N-01 to N-17, **Always** rules A-01 to A-08, and a **routing table** (situation → command, skill or agent → not for)
 - Each rule says how it is **enforced**: a permission rule, an agent's `tools` list, or the guard hook; otherwise it is marked *instruction*
 - Skills and references cite rule IDs instead of restating them; each agent carries the rules that apply to it, written out
-- The **guard hook** blocks workflow artifacts (files marked `<!-- dev-workflow:` and `*.tdd.md`) from being written into a repository or swept into a commit
+- The **guard hook** blocks workflow artifacts (files marked `<!-- dev-workflow:` and `*.tdd.md`) from being written into a repository or swept into a commit, and reports one right after a shell command creates it
+- **`/workflow-setup`** checks the install (rules loaded, templates, hook registered and passing its self-test, workspace access) and creates a project's workspace from the templates
 - The **settings** deny web search, `.env` reads, `--no-verify` and force pushes, and ask before installs, downloads, pushes and anything posted through GLab
 
 ---
@@ -281,6 +291,7 @@ Installed once per developer in `~/.claude/` ([install steps](user-level/INSTALL
 |------|---------|
 | `.claude/skills/feature`, `bug`, `task` | Entry points: `/feature`, `/bug`, `/task` |
 | `.claude/skills/proofs`, `mr-compose`, `review-feedback` | Entry points: `/proofs`, `/mr-compose`, `/review-feedback` |
+| `.claude/skills/workflow-setup` | `/workflow-setup`: checks the install, creates a project's workspace |
 | `.claude/skills/workflow-engine` | Shared engine: roles, risk scoring, controls, phases, where each rule applies |
 | `.claude/skills/refine`, `domain-modeling` | Ticket refinement and domain language (from Matt Pocock, audited) |
 | `.claude/skills/search-first`, `iterative-retrieval`, `tdd-workflow` | Supporting skills (from ECC, audited) |
@@ -288,9 +299,9 @@ Installed once per developer in `~/.claude/` ([install steps](user-level/INSTALL
 | `vendor/ecc`, `vendor/mattpocock`, `vendor/superpowers` | Pinned upstream copies, checksums, patches |
 | `docs/audit` | Static security audits (ECC, Matt Pocock skills, Superpowers brainstorming) |
 | `docs/status.md` | Security policy, component decisions, backlog, current status |
-| `user-level` | What is installed in `~/.claude/`: `dev-workflow/RULES.md`, the guard hook, the settings to merge, and `INSTALL.md` |
+| `user-level` | What is installed in `~/.claude/`: `dev-workflow/RULES.md`, the guard hook and its self-test, the workspace templates and the example OpenSpec change (`dev-workflow/templates/`), the settings to merge, and `INSTALL.md` |
+| `tests/scenarios.md` | Behavior scenarios to run after installing or changing the orchestrator |
 | `.dev-workflow-source` | Marks this repository as the orchestrator's source, so the guard hook allows its templates |
-| `templates` | Approved sources, local workspace files and an example OpenSpec change (see `templates/README.md`) |
 
 ---
 

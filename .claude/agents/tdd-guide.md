@@ -42,12 +42,14 @@ You are a Test-Driven Development (TDD) specialist who ensures all code is devel
 
 ## TDD Workflow
 
+In the dev workflow, you are given one or more groups of the OpenSpec change's `tasks.md`. Follow the `tdd-workflow` skill: work through the tasks in order, use the project's own test commands (not necessarily `npm test`), save each RED and GREEN output under its task number before ticking the box, and return the outputs to the orchestrator.
+
 ### 1. Write Test First (RED)
 Write a failing test that describes the expected behavior.
 
 ### 2. Run Test -- Verify it FAILS
 ```bash
-npm test
+<the project's test command>
 ```
 
 ### 3. Write Minimal Implementation (GREEN)
@@ -60,7 +62,7 @@ Remove duplication, improve names, optimize -- tests must stay green.
 
 ### 6. Verify Coverage
 ```bash
-npm run test:coverage
+<the project's coverage command>
 # Required: the project quality gate (100% of new testable lines and conditions)
 ```
 
@@ -68,9 +70,12 @@ npm run test:coverage
 
 | Type | What to Test | When |
 |------|-------------|------|
-| **Unit** | Individual functions in isolation | Always |
-| **Integration** | API endpoints, database operations | Always |
-| **E2E** | Critical user flows (Playwright) | Critical paths |
+| **Unit** | Decision logic: webapp components and hooks (Vitest), BFF services and mappers (Mocha) | Always; every branch of new logic |
+| **Functional (BFF)** | Each BFF endpoint added or modified, over HTTP, downstream services stubbed with WireMock: happy path, downstream calls, downstream failures, input validation | Always for a BFF endpoint change |
+| **Integration (webapp)** | Screens with the BFF mocked at HTTP level | Screen flows touched |
+| **E2E** | Journeys the Impact Map selects | Only those |
+
+Never call real downstream services from tests (N-17). If the project has no WireMock setup, stop and report it.
 
 ## Edge Cases You MUST Test
 
@@ -102,15 +107,4 @@ npm run test:coverage
 - [ ] Assertions are specific and meaningful
 - [ ] Coverage meets the project quality gate
 
-For detailed mocking patterns and framework-specific examples, see `skill: tdd-workflow`.
-
-## v1.8 Eval-Driven TDD Addendum
-
-Integrate eval-driven development into TDD flow:
-
-1. Define capability + regression evals before implementation.
-2. Run baseline and capture failure signatures.
-3. Implement minimum passing change.
-4. Re-run tests and evals; report pass@1 and pass@3.
-
-Release-critical paths should target pass^3 stability before merge.
+For runner detection, the RED gate and the evidence report, see `skill: tdd-workflow`.

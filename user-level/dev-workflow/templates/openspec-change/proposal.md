@@ -19,7 +19,8 @@ Marketing runs seasonal campaigns with printed codes, but customers cannot redee
 
 ## Impact
 
-- **Confirmed**: checkout page, cart totals service, `POST /orders` (reads the total), order confirmation email (shows the total).
+- **Confirmed**: webapp checkout page; BFF cart totals module, new `POST /cart/code`, `POST /orders` (recomputes the total); order confirmation email (shows the total).
+- **Downstream**: the promotions service, existing, newly called by the BFF (`GET /promotions/codes/{code}`); the payment service, called as today with the discounted total.
 - **Potential**: the monthly revenue export reads order totals; to confirm with the data team (open question 1).
 - **Dependencies**: none added.
 

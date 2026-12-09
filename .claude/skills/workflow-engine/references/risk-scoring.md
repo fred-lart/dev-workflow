@@ -2,7 +2,7 @@
 
 *Proposal, to be calibrated on real tasks.*
 
-Score each axis from 0 to 3, from the ticket and what research found. Give a one-line reason per score.
+Score each axis from 0 to 3, from the ticket and what research found. Give a one-line reason per score. Check the **Risk calibration** table of `~/.dev-workflow/<project>/lessons.md` first: if a similar ticket was scored wrong before, say so and adjust.
 
 | Axis | 0 | 1 | 2 | 3 |
 |------|---|---|---|---|

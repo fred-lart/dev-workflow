@@ -21,7 +21,7 @@ A potential impact on a critical area (payment, authentication, personal data) i
 
 ## Output
 
-Saved in the local workspace as `~/.dev-workflow/<project>/<ticket-id>/impact-map.md`:
+Saved in the local workspace as `~/.dev-workflow/<project>/<ticket-id>/impact-map.md`, created from `~/.claude/dev-workflow/templates/ticket/impact-map.md`:
 
 | Area | Item | Why it is affected | Source | Status | Covered by |
 |------|------|--------------------|--------|--------|------------|

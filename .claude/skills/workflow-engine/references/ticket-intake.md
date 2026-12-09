@@ -14,7 +14,7 @@ A ticket link to a public or unlisted system is not fetched.
 
 ## What is kept
 
-Save a snapshot in the local workspace, `~/.dev-workflow/<project>/<ticket-id>/ticket.md`:
+Save a snapshot in the local workspace, `~/.dev-workflow/<project>/<ticket-id>/ticket.md`, created from `~/.claude/dev-workflow/templates/ticket/ticket.md`:
 
 - the ticket ID, title, where it was read from, and when;
 - the description and acceptance criteria as written, with stable IDs added (AC-01, AC-02, ...) in the order they appear;

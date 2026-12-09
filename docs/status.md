@@ -70,22 +70,29 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] Distribution decided: user level (`~/.claude/`); install steps in `user-level/INSTALL.md`
 - [x] Rules file with IDs (N-01 to N-16, A-01 to A-07), enforcement marked per rule, and a routing table; skills cite IDs, agents carry their rules
 - [x] Guard hook for N-01 (workflow artifacts out of repositories), tested on sample inputs; user-level settings with deny and ask rules and workspace access
+- [x] Templates installed with the rules (`~/.claude/dev-workflow/templates/`); `/workflow-setup` checks the install and creates a project's workspace
+- [x] Lessons stored in `~/.dev-workflow/<project>/lessons.md` and read back at each run and at risk scoring
+- [x] Guard hook also runs after shell commands; self-test script (10 cases) installed and run by `/workflow-setup`
+- [x] Behavior scenarios for the instructions (`tests/scenarios.md`)
+- [x] `tdd-workflow` rewritten for the stack (React + Vitest webapp, Node.js + Mocha BFF); ECC eval addendum removed from `tdd-guide`
+- [x] Test pyramid defined and checked (A-08, N-17): BFF functional tests with WireMock required for every endpoint added or modified; level matrix in the plan; acceptance verifier blocks on missing tests
 
 **Remaining**
 
-- [ ] Read GateGuard (`gateguard-fact-force.js`) and `tdd-workflow` in full; decide on GateGuard hardening
+- [ ] Read GateGuard (`gateguard-fact-force.js`) in full; decide on GateGuard hardening
 - [ ] Extract and register GateGuard and, where useful, the commit quality hook
 - [ ] Install Sequential Thinking pinned and local; verify its logging stays local
 - [ ] Verify the `planner` model pin is allowed in the enterprise environment
 - [ ] Verify compatibility with Claude Code Agent Teams
-- [ ] Approve and install the `openspec` CLI locally for validation (optional); then validate `templates/openspec-change/`
+- [ ] Approve and install the `openspec` CLI locally for validation (optional); then validate `user-level/dev-workflow/templates/openspec-change/`
 - [ ] Implement the Living Specification page and its composition engine
 - [ ] Select mutation testing, performance and screenshot tooling
 - [ ] Verify GLab availability and permissions, the upload command, who can open uploaded files, and size limits
 - [ ] Investigate GitLab Web notifications; select an automated feedback trigger
 - [ ] Try `/refine` on a real ticket
 - [ ] Try the light, standard and full presets on real tasks; calibrate the risk thresholds
-- [ ] Install on a developer machine following `user-level/INSTALL.md`; check the rules load, the hook blocks, and the hook input format matches what the hook expects
+- [ ] Install on a developer machine following `user-level/INSTALL.md`; run `/workflow-setup check`, the hook self-test and `tests/scenarios.md`; confirm the hook input format and exit-code behavior in the installed Claude Code version
+- [ ] Confirm the project's WireMock setup (image from the internal registry, how functional tests start the BFF and WireMock, mapping folder) and align `test-strategy` with it
 - [ ] Validate confidentiality controls in the enterprise environment, including the user-level permission rules
 - [ ] Verify the SonarQube API calls against the enterprise SonarQube version
 

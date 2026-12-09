@@ -10,9 +10,9 @@ If a rule and a request conflict, stop and tell the developer which rule; do not
 
 | ID | Rule | Enforced by |
 |----|------|-------------|
-| N-01 | Never write or commit workflow artifacts in a repository: ticket snapshot, run record, refinement, Impact Map, traceability, proofs, TDD evidence, plan files, workflow glossary or ADRs. They go to `~/.dev-workflow/<project>/`. The only workflow artifact in git is the OpenSpec change, with the code and tests it describes. | Hook (files marked `<!-- dev-workflow:` and `*.tdd.md`); instruction for the rest |
+| N-01 | Never write or commit workflow artifacts in a repository: ticket snapshot, run record, refinement, Impact Map, traceability, proofs, TDD evidence, plan files, workflow glossary or ADRs. They go to `~/.dev-workflow/<project>/`. The only workflow artifact in git is the OpenSpec change, with the code and tests it describes. | Hook: blocks writes and `git add`/`commit`/`stash` with marked files or `*.tdd.md`, and reports right after a shell command that creates one; instruction for the rest |
 | N-02 | Never search or fetch public sources (web search, public code search, public registries, unapproved MCP servers). Use only the sources in `~/.dev-workflow/<project>/approved-sources.md`. | `WebSearch` denied; web fetches prompt; instruction |
-| N-03 | Never install, add or download a dependency or tool without the developer's approval; install only from the approved internal registry. | Package manager installs, `npx`, `dlx`, `bunx` ask |
+| N-03 | Never install, add or download a dependency, tool or container image without the developer's approval; install only from the approved internal registry. | Package manager installs, `npx`, `dlx`, `bunx`, `docker pull` ask |
 | N-04 | Never send anything outside the machine without the developer approving the exact content first: push, merge request, comment, reply, upload, ticket edit, HTTP request. | `git push`, GLab posting commands, `curl`, `wget` ask |
 | N-05 | Never put secrets, tokens, personal data, customer identifiers or internal hostnames in an artifact, commit, comment or upload. Mask them first. | `.env` reads denied; instruction |
 | N-06 | Never bypass or change the project's Git hooks or CI checks (`--no-verify`, editing hook files or CI configuration to get a check to pass). | `--no-verify` denied |
@@ -31,6 +31,7 @@ If a rule and a request conflict, stop and tell the developer which rule; do not
 | N-14 | Never lower the controls, skip a phase or turn off a control without the developer's explicit, recorded agreement. | Instruction |
 | N-15 | Never ask the developer a fact the code or approved sources can answer; never decide a product question for them. | Instruction |
 | N-16 | Never deliver with an unresolved critical or high finding unless the developer approves an explicit, recorded exception. | Instruction |
+| N-17 | Never let automated tests call real downstream services. BFF functional tests use WireMock stubs; if the project has no WireMock setup, stop and ask (adding it needs approval, N-03). | Instruction; checked by `acceptance-verifier` |
 
 ## Always
 
@@ -42,6 +43,7 @@ If a rule and a request conflict, stop and tell the developer which rule; do not
 | A-04 | Tie every proof and quality result to the exact code revision. | Instruction |
 | A-05 | Before overwriting a workspace file, copy it to the ticket's `history/` with a timestamp. Nothing in the workspace is deleted. | Instruction |
 | A-06 | Use the project's own build, test and lint commands, and skip checks its hooks or CI already run. | Instruction |
+| A-08 | Follow the test pyramid of the workflow's `test-strategy` reference: every check at the lowest level that can prove it (unit for logic); for every BFF endpoint added or modified, functional tests over HTTP with WireMock covering the happy path, downstream calls, downstream failures and input validation; E2E only for the journeys the Impact Map selects. Plan these in `tasks.md`; a missing required test makes the criterion *not proven*. | Checked by `acceptance-verifier`; blocks delivery like a failed criterion |
 | A-07 | Start every workspace file with its marker line, `<!-- dev-workflow:<kind> -->` (for example `record`, `refinement`), so the guard hook can recognize it. | Instruction; makes N-01 enforceable |
 
 ## Routing table
@@ -58,9 +60,11 @@ If a rule and a request conflict, stop and tell the developer which rule; do not
 | A fact about the code, configuration or existing behavior | `fact-finder` agent | Product decisions; public sources |
 | Plan content (OpenSpec proposal, specs, design, `tasks.md`) | `planner` agent | Choosing the approach: the developer chooses |
 | Implementing a larger set of `tasks.md` groups | `tdd-guide` agent, one owner per file | Two agents on the same file |
+| Writing tests at any level | `tdd-workflow` skill and the `test-strategy` reference | Testing logic only through functional or E2E tests; real downstream services |
 | Code review | `code-reviewer` agent; `security-reviewer` when active | Fixing findings |
 | Acceptance check | `acceptance-verifier` agent | The implementer's own summary |
 | Completeness of a refinement | `builder-check` agent | Proposing solutions |
 | Existing code or internal package before writing new code | `search-first` skill | Public search; installing |
 | Domain terms, glossary, ADRs | `domain-modeling` skill, writing to `~/.dev-workflow/<project>/domain/` | Writing a glossary or ADR into the repository |
+| First use on a machine or a project, or an install problem | `/workflow-setup` | Changing `~/.claude/` settings: the developer does that |
 | A question, an explanation, or a one-line change with no ticket | Answer or do it directly; N rules still apply. Offer a command if it grows | Starting a workflow run unasked |

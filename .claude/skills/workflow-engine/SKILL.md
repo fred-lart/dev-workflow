@@ -32,7 +32,8 @@ ECC's Orchestrate is **not** used: the audit showed it only emits commands for t
 
 ## 2. Procedure
 
-1. **Open the run record** in the local workspace (section 5).
+1. **Open the run record** in the local workspace (section 5), created from `~/.claude/dev-workflow/templates/ticket/record.md`. If `~/.dev-workflow/<project>/` does not exist, stop and ask the developer to run `/workflow-setup`.
+   Read `~/.dev-workflow/<project>/lessons.md` and keep the lessons that apply to this ticket in mind; say which ones you are applying.
 2. **Score the risk** on four axes ([risk-scoring](references/risk-scoring.md)).
 3. **Resolve the controls** ([controls](references/controls.md)): preset baseline, plus controls triggered by the risk score, minus controls the developer explicitly turns off.
 4. **Show the proposal** in a few lines: scores, preset, active controls, and why. Wait for the developer to confirm or adjust.
@@ -42,7 +43,7 @@ ECC's Orchestrate is **not** used: the audit showed it only emits commands for t
    |---|-------|-----------|
    | 1 | Research and requirements (starting point set by the entry skill) | entry skill, [ticket-intake](references/ticket-intake.md), [impact-map](references/impact-map.md) |
    | 2 | Planning: approaches, detailed plan, OpenSpec change | [approaches](references/approaches.md), [planning](references/planning.md), [openspec](references/openspec.md) |
-   | 3 | Development and quality assurance | [development-qa](references/development-qa.md) |
+   | 3 | Development and quality assurance | [development-qa](references/development-qa.md), [test-strategy](references/test-strategy.md) |
    | 4 | Acceptance criteria validation | [acceptance-validation](references/acceptance-validation.md) |
    | 5 | Performance regression gate | [performance-gate](references/performance-gate.md) |
    | 6 | Proof generation | [proofs](references/proofs.md) |
@@ -69,7 +70,7 @@ The run stops and waits for the developer at:
 
 ## 4. Rules
 
-The rules in `~/.claude/dev-workflow/RULES.md` apply throughout: the **Never** rules N-01 to N-16, the **Always** rules A-01 to A-07, and the routing table. They are loaded in every session through `~/.claude/CLAUDE.md` (see `user-level/INSTALL.md` in the orchestrator repository).
+The rules in `~/.claude/dev-workflow/RULES.md` apply throughout: the **Never** rules N-01 to N-17, the **Always** rules A-01 to A-08, and the routing table. They are loaded in every session through `~/.claude/CLAUDE.md` (see `user-level/INSTALL.md` in the orchestrator repository).
 
 **If rule N-01 is not in your context, read `~/.claude/dev-workflow/RULES.md` before going further, and tell the developer the install is incomplete.** If the file does not exist, stop the run.
 
@@ -79,9 +80,9 @@ Where each rule matters most:
 |-------|-------|
 | Everywhere | N-01 (only the OpenSpec change, code and tests in git), N-05 (mask), N-08 (no upstream code), N-10 (one project), A-05 (history), A-07 (marker line) |
 | Research and refinement | N-02 (approved sources only), N-15 (facts are yours, decisions are theirs), A-03 (sources) |
-| Controls and planning | N-14 (never lower controls silently), A-02 (checkpoints) |
-| Development | N-11 (RED first), N-12 (evidence before ticking), N-03 (no install), N-06 (hooks and CI untouched), A-06 (project tooling) |
-| Reviews and acceptance | N-13 (independent, read-only), N-16 (blocking findings), N-09 (no approval on someone's behalf) |
+| Controls and planning | N-14 (never lower controls silently), A-02 (checkpoints), A-08 (level matrix in the plan) |
+| Development | N-11 (RED first), N-12 (evidence before ticking), A-08 (test pyramid, BFF functional tests with WireMock), N-17 (no real downstream services), N-03 (no install), N-06 (hooks and CI untouched), A-06 (project tooling) |
+| Reviews and acceptance | A-08 (required tests present), N-13 (independent, read-only), N-16 (blocking findings), N-09 (no approval on someone's behalf) |
 | Proofs | A-04 (revision), N-12 (no reused or invented evidence) |
 | Merge request, evidence pack, replies | N-04 (nothing sent without approval of the exact content), N-05, N-09 |
 
@@ -102,7 +103,8 @@ Per project, `~/.dev-workflow/<project>/`:
 
 | Path | Content |
 |------|---------|
-| `approved-sources.md` | The sources `search-first` may use (template in this repository's `templates/`) |
+| `approved-sources.md` | The only sources research may use (N-02); created by `/workflow-setup` |
+| `lessons.md` | Confirmed lessons and risk calibration from earlier runs; read at step 1, written by [continuous-learning](references/continuous-learning.md) |
 | `domain/GLOSSARY.md` | The project's domain language (or `domain/GLOSSARY-MAP.md` with one glossary per context) |
 | `domain/adr/` | Architecture decision records, `0001-slug.md`, ... |
 
@@ -120,7 +122,7 @@ Per ticket, `~/.dev-workflow/<project>/<ticket-id>/`:
 
 - The workspace keeps the history of every run on the developer's machine across sessions.
 - One folder per project; an agent working on one project never reads another project's workspace.
-- Every workspace file starts with its marker line, `<!-- dev-workflow:<kind> -->` (A-07); TDD evidence reports end in `.tdd.md`. The guard hook uses both to keep them out of repositories (N-01).
+- Workspace files are created from the templates in `~/.claude/dev-workflow/templates/` (`project/` and `ticket/`), keeping their marker line. Every workspace file starts with its marker line, `<!-- dev-workflow:<kind> -->` (A-07); TDD evidence reports end in `.tdd.md`. The guard hook uses both to keep them out of repositories (N-01).
 - Claude Code must be allowed to read and write the workspace: the user-level settings add `~/.dev-workflow` to `permissions.additionalDirectories` (see `user-level/INSTALL.md`).
 
 **On the merge request (GitLab, outside git history):**

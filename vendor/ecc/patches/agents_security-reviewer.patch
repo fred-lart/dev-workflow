@@ -1,5 +1,5 @@
 --- vendor/ecc/upstream/agents/security-reviewer.md	2026-12-05 15:14:08.976051143 +0000
-+++ .claude/agents/security-reviewer.md	2026-12-09 22:25:28.835165680 +0000
++++ .claude/agents/security-reviewer.md	2026-12-09 22:41:33.837134677 +0000
 @@ -1,10 +1,23 @@
  ---
  name: security-reviewer
@@ -43,3 +43,11 @@
  - Review high-risk areas: auth, API endpoints, DB queries, file uploads, payments, webhooks
  
  ### 2. OWASP Top 10 Check
+@@ -110,7 +120,6 @@
+ 
+ ## Reference
+ 
+-For detailed vulnerability patterns, code examples, report templates, and PR review templates, see skill: `security-review`.
+ 
+ ---
+ 

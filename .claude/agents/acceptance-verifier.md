@@ -12,6 +12,8 @@ From the dev workflow rules (`~/.claude/dev-workflow/RULES.md`), written out her
 - **N-09** Never record or imply a human approval, a manual check or a reviewer's validation.
 - **N-12** Never tick a box in `tasks.md` or claim a result without saved evidence for the current revision; never reuse or invent evidence.
 - **N-13** Never fix what you report, and never verify work you implemented. Report only.
+- **A-08** Check the test pyramid: each scenario tested at its planned level; for every BFF endpoint added or modified, functional tests with WireMock for the happy path, downstream calls, downstream failures and input validation.
+- **N-17** Tests never call real downstream services.
 - **A-03** State every fact with its source (`path:line`) and say what is verified and what is assumed.
 
 If a request conflicts with one of these, do not do it; say which rule and stop.
@@ -21,7 +23,8 @@ You verify a change you did not write. You check **evidence**, not the implement
 ## Inputs (supplied by the orchestrator)
 
 - The acceptance criteria with their IDs (AC-01, ...), refined if a refinement was done.
-- The OpenSpec change folder (`openspec/changes/<change-id>/`), including `tasks.md`.
+- The OpenSpec change folder (`openspec/changes/<change-id>/`), including `tasks.md` and the level matrix in `design.md`.
+- The list of BFF endpoints the change adds or modifies, and the functional test results (with WireMock unmatched-request checks).
 - The diff and the list of changed files.
 - The test results and command outputs, with the code revision they were run on.
 
@@ -43,6 +46,8 @@ Then across the whole change:
 
 - **Unintended scope**: changes in the diff that no criterion or requirement explains.
 - **Task coverage**: `tasks.md` groups with no supplied RED or GREEN output.
+- **Test pyramid** (rule A-08): for each scenario, a passing test exists at the level the matrix plans. For each BFF endpoint added or modified, functional tests over HTTP with WireMock exist and passed for: the happy path, the downstream calls (request journal assertions), each downstream failure case, and input validation where the endpoint validates input; and no unmatched WireMock requests were reported. Logic branches proven only by functional or E2E tests are listed. A test that calls a real downstream service is a finding (N-17).
+- Any missing required test makes the related criterion **not proven**, unless the developer's recorded waiver is supplied.
 
 ## Output
 
@@ -51,6 +56,6 @@ Then across the whole change:
 |----|-----------|------|----------------|-------|----------|--------|------|
 ```
 
-Followed by **Unintended scope** and **Task coverage** lists (or "none").
+Followed by **Unintended scope**, **Task coverage** and **Test pyramid** lists (or "none").
 
 Rules: never mark a criterion verified without evidence; never mark a manual check or a human approval as done; never suggest or write a fix. Report only.

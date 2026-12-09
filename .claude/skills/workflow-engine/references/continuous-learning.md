@@ -1,6 +1,6 @@
 # Phase: Continuous learning
 
-*Uses Claude Code's native memory only. ECC Continuous Learning is not installed in the initial version; reassess it only if native memory proves insufficient.*
+*Lessons are kept in one file per project, `~/.dev-workflow/<project>/lessons.md` (created by `/workflow-setup` from `~/.claude/dev-workflow/templates/project/lessons.md`): local, per project, readable by the developer, and read back at the start of every run (engine, step 1) and at risk scoring. ECC Continuous Learning is not installed; Claude Code's own memory is not used for workflow lessons, so they stay in the workspace with everything else.*
 
 ## When
 
@@ -23,8 +23,14 @@ At the end of a relevant workflow: after the merge request is delivered, and aft
 
 ## Rules
 
-1. **Consolidate explicitly**: summarize candidate lessons, show them to the developer, and save only what is confirmed.
-2. **Prefer updating** an existing note to creating a duplicate.
-3. **Scope by project**: every note belongs to one project. Sharing across projects is local and explicit, and never discloses one project's confidential content to another without authorization.
-4. **Keep it local**: nothing leaves the approved local storage.
-5. **Keep the cause**: store the reason and the situation where it applies, so a later session can judge whether it still holds.
+1. **Consolidate explicitly**: summarize candidate lessons, show them to the developer, and save only what they confirm. Record who confirmed it.
+2. **Write in `lessons.md`**: one row per lesson (ID `L-xx`, date, *applies when*, lesson, why, source ticket or merge request, confirmed by). Copy the file to the ticket's `history/` before changing it (A-05).
+3. **Prefer updating** an existing lesson to adding a near-duplicate. A lesson that no longer holds moves to **Retired** with the date and reason; nothing is deleted.
+4. **Risk calibration**: when the controls proved too heavy or too light, add a row to the **Risk calibration** table (ticket, score given, score it should have had, why). Risk scoring reads it.
+5. **Scope by project**: lessons belong to one project. Copying one to another project is the developer's explicit decision, without confidential content (N-10).
+6. **No sensitive data** in lessons (N-05).
+7. **Keep the cause**: the *why* and *applies when* columns let a later run judge whether the lesson still holds.
+
+## Reading lessons back
+
+At the start of a run, read `lessons.md`, pick the lessons whose *applies when* matches this ticket, and say which ones you are applying and how. Do not apply a lesson silently, and do not apply a retired one.

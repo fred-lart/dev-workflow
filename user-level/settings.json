@@ -31,6 +31,7 @@
       "Bash(bun install *)",
       "Bash(bunx *)",
       "Bash(pip install *)",
+      "Bash(docker pull *)",
       "Bash(curl *)",
       "Bash(wget *)",
       "Bash(git push *)",
@@ -52,6 +53,17 @@
           {
             "type": "command",
             "command": "bash \"$HOME/.claude/dev-workflow/hooks/workflow-guard.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/dev-workflow/hooks/workflow-guard.sh\" post"
           }
         ]
       }
