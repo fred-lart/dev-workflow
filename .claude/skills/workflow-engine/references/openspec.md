@@ -2,7 +2,7 @@
 
 The OpenSpec change is **the one artifact a reviewer needs**. It lives in the repository, is committed with the code, and must be understandable on its own: no reference to the local workspace, the conversation or the refinement file is needed to review it.
 
-Format: [OpenSpec](https://github.com/Fission-AI/OpenSpec) (checked against v2.3.0). If the `openspec` CLI is approved and installed locally, run `openspec validate <change-id>` after each update; otherwise follow the format below by hand.
+Format: [OpenSpec](https://github.com/Fission-AI/OpenSpec) (checked against v2.3.0 and its `spec-driven` schema; the section names below are the ones its validator and templates expect). A complete example is in this repository's [`templates/openspec-change/`](../../../../templates/openspec-change/). If the `openspec` CLI is approved and installed locally, run `openspec validate <change-id>` after each update; otherwise follow the format below by hand.
 
 ## When
 
@@ -14,9 +14,9 @@ Written **after the approach is chosen** (planning), so it reflects what will ac
 
 | File | Content | Sources |
 |------|---------|---------|
-| `proposal.md` | **Intent** (the why, in the requester's terms), **Scope** (in scope, out of scope), **Approach** (the chosen one, in a few lines), **Terms** (the domain terms the change relies on, defined in a line each), **Risk and controls** (scores, preset, disabled controls with reasons), **Open questions** (parked, with owner) | Ticket, refinement if any, local glossary, risk scoring |
-| `specs/<capability>/spec.md` | Delta specs: `## ADDED`, `## MODIFIED` or `## REMOVED Requirements`; each requirement is one observable behavior with `SHALL`/`MUST`, with `#### Scenario:` blocks in GIVEN / WHEN / THEN, including edge and error cases | Acceptance criteria and decisions |
-| `design.md` | **Approaches** (alternatives, trade-offs, which was picked, by whom, why), **Architecture decisions** (each with its reason, including any decision recorded as a local ADR), **Data flow** if useful, **Testing strategy** (which behavior is proven at which level), **Performance budgets** (if the gate is active), **Required proofs**, **File changes** | Approaches step, planning |
+| `proposal.md` | `## Why`: the intent, in the requester's terms (50 to 1,000 characters, checked by `openspec validate`). `## What Changes`: in scope, out of scope, and the chosen approach in a few lines. `## Capabilities`: `### New Capabilities` and `### Modified Capabilities`, one delta spec per entry (empty when `skip_specs: true`). `## Impact`: affected code, APIs, services and dependencies, summarized from the Impact Map. Then the workflow's own sections: `## Terms` (the domain terms the change relies on, a line each), `## Risk and controls` (scores, preset, disabled controls with reasons), `## Open questions` (parked, with owner) | Ticket, refinement if any, Impact Map, local glossary, risk scoring |
+| `specs/<capability>/spec.md` | Delta specs: `## ADDED`, `## MODIFIED` or `## REMOVED Requirements` (a new capability starts with `## Purpose`). Each `### Requirement:` is one observable behavior with `SHALL`/`MUST`, a description of at most 500 characters ending with `Traces: AC-xx`, and `#### Scenario:` blocks written as `- **GIVEN**` / `- **WHEN**` / `- **THEN**` bullets, including edge and error cases | Acceptance criteria and decisions |
+| `design.md` | `## Context` (current state and constraints), `## Goals / Non-Goals`, `## Approaches` (alternatives, trade-offs, which was picked, by whom, why), `## Decisions` (each with its reason, including any decision recorded as a local ADR), `## Risks / Trade-offs`, `## Testing strategy` (which behavior is proven at which level), `## Performance budgets` (if the gate is active), `## Required proofs`, `## File changes`. Data flow if useful | Approaches step, planning |
 | `tasks.md` | The TDD plan: one group per behavior, each written as RED, GREEN and REFACTOR tasks with how each is verified (see below) | Planning |
 | `.openspec.yaml` | `schema:` as the project uses it; `skip_specs: true` when no behavior changes (most tasks); optional `x-` keys such as `x-ticket` | — |
 

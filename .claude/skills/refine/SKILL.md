@@ -17,7 +17,7 @@ Follow the invariants of the [workflow engine](../workflow-engine/SKILL.md). Ref
 
 ## 1. Look before you ask
 
-1. **Ticket**: retrieve it. Collect its acceptance criteria and give each a stable identifier (AC-01, AC-02, ...).
+1. **Ticket**: retrieve it as [ticket intake](../workflow-engine/references/ticket-intake.md) describes. Collect its acceptance criteria and give each a stable identifier (AC-01, AC-02, ...).
 2. **Context**: read what the ticket points to, the code involved, the project's glossary and ADRs in the local workspace (`~/.dev-workflow/<project>/domain/`), and any glossary or ADRs already in the repository (read only). Keep reading until you can explain how the relevant parts work today and what the change would touch. Approved internal sources only.
 3. **Never ask** what the ticket, the code or earlier decisions already answer, and never reopen what is already decided.
 4. **Refinement file**: open `refinement.md` in the developer's local workspace, `~/.dev-workflow/<project>/<ticket-id>/` (outside the repository; see the engine, section 5). If one exists from an earlier session, copy it to `history/` with a timestamp before changing it, then continue from it.
@@ -70,7 +70,7 @@ Play-backs and rounds alternate until the tree is covered.
 
 ## 4. Facts are yours, decisions are the user's
 
-- **Facts** (what the code does, existing behavior, data, configuration): never ask the user for something you can look up. Look it up yourself, or hand it to a read-only agent (tools: `Read`, `Grep`, `Glob`) with a fresh context. Approved internal sources only, as the `search-first` skill defines them; never public sources. State each fact with its source (`path:line`).
+- **Facts** (what the code does, existing behavior, data, configuration): never ask the user for something you can look up. Look it up yourself, or hand it to the `fact-finder` agent (read-only: `Read`, `Grep`, `Glob`; no shell, no web) with a fresh context. Approved internal sources only, as the `search-first` skill defines them; never public sources. State each fact with its source (`path:line`).
 - If a fact cannot be found in approved sources, say so and ask; do not guess.
 - **Decisions** (what the product should do): put each to the user and wait.
 
@@ -117,7 +117,7 @@ Nothing decided lives only in the conversation. After each round, append to the 
 
 The interview is done when the frontier is empty: every branch visited, every fact looked up, nothing silently assumed. A question only someone else can answer may be **parked** with an owner, if it does not block the criteria in scope.
 
-1. **Builder check** *(standard and full)*: give `refinement.md` to a fresh read-only agent with the [builder check prompt](builder-check.md). Tell the developer a reviewer reads it first and you may come back once with a few questions. Sort what it asks into:
+1. **Builder check** *(standard and full)*: give the path of `refinement.md` and the builder's role to the `builder-check` agent (read-only, fresh context). Tell the developer a reviewer reads it first and you may come back once with a few questions. Sort what it asks into:
    - **answered already** by the conversation or the code: put the answer in the file;
    - **minor**: a sensible builder could settle it without changing what gets built; decide it, log it as *agent*, and list it under "Agent calls to check";
    - **theirs**: only the developer can answer it and the answer changes what gets built.

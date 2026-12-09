@@ -19,9 +19,12 @@ Shared by `/feature`, `/bug` and `/task`. The entry-point skill sets the **type 
 | Implementer | Main conversation for small changes; `tdd-guide` agent or subagents for larger ones | Read, write, run tests |
 | Code reviewer | `code-reviewer` agent (ECC, patched: no shell) | Read-only |
 | Security reviewer | `security-reviewer` agent (ECC, patched: no shell) | Read-only |
-| Fact finder | A fresh read-only agent used during refinement and research, approved internal sources only | Read-only |
-| Acceptance verifier | A fresh agent that did not implement the change | Read-only, plus test results supplied by the orchestrator |
+| Fact finder | `fact-finder` agent: answers factual questions with `path:line` sources during refinement and research | Read-only (`Read`, `Grep`, `Glob`; no shell, no web) |
+| Builder check | `builder-check` agent: reads a refined ticket as its builder would (`/refine`) | Read-only (no shell, no web) |
+| Acceptance verifier | `acceptance-verifier` agent, a fresh context that did not implement the change | Read-only, plus test results supplied by the orchestrator |
 | Human | The developer; human reviewers on the merge request | Approves plans, exceptions, dependencies, replies |
+
+Read-only is enforced by each agent's `tools` list in `.claude/agents/`, not only by instructions.
 
 Supporting skills: `refine` (ticket refinement, from Matt Pocock's Grill with Docs), `domain-modeling`, `search-first` (internal sources only), `iterative-retrieval`, `tdd-workflow`.
 
@@ -37,7 +40,7 @@ ECC's Orchestrate is **not** used: the audit showed it only emits commands for t
 
    | # | Phase | Reference |
    |---|-------|-----------|
-   | 1 | Research and requirements (starting point set by the entry skill) | entry skill |
+   | 1 | Research and requirements (starting point set by the entry skill) | entry skill, [ticket-intake](references/ticket-intake.md), [impact-map](references/impact-map.md) |
    | 2 | Planning: approaches, detailed plan, OpenSpec change | [approaches](references/approaches.md), [planning](references/planning.md), [openspec](references/openspec.md) |
    | 3 | Development and quality assurance | [development-qa](references/development-qa.md) |
    | 4 | Acceptance criteria validation | [acceptance-validation](references/acceptance-validation.md) |
@@ -102,6 +105,8 @@ Per ticket, `~/.dev-workflow/<project>/<ticket-id>/`:
 
 | File | Content |
 |------|---------|
+| `ticket.md` | Snapshot of the ticket as read, masked, with AC IDs ([ticket-intake](references/ticket-intake.md)) |
+| `impact-map.md` | Impact Map, when active ([impact-map](references/impact-map.md)) |
 | `record.md` | Type, scores, preset, active and disabled controls with reasons, approvals (who, when, what), escalations, exceptions |
 | `refinement.md` | Refinement output, when the developer chose to refine: criteria, decision log, facts, open questions |
 | `traceability.md` | Acceptance criteria matrix with evidence |
@@ -110,7 +115,8 @@ Per ticket, `~/.dev-workflow/<project>/<ticket-id>/`:
 
 - The workspace keeps the history of every run on the developer's machine across sessions.
 - One folder per project; an agent working on one project never reads another project's workspace.
-- Claude Code must be allowed to read and write the workspace: add it as an additional working directory (`--add-dir` or `permissions.additionalDirectories` in the user settings).
+- Claude Code must be allowed to read and write the workspace: add it as an additional working directory (`--add-dir` or `permissions.additionalDirectories`). The template [`templates/claude-settings.local.json`](../../../templates/claude-settings.local.json) does this and adds permission rules that back up the invariants above (see [`templates/README.md`](../../../templates/README.md)).
+
 **On the merge request (GitLab, outside git history):**
 
 What reviewers need from the workspace (traceability, TDD evidence, refinement decisions, glossary and ADR excerpts, screenshots and reports) is posted as an [evidence pack](references/evidence-pack.md): one dedicated comment plus uploaded attachments, masked, posted only after the developer approves, and tied to the code revision.

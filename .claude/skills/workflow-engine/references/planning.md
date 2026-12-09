@@ -19,11 +19,11 @@ Use Sequential Thinking for decisions with real trade-offs, only once it is inst
 The plan is written directly into the OpenSpec change (see [openspec](openspec.md)); there is no separate plan file. Where each part goes is shown in brackets.
 
 
-1. **Summary**: two or three sentences *(proposal: Intent)*.
-2. **Scope**: in scope, and explicitly out of scope *(proposal: Scope)*.
+1. **Summary**: two or three sentences *(proposal: Why)*.
+2. **Scope**: in scope, and explicitly out of scope *(proposal: What Changes)*.
 3. **Tasks**: the TDD plan, one group per behavior in dependency order, each with RED, GREEN and optional REFACTOR tasks and how each is verified, in the format given in [openspec](openspec.md#tasksmd-the-tdd-plan) *(tasks.md; file list and risks in design.md)*.
-4. **Approaches**: the table from the approaches step (considered, trade-offs, picked, by whom, why) *(design.md; one-line summary in proposal: Approach)*.
-5. **Other decisions**: further options considered within the chosen approach, choice, reason *(design.md: Architecture decisions)*.
+4. **Approaches**: the table from the approaches step (considered, trade-offs, picked, by whom, why) *(design.md: Approaches; one-line summary in proposal: What Changes)*.
+5. **Other decisions**: further options considered within the chosen approach, choice, reason *(design.md: Decisions)*.
 6. **Testing strategy**: which behavior is proven at which level (unit, integration, E2E), with no duplication across levels. Map each acceptance criterion (AC-xx) to its tests *(design.md)*.
 7. **Business decision matrix** *(if active)*: every input condition and expected outcome; it becomes the parameterized test table *(scenarios in the delta specs; matrix in design.md)*.
 8. **Performance** *(if active)*: scenarios, metrics, budgets, and how the baseline is measured *(design.md)*.

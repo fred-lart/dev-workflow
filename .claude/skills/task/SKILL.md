@@ -13,8 +13,8 @@ Arguments: `$ARGUMENTS`
 
 ## Research
 
-1. **Ticket**: the goal, and what must **not** change. If either is unclear, offer to run the `refine` skill at light depth first; run it only if the developer wants it (or passed `--refine`).
-2. **Scope**: affected code, and non-regression risks.
+1. **Ticket** ([ticket intake](../workflow-engine/references/ticket-intake.md)): the goal, and what must **not** change. If either is unclear, offer to run the `refine` skill at light depth first; run it only if the developer wants it (or passed `--refine`).
+2. **Scope**: affected code, and non-regression risks; build the [Impact Map](../workflow-engine/references/impact-map.md) when it is active.
 3. **Coverage check** on the affected code. If it is insufficient, plan characterization tests that pin the current behavior before any change.
 4. **Score the risk** and resolve the controls.
 

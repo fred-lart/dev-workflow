@@ -5,7 +5,7 @@
 | `.claude/skills/workflow-engine/references/approaches.md` | `brainstorming/SKILL.md`, sections "Lay out the approaches", "Spike to feel things out" and the Approaches part of "Size the Work" | Adapted |
 | `.claude/skills/refine/SKILL.md`, section 1 "Look before you ask" and section 2 "Open with a play-back" | `brainstorming`, "Look Before You Ask" and "Your First Message" | Adapted |
 | `.claude/skills/refine/SKILL.md`, "Play back as you go" | `brainstorming`, "Play It Back" | Adapted |
-| `.claude/skills/refine/SKILL.md`, section 8 step 1, and `.claude/skills/refine/builder-check.md` | `brainstorming`, "Builder check", and `builder-check-prompt.md` | Adapted |
+| `.claude/skills/refine/SKILL.md`, section 8 step 1, and `.claude/agents/builder-check.md` (the prompt, made a read-only agent) | `brainstorming`, "Builder check", and `builder-check-prompt.md` | Adapted |
 | — | The rest of `brainstorming` (design doc, hard gate, visual companion, opt-out offer) | Not deployed |
 
 ## Kept

@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "/ABSOLUTE/PATH/TO/HOME/.dev-workflow/PROJECT"
+    ],
+    "deny": [
+      "WebSearch",
+      "Edit(/**/ticket.md)",
+      "Edit(/**/refinement.md)",
+      "Edit(/**/record.md)",
+      "Edit(/**/traceability.md)",
+      "Edit(/**/impact-map.md)",
+      "Edit(/**/*.tdd.md)",
+      "Edit(/**/*.plan.md)",
+      "Read(/**/.env)",
+      "Read(/**/.env.*)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f *)",
+      "Bash(git push * -f)"
+    ],
+    "ask": [
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm ci *)",
+      "Bash(npm add *)",
+      "Bash(npm audit *)",
+      "Bash(npx *)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm dlx *)",
+      "Bash(yarn add *)",
+      "Bash(yarn install *)",
+      "Bash(yarn dlx *)",
+      "Bash(bun add *)",
+      "Bash(bun install *)",
+      "Bash(bunx *)",
+      "Bash(pip install *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(git push *)",
+      "Bash(glab mr create *)",
+      "Bash(glab mr note *)",
+      "Bash(glab mr update *)",
+      "Bash(glab issue create *)",
+      "Bash(glab issue update *)",
+      "Bash(glab issue note *)",
+      "Bash(glab issue close *)",
+      "Bash(glab api *)"
+    ]
+  }
+}

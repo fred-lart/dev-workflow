@@ -272,11 +272,11 @@ Transform OpenSpec and development results into a clear, interactive and verifia
 | `.claude/skills/workflow-engine` | Shared engine: roles, risk scoring, controls, phases, invariants |
 | `.claude/skills/refine`, `domain-modeling` | Ticket refinement and domain language (from Matt Pocock, audited) |
 | `.claude/skills/search-first`, `iterative-retrieval`, `tdd-workflow` | Supporting skills (from ECC, audited) |
-| `.claude/agents` | `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` (from ECC, audited and patched) |
+| `.claude/agents` | `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` (from ECC, audited and patched); `fact-finder`, `acceptance-verifier`, `builder-check` (read-only, this workflow's own; `builder-check` adapted from Superpowers) |
 | `vendor/ecc`, `vendor/mattpocock`, `vendor/superpowers` | Pinned upstream copies, checksums, patches |
 | `docs/audit` | Static security audits (ECC, Matt Pocock skills, Superpowers brainstorming) |
 | `docs/status.md` | Security policy, component decisions, backlog, current status |
-| `templates` | Files to copy into a target project |
+| `templates` | Approved sources, local workspace files, an example OpenSpec change, and permission rules for a target project (see `templates/README.md`) |
 
 ---
 

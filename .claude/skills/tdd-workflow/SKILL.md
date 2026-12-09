@@ -81,24 +81,15 @@ ALWAYS write tests first, then implement code to make tests pass.
 
 Do not assume `npm test`. The commands in the steps and examples below use `<test>`, `<test-watch>`, and `<coverage>` as placeholders for the project's actual runner. Resolve them once before starting:
 
-1. **Resolve the package manager.** When the ECC checkout is separate from the project under test, keep the working directory at the project root and run the ECC detector by its absolute path:
+1. **Resolve the package manager by reading the project's files.** Do not run any detector script: this workflow runs no upstream ECC code. Use `Read` and `Glob` at the project root, in this order:
+   - the `packageManager` field in `package.json` (for example `"pnpm@9.1.0"`);
+   - the lockfile: `pnpm-lock.yaml` -> pnpm, `yarn.lock` -> yarn, `bun.lockb` or `bun.lock` -> bun, `package-lock.json` -> npm;
+   - the project's CI configuration (for example `.gitlab-ci.yml`), which shows the commands the pipeline actually runs;
+   - if none of these settles it, ask the developer. Do not default silently.
 
-   ```bash
-   # Use the configured plugin root or standalone install (~/.claude or
-   # $CLAUDE_CONFIG_DIR). For a reviewed and explicitly authorized ECC checkout:
-   # export CLAUDE_PLUGIN_ROOT="/absolute/path/to/reviewed/ECC"
-   ECC_ROOT="${CLAUDE_PLUGIN_ROOT:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}"
-   [ -f "$ECC_ROOT/scripts/setup-package-manager.js" ] || { echo "ECC scripts not found in the selected root (set CLAUDE_PLUGIN_ROOT to an authorized ECC checkout)" >&2; exit 1; }
-   node "$ECC_ROOT/scripts/setup-package-manager.js" --detect
-   ```
+   Several lockfiles at once, or a lockfile that disagrees with `packageManager`, is a finding to report, not something to fix.
 
-   The resolution lines use the configured plugin root or standalone install and stop when the selected root lacks the helper. For an ECC checkout you have reviewed and authorized, explicitly set `CLAUDE_PLUGIN_ROOT` to its absolute path first. Project marker files do not establish executable trust. Keep the working directory at the project under test, and keep paths quoted because install locations may contain spaces.
-
-   It resolves the package manager (npm / pnpm / yarn / bun) from, in order: `CLAUDE_PACKAGE_MANAGER`, `.claude/package-manager.json`, the `package.json` `packageManager` field, the lockfile, then global config.
-
-   The detector reads project settings from the current working directory, so running it from the ECC checkout can select ECC's manager instead of the project's.
-
-   The standalone `pi/core` profile does not include that repository script. In that profile, resolve from project settings in this order: `CLAUDE_PACKAGE_MANAGER`, `.claude/package-manager.json`, the `package.json` `packageManager` field, a lockfile, then `~/.claude/package-manager.json`; default to npm if none is set. Supported managers are npm, pnpm, yarn, and bun.
+   Prefer the project's own scripts (`scripts.test`, `scripts.test:coverage`, `scripts.lint`) over composing commands, and run only test, coverage, lint and typecheck commands. Never install packages to make a command work; a missing dependency is reported to the developer.
 
 2. **Distinguish the package manager from the test runner — they are not the same.** A project can use Bun to install dependencies yet still run Jest or Vitest. Inspect `package.json` `scripts.test` and the test files:
    - `scripts.test` invokes `jest` / `vitest` -> run through the detected PM (`npm test`, `pnpm test`, `yarn test`, or `bun run test`).

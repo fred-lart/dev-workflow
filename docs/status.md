@@ -61,6 +61,12 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] Only the OpenSpec change is committed: glossary, ADRs, approved sources and TDD evidence moved to the local workspace
 - [x] Evidence pack: reviewer-facing artifacts posted to the merge request (comment plus attachments), never to git
 - [x] `tasks.md` is the TDD plan (RED/GREEN/REFACTOR per behavior); checkpoint commits removed from `tdd-workflow`
+- [x] `tdd-workflow` no longer runs ECC's package manager detector script; the package manager is read from project files
+- [x] Read-only agents: `fact-finder`, `acceptance-verifier`, `builder-check` (enforced by their `tools` lists)
+- [x] `planner` returns the OpenSpec change content, with `tasks.md` as the TDD plan
+- [x] Proposal and design section names aligned with OpenSpec's validator (`## Why`, `## What Changes`, ...)
+- [x] Ticket intake, Impact Map method and Sonar result sources defined
+- [x] Templates: local workspace files, example OpenSpec change, permission rules (`claude-settings.local.json`)
 
 **Remaining**
 
@@ -69,7 +75,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [ ] Install Sequential Thinking pinned and local; verify its logging stays local
 - [ ] Verify the `planner` model pin is allowed in the enterprise environment
 - [ ] Verify compatibility with Claude Code Agent Teams
-- [ ] Approve and install the `openspec` CLI locally for validation (optional)
+- [ ] Approve and install the `openspec` CLI locally for validation (optional); then validate `templates/openspec-change/`
 - [ ] Implement the Living Specification page and its composition engine
 - [ ] Select mutation testing, performance and screenshot tooling
 - [ ] Verify GLab availability and permissions, the upload command, who can open uploaded files, and size limits
@@ -78,7 +84,8 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [ ] Set up the local workspace access (`--add-dir` or `additionalDirectories`) in the distribution
 - [ ] Try `/refine` on a real ticket
 - [ ] Try the light, standard and full presets on real tasks; calibrate the risk thresholds
-- [ ] Validate confidentiality controls in the enterprise environment
+- [ ] Validate confidentiality controls in the enterprise environment, including the permission rules template
+- [ ] Verify the SonarQube API calls against the enterprise SonarQube version
 
 ## Out of scope for now
 
@@ -86,4 +93,4 @@ Orchestrator Control Center: real-time multiproject board, agent activity visual
 
 ## Current status
 
-Architecture and workflow defined; engine, phases and entry skills written as instructions, **not yet tried on a real task**. Selected ECC components audited statically and vendored. Hooks, Sequential Thinking, OpenSpec, the Living Specification page and tooling are not integrated. No enterprise security certification.
+Architecture and workflow defined; engine, phases and entry skills written as instructions, **not yet tried on a real task**. Selected ECC components audited statically and vendored. The OpenSpec change is written by hand in OpenSpec's format; the `openspec` CLI is not installed, so nothing has been validated by it. Read-only roles are real agents; a permission rules template exists but is untried. Hooks, Sequential Thinking, the Living Specification page and tooling are not integrated. No enterprise security certification.

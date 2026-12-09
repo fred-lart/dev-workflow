@@ -28,7 +28,7 @@ For a bug, the failing test written during research is the first RED. No checkpo
 
 Run through the project's tooling; skip a check the project's hooks or CI already run.
 
-- **Sonar** *(always)*: 100% of new testable lines and conditions; exhaustive feasible combinations for critical business decisions. Each exception is documented and justified. Coverage is not proof of correctness.
+- **Sonar** *(always)*: 100% of new testable lines and conditions (where the results come from: [sonar](sonar.md)); exhaustive feasible combinations for critical business decisions. Each exception is documented and justified. Coverage is not proof of correctness.
 - **Mutation testing** *(if active)*: at least 95% on the changed code, no unjustified survivor in critical logic. Check that a deliberately introduced regression is caught, then restore the original code and rerun the tests.
 
 ## Reviews
