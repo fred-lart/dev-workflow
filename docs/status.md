@@ -40,6 +40,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 | Bash command logging | Keep unregistered | — |
 | ECC Continuous Learning, observation hook | Excluded; native Claude Code memory instead | — |
 | ECC Tools GitHub App, other MCP servers | Excluded | — |
+| Superpowers `brainstorming` | Statically audited ([audit](audit/superpowers-brainstorming-audit.md)); approaches step retained; plugin not installed | Approaches step adapted into planning |
 | OpenSpec | Accepted by the project owner | Not integrated |
 | Matt Pocock's `grill-with-docs` | Statically audited ([audit](audit/mattpocock-skills-audit.md)); method retained | `domain-modeling` vendored as is; `refine` written from `grilling` + `domain-modeling` |
 
@@ -54,6 +55,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] Static audit of the selected ECC skills, agents, hook wiring, MCP configuration and installer
 - [x] Retained ECC components vendored, pinned and patched
 - [x] Grill with Docs audited and adapted into `/refine` (ticket refinement with decision log)
+- [x] Approaches step (from Superpowers' brainstorming) added to planning
 
 **Remaining**
 

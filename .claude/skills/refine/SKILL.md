@@ -97,7 +97,7 @@ Then:
 ## 8. After refinement
 
 - **Ticket system**: prepare a draft update of the ticket (refined criteria, out of scope, parked questions) for the user to post. Never post or edit the ticket yourself.
-- **Workflow**: re-score the risk (uncertainty usually drops). OpenSpec formalization starts from `refinement.md`. Planning maps each AC-xx to its tests.
+- **Workflow**: re-score the risk (uncertainty usually drops). OpenSpec formalization starts from `refinement.md`. Planning then lays out the approaches (how to build it) for the developer to pick, and maps each AC-xx to its tests. Refinement settles *what*; it does not choose *how*.
 
 ## Depth
 

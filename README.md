@@ -97,7 +97,8 @@ A local web page, continuously updated during requirements discovery and plannin
 
 ## 2️⃣ Planning
 
-- **Planner** *(ECC agent, read-only)* — create the technical implementation plan in the workflow's plan format
+- **Approaches** *(from Superpowers' brainstorming)* — lay out two or three ways of building it, with what each touches and trades off; recommend one; the developer picks before the detailed plan
+- **Planner** *(ECC agent, read-only)* — create the technical implementation plan in the workflow's plan format, from the chosen approach
 - Use **Sequential Thinking** for complex decisions
 - Define implementation scope
 - Define the testing strategy
@@ -266,7 +267,7 @@ Transform OpenSpec and development results into a clear, interactive and verifia
 | `.claude/skills/refine`, `domain-modeling` | Ticket refinement and domain language (from Matt Pocock, audited) |
 | `.claude/skills/search-first`, `iterative-retrieval`, `tdd-workflow` | Supporting skills (from ECC, audited) |
 | `.claude/agents` | `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` (from ECC, audited and patched) |
-| `vendor/ecc`, `vendor/mattpocock` | Pinned upstream copies, checksums, patches |
-| `docs/audit` | Static security audits (ECC, Matt Pocock skills) |
+| `vendor/ecc`, `vendor/mattpocock`, `vendor/superpowers` | Pinned upstream copies, checksums, patches |
+| `docs/audit` | Static security audits (ECC, Matt Pocock skills, Superpowers brainstorming) |
 | `docs/status.md` | Security policy, component decisions, backlog, current status |
 | `templates` | Files to copy into a target project |

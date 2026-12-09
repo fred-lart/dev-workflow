@@ -38,7 +38,7 @@ ECC's Orchestrate is **not** used: the audit showed it only emits commands for t
    | # | Phase | Reference |
    |---|-------|-----------|
    | 1 | Research and requirements (starting point set by the entry skill) | entry skill |
-   | 2 | Planning | [planning](references/planning.md) |
+   | 2 | Planning: approaches, then detailed plan | [approaches](references/approaches.md), [planning](references/planning.md) |
    | 3 | Development and quality assurance | [development-qa](references/development-qa.md) |
    | 4 | Acceptance criteria validation | [acceptance-validation](references/acceptance-validation.md) |
    | 5 | Performance regression gate | [performance-gate](references/performance-gate.md) |
@@ -56,6 +56,7 @@ The run stops and waits for the developer at:
 
 - the control proposal (step 4);
 - the end of ticket refinement, to confirm a shared understanding before the specification is formalized (when active);
+- the choice of approach, when there is more than one sensible way;
 - plan approval (when active);
 - any new external dependency, scope change, architectural change or exception to a blocking finding;
 - the merge request draft, before it is created;

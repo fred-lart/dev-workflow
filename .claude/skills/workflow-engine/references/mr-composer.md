@@ -14,7 +14,7 @@ Turn the specification and development results into a clear, verifiable delivery
 | Before and after | Behavior before and after, with screenshots when relevant |
 | Diagrams | Mermaid diagrams of the flow or decisions that changed |
 | Impact Map | Affected pages, components, APIs and dependencies, marking confirmed vs potential |
-| Technical summary | Architectural and technical decisions, with the reason for each |
+| Technical summary | Approaches considered and the one picked, then the other architectural and technical decisions, with the reason for each |
 | Proofs | Functional and technical proofs, each linked and tied to the revision |
 | Quality and performance | Coverage, mutation score, review results, performance comparison |
 | Traceability | Acceptance criteria matrix: criterion, implementation, tests, proof, status |

@@ -1,0 +1,2 @@
+2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207  ./skills/brainstorming/SKILL.md
+36d51a4723d6f0a3ce5811a0ea3b3a8424f07533947e1355f5d8cb8cce40c55e  ./skills/brainstorming/builder-check-prompt.md

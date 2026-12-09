@@ -27,6 +27,7 @@
 | Mutation testing, scoped to the change | Business impact ≥ 2 | full |
 | Security review | Authentication, authorization, personal data, user input, secrets, new dependency | full |
 | Performance regression gate | The change touches an API, an SQL query or rendering | full |
+| Approach selection (developer picks) | More than one sensible way to build it | standard, full; light only if alternatives differ in risk |
 | Plan approval | Reversibility ≥ 2 or business impact ≥ 2 | standard, full |
 | Full merge request dossier | Comprehensive preset, or four or more optional controls active | full |
 
@@ -45,7 +46,7 @@ What each phase does by type of work. *Scaled* means the phase runs with only it
 | Phase | `feature` | `bug` | `task` |
 |-------|-----------|-------|--------|
 | 1. Research | Specify: criteria, refinement, Impact Map, OpenSpec | Reproduce, diagnose, failing test | Frame scope, non-regression risks, coverage check |
-| 2. Planning | Full plan | Fix plan, often short | Small verifiable steps |
+| 2. Planning | Approaches, then full plan | Fix approaches (symptom vs root cause), short plan | Migration approaches, small verifiable steps |
 | 3. Development and QA | TDD, gates, reviews | TDD from the failing test, gates, reviews | Characterization tests, refactor, gates, reviews |
 | 4. Acceptance validation | Every acceptance criterion | Defect gone, neighbors still work | Behavior unchanged |
 | 5. Performance gate | If triggered | If triggered | If triggered |
