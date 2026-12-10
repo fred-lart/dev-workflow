@@ -1,84 +1,66 @@
-# The OpenSpec change: the reviewable artifact
+# OpenSpec change
 
-The OpenSpec change is **the one artifact a reviewer needs**. It lives in the repository, is committed with the code, and must be understandable on its own: no reference to the local workspace, the conversation or the refinement file is needed to review it.
+The only workflow artifact in git (N-01), self-sufficient for review. Format: OpenSpec v2.3.0 `spec-driven` schema; validate with `openspec validate <id>` if the CLI is approved and installed. Example: `~/.claude/dev-workflow/templates/openspec-change/`.
 
-Format: [OpenSpec](https://github.com/Fission-AI/OpenSpec) (checked against v2.3.0 and its `spec-driven` schema; the section names below are the ones its validator and templates expect). A complete example is installed in `~/.claude/dev-workflow/templates/openspec-change/`. If the `openspec` CLI is approved and installed locally, run `openspec validate <change-id>` after each update; otherwise follow the format below by hand.
+Written in planning, after the approach is chosen; it is the plan (no other plan file). Updated when implementation or review changes requirements, design or tasks.
 
-## When
+## Files (`openspec/changes/<change-id>/`)
 
-Written **after the approach is chosen** (planning), so it reflects what will actually be built. It replaces a separate plan file. Updated whenever implementation or review changes the requirements, the design or the tasks.
+| File | Sections |
+|------|----------|
+| `proposal.md` | `## Why` (intent, 50–1000 chars, validated), `## What Changes` (in/out of scope, chosen approach), `## Capabilities` (`### New Capabilities`, `### Modified Capabilities`; one delta spec each), `## Impact` (from the Impact Map: confirmed, potential, downstream), `## Terms`, `## Risk and controls` (scores, preset, disabled controls + reasons), `## Open questions` (owner) |
+| `specs/<capability>/spec.md` | `## Purpose` (new capability only), `## ADDED/MODIFIED/REMOVED Requirements`; `### Requirement:` with SHALL/MUST, ≤500 chars, last line `Traces: AC-xx`; `#### Scenario:` with `- **GIVEN**/**WHEN**/**THEN**` bullets, edge and error cases |
+| `design.md` | `## Context`, `## Goals / Non-Goals`, `## Approaches` (table, who picked, why), `## Decisions` (with reasons), `## Risks / Trade-offs`, `## Testing strategy` (level matrix, [test-strategy](test-strategy.md)), `## Performance budgets` (if active), `## Required proofs`, `## File changes` |
+| `tasks.md` | TDD plan, below |
+| `.openspec.yaml` | `schema: spec-driven`, `created:`, `skip_specs: true` if no behavior change, `x-ticket:` |
 
-## Change folder
+## Content rules
 
-`openspec/changes/<change-id>/`, where `<change-id>` is a short kebab-case name, prefixed with the ticket ID if the project wants it.
+- Restate every decision word for word (numbers, limits, orderings, "must not"); D-xx may be cited, never replace the content.
+- Every AC maps to a requirement or is listed out of scope.
+- Mark choices the developer handed over as *agent's call*.
+- Requirements state behavior; library, table and file names go in design.
+- No sensitive data (N-05); no links to local files.
 
-| File | Content | Sources |
-|------|---------|---------|
-| `proposal.md` | `## Why`: the intent, in the requester's terms (50 to 1,000 characters, checked by `openspec validate`). `## What Changes`: in scope, out of scope, and the chosen approach in a few lines. `## Capabilities`: `### New Capabilities` and `### Modified Capabilities`, one delta spec per entry (empty when `skip_specs: true`). `## Impact`: affected code, APIs, services and dependencies, summarized from the Impact Map. Then the workflow's own sections: `## Terms` (the domain terms the change relies on, a line each), `## Risk and controls` (scores, preset, disabled controls with reasons), `## Open questions` (parked, with owner) | Ticket, refinement if any, Impact Map, local glossary, risk scoring |
-| `specs/<capability>/spec.md` | Delta specs: `## ADDED`, `## MODIFIED` or `## REMOVED Requirements` (a new capability starts with `## Purpose`). Each `### Requirement:` is one observable behavior with `SHALL`/`MUST`, a description of at most 500 characters ending with `Traces: AC-xx`, and `#### Scenario:` blocks written as `- **GIVEN**` / `- **WHEN**` / `- **THEN**` bullets, including edge and error cases | Acceptance criteria and decisions |
-| `design.md` | `## Context` (current state and constraints), `## Goals / Non-Goals`, `## Approaches` (alternatives, trade-offs, which was picked, by whom, why), `## Decisions` (each with its reason, including any decision recorded as a local ADR), `## Risks / Trade-offs`, `## Testing strategy` (the level matrix: each scenario's test level and, for BFF functional tests, the WireMock stubs; see [test-strategy](test-strategy.md)), `## Performance budgets` (if the gate is active), `## Required proofs`, `## File changes`. Data flow if useful | Approaches step, planning |
-| `tasks.md` | The TDD plan: one group per behavior, each written as RED, GREEN and REFACTOR tasks with how each is verified (see below) | Planning |
-| `.openspec.yaml` | `schema:` as the project uses it; `skip_specs: true` when no behavior changes (most tasks); optional `x-` keys such as `x-ticket` | — |
-
-## Self-sufficiency rules
-
-- **Restate, don't point.** Every decision that shapes the change is written in the change itself, in its exact wording: numbers, limits, orderings and negative requirements ("must not ...") are copied word for word, never softened. Decision IDs (D-xx) may be cited for traceability, but the content must be there.
-- **Trace to acceptance criteria.** Each requirement ends with a line `Traces: AC-xx`; every acceptance criterion maps to at least one requirement or is listed as out of scope.
-- **Say who decided.** In `design.md`, a choice the developer handed over is marked *agent's call*.
-- **Behavior in specs, the how in design.** No library, table or file names in requirements.
-- **No sensitive data**: no secrets, personal data, customer-identifying details or internal hostnames.
-- **No links to local files** outside the repository. The glossary and ADRs live in the local workspace, so the terms and decisions a reviewer needs are restated in the change itself.
-
-## `tasks.md`: the TDD plan
-
-The tasks are the test-driven order of work. Reviewers see which test comes first for each behavior and why it should fail; the developer approves that order with the rest of the change, before any code is written.
+## `tasks.md`
 
 ```markdown
-## 2. Discount applied at checkout (Traces: AC-02 · Scenario: Valid code reduces total)
+## 2. Discount applied (Traces: AC-02 · Scenario: Percentage code applied)
 
-- [ ] 2.1 RED: add `cart.test.ts › applies a 10% code`; verify: fails because the total is unchanged
-- [ ] 2.2 GREEN: apply the discount in `CartTotals`, smallest change; verify: the same test passes
-- [ ] 2.3 REFACTOR: extract `applyDiscount`; verify: suite green, Sonar gate met on new code
+- [ ] 2.1 RED: add `discount.spec.js › applies 10%`; verify: fails because no discount is computed
+- [ ] 2.2 GREEN: compute the discount, smallest change; verify: same test passes
+- [ ] 2.3 REFACTOR: extract `applyDiscount`; verify: suite green
+- [ ] 2.4 FUNC RED: add `cart-code.func.spec.js › 200 with discounted total`, WireMock promotions → 200; verify: fails with 404
+- [ ] 2.5 GREEN: add `POST /cart/code`; verify: passes, no unmatched WireMock requests
 ```
 
-Rules:
+- One group per behavior, dependency order; heading traces AC and scenario.
+- RED names the test and the expected failure reason. Every task states its verification.
+- Each group lands its own tests; a final group holds only cross-cutting checks (E2E, performance, mutation, Sonar).
+- REFACTOR optional. Setup tasks (no RED/GREEN) in their own group first.
+- BFF endpoint added/modified: `FUNC RED`/`GREEN` tasks after the unit tasks, covering the [test-strategy](test-strategy.md) minimum.
+- Tick only once evidence is saved under the task number (N-12). No checkpoint commits.
+- Edit `tasks.md` when the plan changes, with a one-line reason if not obvious.
 
-- **One group per behavior**, in dependency order. The heading traces the acceptance criterion and, when there are specs, the scenario it proves.
-- **RED names the test and the expected failure reason**, so a failure for another reason (a typo, a missing import) is visibly not the planned RED.
-- **Every task states its verification** in its own line, as OpenSpec requires. A group lands its own tests; there is no final "write tests" group. A last group may hold integration checks only (E2E journeys, performance gate, mutation testing).
-- **REFACTOR is optional**: leave it out when nothing needs restructuring.
-- **Setup tasks** (scaffolding, configuration, a dependency approved by the developer) carry no RED/GREEN and go in their own group before the behaviors that need them.
-- **Tick a box only once its evidence is saved** in the local workspace (`proofs/tdd/`), filed under the task number (`2.1 RED`). A ticked box is a claim; the saved output is the proof, and it reaches reviewers through the [evidence pack](evidence-pack.md).
-- **No checkpoint commits.** Progress lives in the ticked boxes, not in intermediate RED/GREEN/REFACTOR commits. Commits follow the project's usual practice.
-- **Plan changes are visible.** A task added, split or dropped during implementation is edited in `tasks.md`, with a one-line reason under it when the change is not obvious.
+| Case | Tasks |
+|------|-------|
+| `feature` | RED → GREEN → REFACTOR per behavior; decision matrix as one parameterized RED |
+| `bug` | Group 1: reproducer from research (`RED: reproduce …; verify: fails with <symptom>`), then the fix |
+| `task`, no behavior change | `PIN:` characterization tests passing on unmodified code first; then the change, same tests still pass |
+| `--light` | RED and GREEN may share a line if the failing run is saved |
 
-| Situation | Tasks |
-|-----------|-------|
-| `feature` | RED → GREEN → REFACTOR per behavior; business decision matrix as one parameterized RED; for a BFF endpoint, `FUNC RED` / `GREEN` tasks with WireMock after the unit tasks ([test-strategy](test-strategy.md)) |
-| `bug` | Group 1 is the reproducer written during research: `RED: reproduce <defect>; verify: fails with <observed symptom>`, then the fix as GREEN |
-| `task` with no behavior change | **Characterization first**: `PIN: add tests that capture current behavior of <area>; verify: pass on the unmodified code`, then the change, verified by the same tests still passing |
-| `--light` | RED and GREEN may share one line (`2.1 RED → GREEN: ...`), as long as the failing run is still saved |
+## By type and preset
 
-## By type of work
-
-| Type | Specs | Design | Tasks |
-|------|-------|--------|-------|
-| `feature` | ADDED or MODIFIED requirements | Approaches, decisions, testing, performance if active | Yes |
-| `bug` | MODIFIED requirement with a scenario for the defect if the behavior was not specified; otherwise `skip_specs: true` and the expected behavior stated in the proposal | Root cause, approaches (symptom vs root fix), chosen fix | Yes |
-| `task` | Usually `skip_specs: true`; the proposal states what must not change | Approaches (migration strategy), decisions, non-regression strategy | Yes |
-
-## By preset
+| Type | Specs | Design focus |
+|------|-------|--------------|
+| `feature` | ADDED/MODIFIED | Approaches, decisions, testing, performance |
+| `bug` | MODIFIED with a defect scenario if behavior was unspecified; else `skip_specs` and expected behavior in proposal | Root cause, symptom vs root fix |
+| `task` | Usually `skip_specs`; proposal states what must not change | Migration strategy, non-regression |
 
 | Preset | Depth |
 |--------|-------|
-| `--light` | Lite: short proposal, the requirements that change, tasks; `design.md` only if a decision was made |
-| `--standard` | All files; approaches with two or three alternatives |
-| `--full` | All files in full; data flow, performance budgets, security notes, migration and rollback |
+| `--light` | Short proposal, changed requirements, tasks; `design.md` only if a decision was made |
+| `--standard` | All files; two or three approaches |
+| `--full` | All files in full: data flow, budgets, security, migration, rollback |
 
-## Approval
-
-When plan approval is active, the developer approves the OpenSpec change before implementation starts. A later change to requirements or design goes back to the developer and is reflected in the change before the code follows.
-
-## Archive
-
-Archiving the change into the main specs follows the project's OpenSpec practice, after merge.
+Plan approval active: the developer approves the change before implementation; later requirement or design changes go back to them first. Archive after merge per project practice.

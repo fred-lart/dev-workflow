@@ -292,9 +292,9 @@ Installed once per developer in `~/.claude/` ([install steps](user-level/INSTALL
 | `.claude/skills/feature`, `bug`, `task` | Entry points: `/feature`, `/bug`, `/task` |
 | `.claude/skills/proofs`, `mr-compose`, `review-feedback` | Entry points: `/proofs`, `/mr-compose`, `/review-feedback` |
 | `.claude/skills/workflow-setup` | `/workflow-setup`: checks the install, creates a project's workspace |
-| `.claude/skills/workflow-engine` | Shared engine: roles, risk scoring, controls, phases, where each rule applies |
+| `.claude/skills/workflow-engine` | Shared engine: roles, risk scoring, controls, phases, checkpoints, workspace |
 | `.claude/skills/refine`, `domain-modeling` | Ticket refinement and domain language (from Matt Pocock, audited) |
-| `.claude/skills/search-first`, `iterative-retrieval`, `tdd-workflow` | Supporting skills (from ECC, audited) |
+| `.claude/skills/search-first`, `tdd-workflow` | Supporting skills (from ECC, audited and rewritten) |
 | `.claude/agents` | `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` (from ECC, audited and patched); `fact-finder`, `acceptance-verifier`, `builder-check` (read-only, this workflow's own; `builder-check` adapted from Superpowers) |
 | `vendor/ecc`, `vendor/mattpocock`, `vendor/superpowers` | Pinned upstream copies, checksums, patches |
 | `docs/audit` | Static security audits (ECC, Matt Pocock skills, Superpowers brainstorming) |
@@ -311,7 +311,7 @@ This workflow stands on the work of others. Many thanks to the authors of the sk
 
 | Project | Author | What we use | License |
 |---------|--------|-------------|---------|
-| [Everything Claude Code (ECC)](https://github.com/affaan-m/everything-claude-code) | Affaan Mustafa | `search-first`, `iterative-retrieval`, `tdd-workflow` skills; `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` agents | MIT |
+| [Everything Claude Code (ECC)](https://github.com/affaan-m/everything-claude-code) | Affaan Mustafa | `search-first` (with `iterative-retrieval` merged in) and `tdd-workflow` skills; `planner`, `tdd-guide`, `code-reviewer`, `security-reviewer` agents | MIT |
 | [skills](https://github.com/mattpocock/skills) | Matt Pocock | `grill-with-docs`: the `grilling` method behind `/refine`, and `domain-modeling` | MIT |
 | [Superpowers](https://github.com/obra/superpowers) | Jesse Vincent | `brainstorming`: the approaches step, the opening play-back, play-back as you go and the builder check | MIT |
 

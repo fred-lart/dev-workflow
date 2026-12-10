@@ -1,40 +1,19 @@
-# Phase: Development and quality assurance
+# Development and QA
 
-## Orchestration
+- Small change: main conversation with `tdd-workflow`. Larger: `tdd-guide` per `tasks.md` group, one owner per file. Agent Teams: not until verified.
+- Cycle per `tasks.md` task: RED (fails for the stated reason, N-11) → save → tick → GREEN → save → tick → REFACTOR if listed. Bug: the research reproducer is the first RED. Departing from a task: edit `tasks.md` first; scope/approach change stops for approval.
+- Test levels: [test-strategy](test-strategy.md) (A-08, N-17).
 
-- Small change: implement in the main conversation, following the `tdd-workflow` skill.
-- Larger change: delegate steps to the `tdd-guide` agent or to subagents, one owner per file or component. Two agents never edit the same file at the same time.
-- Claude Code Agent Teams: not used until compatibility is verified *(pending)*.
-- Use the project's existing build, test and lint commands.
+## Gates (project tooling; skip what hooks/CI run, A-06)
 
-## TDD cycle (per task group in `tasks.md`)
-
-Work through the groups of the OpenSpec change's `tasks.md` in order. Delegated work is handed out by group.
-
-1. **RED**: write the test named in the task and run it. Confirm it fails **for the reason the task states**, not a typo or a missing import; no production code before that (N-11). Save the output under the task number, then tick the box.
-2. **GREEN**: write the minimum code to pass. Run the same test target. Save the output, then tick the box.
-3. **REFACTOR** *(if listed)*: improve structure with all tests passing. Run them again, save, tick.
-
-For a bug, the failing test written during research is the first RED. No checkpoint commits: progress is the ticked boxes, proof is the saved output. If the work departs from a task, edit `tasks.md` first; a change of scope or approach stops for renewed approval.
-
-## Test levels
-
-Follow the pyramid in [test-strategy](test-strategy.md) (A-08): unit for logic (parameterized from the decision matrix), **BFF functional tests over HTTP with WireMock** for every endpoint added or modified, webapp integration against the BFF contract, E2E only for the Impact Map's journeys. Never call real downstream services (N-17). If the project has no WireMock setup, stop and ask the developer.
-
-## Quality gates
-
-Run through the project's tooling; skip a check the project's hooks or CI already run.
-
-- **Sonar** *(always)*: 100% of new testable lines and conditions (where the results come from: [sonar](sonar.md)); exhaustive feasible combinations for critical business decisions. Each exception is documented and justified. Coverage is not proof of correctness.
-- **Mutation testing** *(if active)*: at least 95% on the changed code, no unjustified survivor in critical logic. Check that a deliberately introduced regression is caught, then restore the original code and rerun the tests.
+- **Sonar** (always): 100% of new lines and conditions; exhaustive feasible combinations for critical decisions; exceptions justified and approved. Source: [sonar](sonar.md).
+- **Mutation** (if active): ≥95% on changed code, no unjustified survivor in critical logic. Check an injected regression is caught, then restore and rerun.
 
 ## Reviews
 
-1. The orchestrator collects the inputs: the diff, the list of changed files, and for the security review the output of the approved analysis commands (dependency audit through the internal registry, security lint).
-2. It passes them to `code-reviewer` *(always)* and `security-reviewer` *(if active)*. Both are read-only and have no shell.
-3. Critical and high findings block until fixed, or until the developer approves a recorded exception.
-4. Fixes are made by the implementer, never by a reviewer (N-13). Then only the affected checks run again.
+1. Collect the diff, changed files, and for security the approved analysis outputs (dependency audit via internal registry, security lint).
+2. Pass them to `code-reviewer` (always) and `security-reviewer` (if active).
+3. Critical/high findings block until fixed or excepted (N-16).
+4. The implementer fixes (N-13); rerun only affected checks.
 
-## Output
-
-Per step: RED and GREEN evidence, gate results, findings and how each was resolved.
+Output per task: RED/GREEN evidence, gate results, findings and resolutions.

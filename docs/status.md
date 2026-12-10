@@ -28,9 +28,9 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 
 | Component | Decision | State |
 |-----------|----------|-------|
-| `iterative-retrieval` | Retain as is | Vendored |
+| `iterative-retrieval` | Merge into `search-first` | Pinned, not deployed |
 | `search-first` | Rewrite for internal sources | Vendored, rewritten |
-| `planner` agent | Retain; the engine supplies the plan format | Vendored |
+| `planner` agent | Retain; the engine supplies the plan format | Vendored, condensed rewrite |
 | `tdd-workflow`, `tdd-guide` | Retain with our coverage gate | Vendored, patched |
 | `code-reviewer`, `security-reviewer` | Retain without shell access | Vendored, patched |
 | ECC Orchestrate | Not used; our workflow engine orchestrates | — |
@@ -42,7 +42,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 | ECC Tools GitHub App, other MCP servers | Excluded | — |
 | Superpowers `brainstorming` | Statically audited ([audit](audit/superpowers-brainstorming-audit.md)); approaches, opening play-back, play-back as you go and builder check retained; plugin not installed | Adapted into planning and `/refine` |
 | OpenSpec | Accepted by the project owner; format checked against v2.3.0 | The reviewable artifact: one self-sufficient change per ticket, written after the approach is chosen; CLI validation if approved locally |
-| Matt Pocock's `grill-with-docs` | Statically audited ([audit](audit/mattpocock-skills-audit.md)); method retained | `domain-modeling` vendored as is; `refine` written from `grilling` + `domain-modeling` |
+| Matt Pocock's `grill-with-docs` | Statically audited ([audit](audit/mattpocock-skills-audit.md)); method retained | `domain-modeling` vendored, condensed into one file; `refine` written from `grilling` + `domain-modeling` |
 
 ## Backlog
 
@@ -68,7 +68,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] Ticket intake, Impact Map method and Sonar result sources defined
 - [x] Templates: local workspace files, example OpenSpec change
 - [x] Distribution decided: user level (`~/.claude/`); install steps in `user-level/INSTALL.md`
-- [x] Rules file with IDs (N-01 to N-16, A-01 to A-07), enforcement marked per rule, and a routing table; skills cite IDs, agents carry their rules
+- [x] Rules file with IDs (N-01 to N-17, A-01 to A-08), enforcement listed per rule in `user-level/INSTALL.md`, and a routing table; skills cite IDs, agents carry their rules
 - [x] Guard hook for N-01 (workflow artifacts out of repositories), tested on sample inputs; user-level settings with deny and ask rules and workspace access
 - [x] Templates installed with the rules (`~/.claude/dev-workflow/templates/`); `/workflow-setup` checks the install and creates a project's workspace
 - [x] Lessons stored in `~/.dev-workflow/<project>/lessons.md` and read back at each run and at risk scoring
@@ -76,6 +76,7 @@ From the [ECC static audit](audit/ecc-static-audit.md), revision `4adeee6`.
 - [x] Behavior scenarios for the instructions (`tests/scenarios.md`)
 - [x] `tdd-workflow` rewritten for the stack (React + Vitest webapp, Node.js + Mocha BFF); ECC eval addendum removed from `tdd-guide`
 - [x] Test pyramid defined and checked (A-08, N-17): BFF functional tests with WireMock required for every endpoint added or modified; level matrix in the plan; acceptance verifier blocks on missing tests
+- [x] Instructions condensed for AI readers: about 25,600 to 9,700 words (rules 1,286 to 706; engine 1,395 to 482; agents about 7,100 to 1,950; references about 9,800 to 4,100). `iterative-retrieval` merged into `search-first`; domain-modeling formats merged into its skill
 
 **Remaining**
 

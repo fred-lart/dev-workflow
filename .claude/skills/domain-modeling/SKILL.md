@@ -1,76 +1,43 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, or recording terms and ADRs in the local workspace (~/.dev-workflow/<project>/domain/). Never writes a glossary or ADR into a repository (rule N-01).
+description: Sharpen the project's domain language while designing; record terms and ADRs in the local workspace (~/.dev-workflow/<project>/domain/), never in the repository (N-01).
 ---
 
-# Domain Modeling
+# domain-modeling
 
-> **In this workflow, nothing here is written to the repository.** The glossary and ADRs live in the developer's local workspace, `~/.dev-workflow/<project>/domain/` (`$DEV_WORKFLOW_HOME/<project>/domain/` if set). Read every path below relative to that folder: "repo root" means `domain/`, `docs/adr/` means `domain/adr/`. Glossaries or ADRs already in the repository are read as input and never edited. Superseded ADRs are moved to `domain/adr/history/` instead of being deleted, since there is no git history there.
+*Condensed from Matt Pocock's `domain-modeling` (MIT); see `vendor/mattpocock/PATCHES.md`.*
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Files: `~/.dev-workflow/<project>/domain/GLOSSARY.md` (or `GLOSSARY-MAP.md` + one glossary per context) and `domain/adr/NNNN-slug.md`, created lazily, marker line first (A-07). Repo glossaries/ADRs: read, never edit. Infer the context from the map; unclear → ask. No sensitive data (N-05).
 
-## File structure
+## While designing
 
-Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
+- Term conflicts with the glossary → call it out at once.
+- Fuzzy or overloaded term → propose a canonical one.
+- Invent concrete edge scenarios to force boundaries between concepts.
+- Statement contradicts the code → show where.
+- Term resolved → update the glossary now, not later.
 
-```
-/
-├── GLOSSARY.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
-```
+## Glossary format
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+```md
+# {Context}
+{One or two sentences: what the context is.}
 
-```
-/
-├── GLOSSARY-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
+## Language
+**Order**:
+A request by a **Customer** to buy items.
+_Avoid_: Purchase, transaction
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+One or two sentences per term, what it *is*; pick one word, list the others under `_Avoid_`; bold other glossary terms; project-specific concepts only (no general programming terms, no implementation details); group under subheadings when clusters emerge. Map format: contexts with links and one line each, then relationships (`**Ordering → Billing**: …`).
 
-## During the session
+## ADRs
 
-### Challenge against the glossary
+Offer one only if all three hold: hard to reverse; surprising without context; a real trade-off. Typical: architectural shape, integration patterns, lock-in technology, boundaries and explicit no's, deliberate deviations, constraints not visible in code, non-obvious rejected alternatives.
 
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+```md
+# {Short decision title}
+{1–3 sentences: context, decision, why.}
+```
 
-### Sharpen fuzzy language
-
-When the user uses vague or overloaded terms, propose a precise canonical term. "You're saying 'account': do you mean the Customer or the User? Those are different things."
-
-### Discuss concrete scenarios
-
-When domain relationships are being discussed, stress-test them with specific scenarios. Invent scenarios that probe edge cases and force the user to be precise about the boundaries between concepts.
-
-### Cross-reference with code
-
-When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
-
-### Update GLOSSARY.md inline
-
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
-
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
-
-### Offer ADRs sparingly
-
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+Optional: Considered Options, Consequences, only when they add value. Number = highest existing + 1. Decision superseded: write a new ADR citing the old approach in Considered Options; move the old one to `domain/adr/history/`.

@@ -72,6 +72,38 @@ Rules are evaluated **deny, then ask, then allow**; the first match wins, so the
 
 **Not covered**: files written through the shell are reported after the command, not prevented; MCP servers that are not approved must be denied one by one (`mcp__<server>`), since a global `mcp__*` deny would also block approved ones; `additionalDirectories` opens the whole workspace, so N-10 (one project at a time) is an instruction; network restrictions outside Claude Code (proxy, firewall) are still needed. Projects that run tests through `npx` see a prompt for each run.
 
+## Rule enforcement
+
+*Enforced*: Claude Code blocks or asks regardless of instructions. *Instruction*: relies on the model.
+
+| Rule | Enforced by |
+|------|-------------|
+| N-01 | Hook: blocks writes and `git add`/`commit`/`stash` with marked files or `*.tdd.md`, and reports right after a shell command that creates one; instruction for the rest |
+| N-02 | `WebSearch` denied; web fetches prompt; instruction |
+| N-03 | Package manager installs, `npx`, `dlx`, `bunx`, `docker pull` ask |
+| N-04 | `git push`, GLab posting commands, `curl`, `wget` ask |
+| N-05 | `.env` reads denied; instruction |
+| N-06 | `--no-verify` denied |
+| N-07 | Force push denied |
+| N-08 | Instruction |
+| N-09 | Instruction |
+| N-10 | Instruction |
+| N-11 | Instruction |
+| N-12 | Instruction; checked by `acceptance-verifier` |
+| N-13 | Agents' `tools` lists (read-only) |
+| N-14 | Instruction |
+| N-15 | Instruction |
+| N-16 | Instruction |
+| N-17 | Instruction; checked by `acceptance-verifier` |
+| A-01 | Instruction (entry commands are manual-only) |
+| A-02 | Instruction |
+| A-03 | Instruction |
+| A-04 | Instruction |
+| A-05 | Instruction |
+| A-06 | Instruction |
+| A-08 | Checked by `acceptance-verifier`; blocks delivery like a failed criterion |
+| A-07 | Instruction; makes N-01 enforceable |
+
 ## Update or remove
 
-Copy again to update. To remove: delete the copied skill and agent folders, `~/.claude/dev-workflow/`, the import line and the settings entries. The workspace `~/.dev-workflow/` is yours to keep or delete.
+Copy again to update; also delete skills no longer shipped (`~/.claude/skills/iterative-retrieval/`, and `GLOSSARY-FORMAT.md`, `ADR-FORMAT.md` under `~/.claude/skills/domain-modeling/`). To remove: delete the copied skill and agent folders, `~/.claude/dev-workflow/`, the import line and the settings entries. The workspace `~/.dev-workflow/` is yours to keep or delete.

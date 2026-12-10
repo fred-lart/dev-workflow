@@ -1,45 +1,29 @@
-# Phase: Merge request composition (`/mr-compose`)
+# MR composition (`/mr-compose`)
 
-*Will reuse the composition engine of the Living Specification page (pending implementation). Merge requests are created through GLab; its availability and permissions are to be verified in the target environment.*
+The OpenSpec change is the reference: link and summarize, never copy. Add what it cannot hold: results, proofs, indicators. GLab to verify in the target environment.
 
-## Goal
+| Section | Light | Standard | Full |
+|---------|:-----:|:--------:|:----:|
+| Business summary | ✓ | ✓ | ✓ |
+| Before/after (screenshots if relevant) | ✓ | ✓ | ✓ |
+| Test results, short checklist | ✓ | ✓ | ✓ |
+| Impact Map (confirmed/potential) | | ✓ | ✓ |
+| Traceability matrix | | ✓ | ✓ |
+| Quality indicators (Sonar, mutation, reviews) | | ✓ | ✓ |
+| Technical summary: approaches, decisions, reasons | | | ✓ |
+| Mermaid diagrams of changed flows | | | ✓ |
+| Performance comparison | | | ✓ |
+| Disabled controls and exceptions, with reasons | ✓ | ✓ | ✓ |
+| Developer checklist (Definition of Done) | ✓ | ✓ | ✓ |
+| Reviewer checklist, unchecked (N-09) | ✓ | ✓ | ✓ |
+| Links: OpenSpec folder, ticket, evidence pack (no local paths) | ✓ | ✓ | ✓ |
 
-Turn the OpenSpec change and the development results into a clear, verifiable delivery dossier for a human reviewer. The OpenSpec change in the repository is the reference: link to it, summarize it, and add what it cannot hold (results, proofs, indicators). Do not copy it. Size the description to the active preset.
+Every claim links to a proof or is marked as an assumption; manual criteria marked *requires manual verification*.
 
-## Sections
+1. Gather the OpenSpec change, traceability, proofs, gate results.
+2. Compose; show the draft; wait (N-04).
+3. Create the MR with GLab on the intended branch and target.
+4. Post the [evidence pack](evidence-pack.md) after its own approval; link it.
+5. Return the MR link.
 
-| Section | Content |
-|---------|---------|
-| Business summary | A few sentences on what changes and why |
-| Before and after | Behavior before and after, with screenshots when relevant |
-| Diagrams | Mermaid diagrams of the flow or decisions that changed |
-| Impact Map | Affected pages, components, APIs and dependencies, marking confirmed vs potential |
-| Technical summary | Approaches considered and the one picked, then the other architectural and technical decisions, with the reason for each |
-| Proofs | Functional and technical proofs, each linked and tied to the revision |
-| Quality and performance | Coverage, mutation score, review results, performance comparison |
-| Traceability | Acceptance criteria matrix: criterion, implementation, tests, proof, status |
-| Developer checklist | Definition of Done, filled in by the developer |
-| Reviewer checklist | Separate list for the human reviewer, left unchecked |
-| Links | The OpenSpec change folder in the repository, the original ticket, and the evidence pack comment (local workspace paths are never shown) |
-
-## Rules
-
-- **Lightweight**: short summary, before and after, test results and a short checklist.
-- **Standard**: adds the impact map, traceability matrix and quality indicators.
-- **Comprehensive**: all sections, including architectural decisions and the performance comparison.
-- The reviewer checklist is never pre-checked. Human validations are never recorded on a reviewer's behalf (N-09).
-- Every claim in the description links to a proof or states that it is an assumption.
-- Mark manual criteria as *requires manual verification*.
-
-## Procedure
-
-1. Gather the specification, plan, traceability matrix, proofs and quality results.
-2. Compose the description from the sections above.
-3. Show the draft to the developer before creating anything.
-4. After approval, create the merge request with GLab, on the intended branch and target.
-5. Post the [evidence pack](evidence-pack.md) as a dedicated comment, after the developer approves its masked content, and link it from the description.
-6. Return the merge request link.
-
-## After review feedback
-
-Update the description for the new revision, regenerate affected sections, post a new evidence pack for the new revision (the earlier one is marked superseded), keep human validations, and flag any validation invalidated by the new changes.
+After review feedback: update for the new revision, new evidence pack, keep human validations, flag those the change may invalidate.

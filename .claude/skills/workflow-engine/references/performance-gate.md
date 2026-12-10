@@ -1,46 +1,18 @@
-# Phase: Performance regression gate
+# Performance gate
 
-*Tool selection is partly pending (see Tooling). Position: after reviews and acceptance validation, before proof generation.*
+Active when the change touches an API, SQL or rendering; otherwise skip and say so. After acceptance, before proofs.
 
-## Applicability
+1. Baseline from planning (unmodified revision); missing → capture from the base revision.
+2. Measure the modified revision under the same environment, data and scenarios; repeat; report median and spread.
+3. Compare to budgets; none → define in the plan and get approval.
+4. Justify each regression against a requirement; fix the rest, then rerun affected gates and this one.
 
-Active when the change touches an API, an SQL query or rendering. Skip it, and say so, for changes that cannot affect runtime behavior.
-
-## Method
-
-1. **Baseline** was captured during planning on the unmodified revision. If missing, capture it now from the base revision.
-2. **Measure** the modified revision under equivalent conditions: same environment, same data, same scenarios.
-3. **Repeat** measurements enough times to reduce noise, and report median plus spread, not a single run.
-4. **Compare** against the project's performance budgets. If none exist, define them in the plan and get them approved.
-5. **Explain** each regression. An increase in resource use needs a justification tied to a requirement.
-6. **Fix** unjustified regressions, then rerun the affected quality gates and this gate.
-
-## Measurements
-
-| Area | Measure |
+| Area | Measure (only Impact Map areas) |
 |------|---------|
-| Backend | Response time median, P95, P99; throughput; CPU; memory; SQL query count; N+1 queries; external service calls |
-| Frontend | React render counts; unnecessary renders; rendering duration; main-thread long tasks; CPU; memory; UI responsiveness |
-| Network | HTTP request count; duplicate or unnecessary requests; request duration; transferred data volume; request loops |
+| BFF | Median, P95, P99; throughput; CPU; memory; downstream call count |
+| Webapp | React render counts, unnecessary renders, render duration, long tasks, responsiveness |
+| Network | Request count, duplicates, loops, duration, payload size |
 
-Select only the areas relevant to the Impact Map.
+Tooling (unverified proposal): Chrome DevTools MCP for traces and network (not React-aware); React Profiler or `why-did-you-render` for renders (dev/profiling build); a render-count test to lock a scenario; k6 for BFF load (pending).
 
-## Tooling
-
-*Proposal based on general knowledge of the tools, not verified against the installed versions. Confirm before relying on it.*
-
-| Need | Tool |
-|------|------|
-| Long tasks, rendering duration, responsiveness | Chrome DevTools MCP (performance trace) |
-| Duplicate or looping requests, request count and size | Chrome DevTools MCP (network) |
-| React renders per component, unnecessary renders | React Profiler (`<Profiler>` or React DevTools) or `why-did-you-render` in development |
-| Locking a render count on a scenario | Automated test (e.g. React Testing Library with a render counter) |
-| Backend load and response times | k6 *(selection pending)* |
-
-Chrome DevTools MCP has no React awareness: it shows the cost of a task, not which component caused it. React render data requires a development or profiling build.
-
-**To verify before adoption:** whether render data can be read from the page through script evaluation (`evaluate_script`) on the target project.
-
-## Output
-
-A before-and-after table per scenario with the budget and a verdict (pass, justified, fail). It is included in the delivery proofs, tied to the exact code revision.
+Output: before/after table per scenario with budget and verdict (pass / justified / fail), tied to the revision.
